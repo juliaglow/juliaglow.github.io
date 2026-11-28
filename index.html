@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#faf6f2" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Julia Glow" />
-  <meta property="og:title" content="Julia Glow | Rituale të Përditshme Bukurie" />
+  <meta property="og:title" content="Julia Glow | Rituale të Përditshme Kujdesi" />
   <meta property="og:description" content="Vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët." />
   <meta property="og:url" content="https://juliaglow.github.io/" />
   <meta property="og:image" content="https://juliaglow.github.io/images/founder-portrait.jpeg" />
-  <title>Julia Glow | Rituale të Përditshme Bukurie</title>
+  <title>Julia Glow | Rituale të Përditshme Kujdesi</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Etext {font-family: Georgia, serif;font-style: italic;font-weight: 700;font-size: 43px;fill: %232c1d19;stroke: %23faf6f2;stroke-width: 3px;stroke-linejoin: round;paint-order: stroke fill;}@media (prefers-color-scheme: dark) {text {fill: %23faf6f2;stroke: %232c1d19;}}%3C/style%3E%3Ctext x='32' y='45' text-anchor='middle'%3EJG%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,7 +76,7 @@
       text-decoration: none;
     }
 
-    button, textarea {
+    button, input, textarea, select {
       font-family: inherit;
     }
 
@@ -117,6 +117,26 @@
       color: var(--ink);
     }
 
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      background-color: transparent;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
     .editorial-link {
       display: inline-flex;
       align-items: center;
@@ -153,7 +173,7 @@
       align-items: center;
       justify-content: space-between;
       height: 70px;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
@@ -199,7 +219,7 @@
     .main-nav {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 18px;
       font-size: 0.88rem;
       color: var(--ink-soft);
     }
@@ -208,11 +228,52 @@
       color: var(--ink);
     }
 
+    .header-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .currency-switch {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background-color: rgba(44, 29, 25, 0.05);
+      flex-shrink: 0;
+    }
+
+    .curr-btn {
+      height: 26px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .curr-btn:hover {
+      color: var(--ink);
+    }
+
+    .curr-btn.active {
+      background-color: var(--ink);
+      color: var(--bg-cream);
+    }
+
     .lang-toggle {
       position: relative;
       display: inline-flex;
       align-items: center;
-      width: 76px;
+      width: 72px;
       height: 32px;
       padding: 2px;
       border: 1px solid var(--line);
@@ -234,7 +295,7 @@
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 35px;
+      width: 33px;
       height: 26px;
       border-radius: 999px;
       background-color: var(--ink);
@@ -251,7 +312,7 @@
       z-index: 1;
       flex: 1;
       text-align: center;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 500;
       letter-spacing: 0.07em;
       line-height: 26px;
@@ -268,9 +329,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 38px;
-      padding: 6px 14px;
+      gap: 7px;
+      min-height: 36px;
+      padding: 6px 13px;
       margin: 0;
       border: 1px solid var(--line);
       background-color: var(--bg-cream);
@@ -460,7 +521,7 @@
 
     .section-note {
       margin: 0;
-      max-width: 40ch;
+      max-width: 42ch;
       font-size: 0.92rem;
       color: var(--ink-soft);
       text-align: right;
@@ -560,9 +621,10 @@
 
     .price {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 500;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .size {
@@ -790,7 +852,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(420px, 100vw);
+      width: min(440px, 100vw);
       background-color: var(--bg-cream);
       border-left: 1px solid var(--line);
       display: flex;
@@ -812,24 +874,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 24px;
+      padding: 16px 24px;
       border-bottom: 1px solid var(--line);
     }
 
     .drawer-head h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 1.6rem;
+      font-size: 1.58rem;
       font-weight: 500;
     }
 
     .close-drawer {
-      min-width: 40px;
-      min-height: 40px;
+      min-width: 38px;
+      min-height: 38px;
       border: 1px solid var(--line);
       background: transparent;
       color: var(--ink);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       cursor: pointer;
     }
 
@@ -840,17 +902,17 @@
     }
 
     .empty-bag {
-      margin: 36px 0;
+      margin: 28px 0;
       text-align: center;
       color: var(--ink-soft);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .bag-items-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .bag-section-label {
@@ -881,21 +943,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .bag-item-title {
       margin: 0 0 2px;
       font-family: var(--serif);
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 600;
     }
 
     .bag-item-price {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
     }
 
     .qty-controls {
@@ -905,8 +968,8 @@
     }
 
     .qty-btn {
-      min-width: 34px;
-      min-height: 34px;
+      min-width: 32px;
+      min-height: 32px;
       border: none;
       background: transparent;
       color: var(--ink);
@@ -915,42 +978,88 @@
     }
 
     .qty-val {
-      min-width: 28px;
+      min-width: 26px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    .copy-fallback-box {
-      display: none;
-      margin-top: 16px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      background-color: #fffdfb;
+    .customer-section {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
     }
 
-    .copy-fallback-box.visible {
-      display: block;
+    .customer-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
 
-    .copy-fallback-box p {
-      margin: 0 0 8px;
-      font-size: 0.8rem;
+    .saved-badge {
+      font-size: 0.72rem;
       color: var(--ink-soft);
     }
 
-    .copy-fallback-box textarea {
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .field-group input,
+    .field-group textarea {
       width: 100%;
-      min-height: 92px;
-      padding: 8px;
+      padding: 9px 11px;
       border: 1px solid var(--line);
-      background: var(--bg-cream);
+      background-color: #fffdfb;
       color: var(--ink);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
+      border-radius: 0;
+      transition: border-color 0.2s ease;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .field-group input.invalid {
+      border-color: #b4463c;
+      background-color: #fff8f7;
+    }
+
+    .field-group textarea {
+      min-height: 58px;
       resize: vertical;
     }
 
+    .shipping-note {
+      margin: 4px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
     .drawer-foot {
-      padding: 18px 24px 22px;
+      padding: 16px 24px 20px;
       border-top: 1px solid var(--line);
       background-color: var(--bg-blush);
     }
@@ -959,7 +1068,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       font-size: 0.96rem;
     }
 
@@ -967,17 +1076,104 @@
       font-family: var(--serif);
       font-size: 1.5rem;
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
     }
 
-    .drawer-hint {
-      margin: 0 0 14px;
-      font-size: 0.8rem;
+    .rate-note {
+      margin: 0 0 12px;
+      font-size: 0.74rem;
       color: var(--ink-soft);
-      line-height: 1.45;
+      text-align: right;
     }
 
     .drawer-foot .btn-primary {
       width: 100%;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(44, 29, 25, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 75;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--line);
+      padding: 24px;
+      box-shadow: 0 18px 44px rgba(44, 29, 25, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .modal-close {
+      min-width: 34px;
+      min-height: 34px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.95rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .dm-preview-box {
+      width: 100%;
+      min-height: 150px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      background-color: #fffdfb;
+      color: var(--ink);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      resize: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary {
+      flex: 1 1 160px;
     }
 
     .toast {
@@ -992,7 +1188,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 65;
+      z-index: 85;
       max-width: calc(100vw - 32px);
       text-align: center;
       box-shadow: 0 8px 24px rgba(44, 29, 25, 0.16);
@@ -1001,6 +1197,12 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .main-nav a.hide-tablet {
+        display: none;
+      }
     }
 
     @media (max-width: 900px) {
@@ -1039,22 +1241,22 @@
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .container {
-        padding: 0 18px;
+        padding: 0 14px;
       }
 
       .header-inner {
-        height: 64px;
-        gap: 10px;
+        height: 62px;
+        gap: 8px;
       }
 
       .brand-title {
-        font-size: 1.32rem;
+        font-size: 1.24rem;
       }
 
       .brand-title em {
-        font-size: 1.46rem;
+        font-size: 1.38rem;
       }
 
       .main-nav a.hide-mobile {
@@ -1062,29 +1264,49 @@
       }
 
       .main-nav {
-        gap: 10px;
-        font-size: 0.82rem;
+        gap: 8px;
+      }
+
+      .header-controls {
+        gap: 6px;
+      }
+
+      .currency-switch {
+        height: 28px;
+      }
+
+      .curr-btn {
+        height: 22px;
+        padding: 0 6px;
+        font-size: 0.62rem;
       }
 
       .lang-toggle {
-        width: 68px;
-        height: 30px;
+        width: 62px;
+        height: 28px;
       }
 
       .lang-thumb {
-        width: 31px;
-        height: 24px;
+        width: 28px;
+        height: 22px;
       }
 
       .lang-option {
-        font-size: 0.66rem;
-        line-height: 24px;
+        font-size: 0.62rem;
+        line-height: 22px;
       }
 
       .bag-trigger {
-        min-height: 34px;
-        padding: 5px 11px;
-        font-size: 0.8rem;
+        min-height: 32px;
+        padding: 4px 10px;
+        font-size: 0.78rem;
+        gap: 5px;
+      }
+
+      .bag-count {
+        min-width: 18px;
+        height: 18px;
+        font-size: 0.68rem;
       }
 
       .pillars-grid {
@@ -1122,6 +1344,10 @@
         grid-template-columns: 1fr;
         gap: 24px;
       }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -1132,18 +1358,25 @@
         <span class="brand-title">Julia <em>Glow</em></span>
       </a>
       <nav class="main-nav" aria-label="Primary">
-        <a class="nav-hash" href="#collection" data-i18n="navCollection">Koleksioni</a>
-        <a class="hide-mobile nav-hash" href="#story" data-i18n="navAbout">Rreth nesh</a>
-        <a class="hide-mobile nav-hash" href="#ritual" data-i18n="navRitual">Rituali</a>
-        <a class="hide-mobile" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <div class="lang-toggle" id="lang-toggle" role="switch" tabindex="0" aria-checked="false" aria-label="Language AL / EN">
-          <span class="lang-thumb" id="lang-thumb"></span>
-          <span class="lang-option active" data-lang="sq">AL</span>
-          <span class="lang-option" data-lang="en">EN</span>
+        <a class="hide-mobile nav-hash" href="#collection" data-i18n="navCollection">Koleksioni</a>
+        <a class="hide-tablet nav-hash" href="#story" data-i18n="navAbout">Rreth nesh</a>
+        <a class="hide-tablet nav-hash" href="#ritual" data-i18n="navRitual">Rituali</a>
+        <a class="hide-tablet" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <div class="header-controls">
+          <div class="currency-switch" id="currency-switch" role="group" aria-label="Currency selector">
+            <button class="curr-btn active" type="button" data-curr="ALL" aria-pressed="true">ALL</button>
+            <button class="curr-btn" type="button" data-curr="EUR" aria-pressed="false">EUR</button>
+            <button class="curr-btn" type="button" data-curr="USD" aria-pressed="false">USD</button>
+          </div>
+          <div class="lang-toggle" id="lang-toggle" role="switch" tabindex="0" aria-checked="false" aria-label="Language AL / EN">
+            <span class="lang-thumb" id="lang-thumb"></span>
+            <span class="lang-option active" data-lang="sq">AL</span>
+            <span class="lang-option" data-lang="en">EN</span>
+          </div>
+          <button class="bag-trigger" id="open-bag" type="button" aria-label="Open order bag">
+            <span data-i18n="navBag">Çanta</span> <span class="bag-count" id="bag-count">0</span>
+          </button>
         </div>
-        <button class="bag-trigger" id="open-bag" type="button" aria-label="Open order bag">
-          <span data-i18n="navBag">Çanta</span> <span class="bag-count" id="bag-count">0</span>
-        </button>
       </nav>
     </div>
   </header>
@@ -1197,14 +1430,14 @@
         </div>
 
         <div class="product-grid" id="product-grid">
-          <article class="product-card" data-category="hair" data-name="Therapy Hair Oil" data-price="15">
+          <article class="product-card" data-category="hair" data-name="Therapy Hair Oil" data-price-all="1490">
             <div class="product-thumb" data-fallback="Therapy Hair Oil">
               <img src="images/products/therapy-hair-oil.jpeg" alt="Therapy Hair Oil" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagHair">Flokët</span>
             <div class="product-meta">
               <h3>Therapy Hair Oil</h3>
-              <p class="price">&euro;15.00</p>
+              <p class="price">1,490.00 ALL</p>
             </div>
             <p class="size">50 ml</p>
             <p class="description" data-i18n="descHairOil">Vaj ushqyes për skalpin dhe gjatësinë e flokëve.</p>
@@ -1214,14 +1447,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="body" data-name="Organic Body Butter" data-price="15">
+          <article class="product-card" data-category="body" data-name="Organic Body Butter" data-price-all="1490">
             <div class="product-thumb" data-fallback="Organic Body Butter">
               <img src="images/products/organic-body-butter.jpeg" alt="Organic Body Butter" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagBody">Trupi</span>
             <div class="product-meta">
               <h3>Organic Body Butter</h3>
-              <p class="price">&euro;15.00</p>
+              <p class="price">1,490.00 ALL</p>
             </div>
             <p class="size">100 ml</p>
             <p class="description" data-i18n="descBodyButter">Gjalpë kremoz trupi kur lëkura ka nevojë për hidratim të thellë.</p>
@@ -1231,14 +1464,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="face" data-name="Face Cleansing Balm" data-price="15">
+          <article class="product-card" data-category="face" data-name="Face Cleansing Balm" data-price-all="1490">
             <div class="product-thumb" data-fallback="Face Cleansing Balm">
               <img src="images/products/gentle-cleansing-balm.jpeg" alt="Face Cleansing Balm" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagFace">Fytyra</span>
             <div class="product-meta">
               <h3>Face Cleansing Balm</h3>
-              <p class="price">&euro;15.00</p>
+              <p class="price">1,490.00 ALL</p>
             </div>
             <p class="size">100 ml</p>
             <p class="description" data-i18n="descCleansingBalm">Balsam i butë pastrues që shkrin grimin dhe e lë lëkurën të butë.</p>
@@ -1248,14 +1481,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="face" data-name="Sea Clay Mask" data-price="10">
+          <article class="product-card" data-category="face" data-name="Sea Clay Mask" data-price-all="990">
             <div class="product-thumb" data-fallback="Sea Clay Mask">
               <img src="images/products/sea-clay-mask.jpeg" alt="Sea Clay Mask" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagFace">Fytyra</span>
             <div class="product-meta">
               <h3>Sea Clay Mask</h3>
-              <p class="price">&euro;10.00</p>
+              <p class="price">990.00 ALL</p>
             </div>
             <p class="description" data-i18n="descClayMask">Maskë pluhur me argjilë deti për një ritual freskues për fytyrën.</p>
             <div class="card-actions">
@@ -1264,14 +1497,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="lips" data-name="Strawberry Lip Butter" data-price="10">
+          <article class="product-card" data-category="lips" data-name="Strawberry Lip Butter" data-price-all="990">
             <div class="product-thumb" data-fallback="Strawberry Lip Butter">
               <img src="images/products/lip-mask-pink.jpeg" alt="Strawberry Lip Butter" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagLips">Buzët</span>
             <div class="product-meta">
               <h3>Strawberry Lip Butter</h3>
-              <p class="price">&euro;10.00</p>
+              <p class="price">990.00 ALL</p>
             </div>
             <p class="description" data-i18n="descStrawberryLip">Gjalpë kremoz buzësh me aromë luleshtrydheje për kujdes të përditshëm.</p>
             <div class="card-actions">
@@ -1280,14 +1513,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="lips" data-name="Honey Lip Butter" data-price="10">
+          <article class="product-card" data-category="lips" data-name="Honey Lip Butter" data-price-all="990">
             <div class="product-thumb" data-fallback="Honey Lip Butter">
               <img src="images/products/lip-mask-yellow.jpeg" alt="Honey Lip Butter" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagLips">Buzët</span>
             <div class="product-meta">
               <h3>Honey Lip Butter</h3>
-              <p class="price">&euro;10.00</p>
+              <p class="price">990.00 ALL</p>
             </div>
             <p class="description" data-i18n="descHoneyLip">Gjalpë i pasur buzësh me mjaltë për buzë të buta dhe të ushqyera.</p>
             <div class="card-actions">
@@ -1296,14 +1529,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="lash-brow" data-name="Lash + Brow Serum" data-price="10">
+          <article class="product-card" data-category="lash-brow" data-name="Lash + Brow Serum" data-price-all="990">
             <div class="product-thumb" data-fallback="Lash + Brow Serum">
               <img src="images/products/lash-and-brow-serum.jpeg" alt="Lash + Brow Serum" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagLash">Qerpikët &amp; Vetullat</span>
             <div class="product-meta">
               <h3>Lash + Brow Serum</h3>
-              <p class="price">&euro;10.00</p>
+              <p class="price">990.00 ALL</p>
             </div>
             <p class="size">10 ml</p>
             <p class="description" data-i18n="descLashSerum">Serum ushqyes dhe forcues për qerpikët dhe vetullat.</p>
@@ -1313,14 +1546,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="beach" data-name="Tanning Oil" data-price="20">
+          <article class="product-card" data-category="beach" data-name="Tanning Oil" data-price-all="1990">
             <div class="product-thumb" data-fallback="Tanning Oil">
               <img src="images/products/tanning-oil.jpeg" alt="Tanning Oil" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
             <div class="product-meta">
               <h3>Tanning Oil</h3>
-              <p class="price">&euro;20.00</p>
+              <p class="price">1,990.00 ALL</p>
             </div>
             <p class="size">50 ml</p>
             <p class="description" data-i18n="descTanningOil">Vaj i mëndafshtë bronzues që i jep lëkurës një shkëlqim të artë.</p>
@@ -1330,14 +1563,14 @@
             </div>
           </article>
 
-          <article class="product-card" data-category="beach" data-name="Body Balm" data-price="15">
+          <article class="product-card" data-category="beach" data-name="Body Balm" data-price-all="1490">
             <div class="product-thumb" data-fallback="Body Balm">
               <img src="images/products/body-balm.jpeg" alt="Body Balm" loading="lazy" />
             </div>
             <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
             <div class="product-meta">
               <h3>Body Balm</h3>
-              <p class="price">&euro;15.00</p>
+              <p class="price">1,490.00 ALL</p>
             </div>
             <p class="size">100 ml</p>
             <p class="description" data-i18n="descBodyBalm">Balsam i pasur trupi për lëkurë të butë dhe shkëlqim të ngrohtë.</p>
@@ -1358,7 +1591,7 @@
             <h2 id="story-heading" data-i18n-html="storyTitle">Tekstura të buta.<br /><em>Krijuar me kujdes.</em></h2>
           </div>
           <div class="story-header-copy">
-            <p data-i18n="storyBody">Krijuar për ta bërë rutinën e përditshme të bukurisë më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.</p>
+            <p data-i18n="storyBody">Krijuar për ta bërë rutinën e përditshme të kujdesit më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.</p>
             <a class="editorial-link" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer" data-i18n="storyFollow">Ndiq @_juliaglow_ &#8599;</a>
           </div>
         </div>
@@ -1488,20 +1721,80 @@
       </div>
       <div id="bag-items"></div>
 
-      <div class="copy-fallback-box" id="copy-fallback-box">
-        <p data-i18n="fallbackCopyHint">Kopjo mesazhin e mëposhtëm dhe dërgoje te @_juliaglow_ në Instagram:</p>
-        <textarea id="copy-fallback-text" readonly></textarea>
+      <div class="customer-section">
+        <div class="customer-section-head">
+          <p class="bag-section-label" data-i18n="deliverySectionLabel">Të dhënat e dërgesës</p>
+          <span class="saved-badge" id="saved-badge" data-i18n="savedCacheHint">Ruhen automatikisht</span>
+        </div>
+        <div class="field-grid">
+          <div class="field-group full">
+            <label for="cust-name" data-i18n="lblName">Emri dhe mbiemri *</label>
+            <input type="text" id="cust-name" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label for="cust-phone" data-i18n="lblPhone">Numri i telefonit *</label>
+            <input type="tel" id="cust-phone" autocomplete="tel" />
+          </div>
+          <div class="field-group">
+            <label for="cust-email" data-i18n="lblEmail">Email *</label>
+            <input type="email" id="cust-email" autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label for="cust-city" data-i18n="lblCity">Qyteti *</label>
+            <input type="text" id="cust-city" autocomplete="address-level2" />
+          </div>
+          <div class="field-group">
+            <label for="cust-address" data-i18n="lblAddress">Adresa *</label>
+            <input type="text" id="cust-address" autocomplete="street-address" />
+          </div>
+          <div class="field-group full">
+            <p class="shipping-note" data-i18n="shippingFeeNote">Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po dhe do t'ju rimbursojmë nëse nuk biem dakord.</p>
+          </div>
+          <div class="field-group full">
+            <label for="cust-notes" data-i18n="lblNotes">Shënime (opsionale)</label>
+            <textarea id="cust-notes"></textarea>
+          </div>
+        </div>
       </div>
     </div>
     <div class="drawer-foot">
       <div class="bag-total-row">
         <span data-i18n="bagTotalLabel">Totali</span>
-        <strong id="bag-total">&euro;0.00</strong>
+        <strong id="bag-total">0.00 ALL</strong>
       </div>
-      <p class="drawer-hint" data-i18n="drawerHint">Porosia kopjohet automatikisht, mjafton ta ngjitësh (Paste) në bisedën e Instagram-it.</p>
+      <p class="rate-note" id="rate-note" style="display:none;"></p>
       <button class="btn-primary" id="checkout-ig" type="button" data-i18n="btnCheckoutIg">Porosit &#8599;</button>
     </div>
   </aside>
+
+  <div class="modal-backdrop" id="handoff-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="handoff-title">
+      <div class="modal-head">
+        <h3 id="handoff-title" data-i18n="handoffTitle">Porosia u kopjua</h3>
+        <button class="modal-close" id="close-handoff" type="button" aria-label="Close">&#10005;</button>
+      </div>
+      <p class="modal-desc" data-i18n="handoffDesc">Instagram nuk lejon mbushjen automatike të mesazhit nga faqet web. Porosia u kopjua në clipboard, mjafton ta ngjitësh (Paste) në bisedën me @_juliaglow_.</p>
+      <textarea class="dm-preview-box" id="handoff-preview" readonly></textarea>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="copy-again-btn" type="button" data-i18n="btnCopyAgain">Kopjo përsëri</button>
+        <a class="btn-primary" id="open-ig-dm-link" href="https://ig.me/m/_juliaglow_" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenIgDm">Hap Instagram-in &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="return-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="return-title">
+      <div class="modal-head">
+        <h3 id="return-title" data-i18n="returnTitle">A e dërguat porosinë?</h3>
+        <button class="modal-close" id="close-return" type="button" aria-label="Close">&#10005;</button>
+      </div>
+      <p class="modal-desc" data-i18n="returnDesc">Nëse e dërguat mesazhin në Instagram, mund ta pastroni çantën tani ose të vazhdoni blerjet.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="keep-shopping-btn" type="button" data-i18n="btnKeepShopping">Vazhdo blerjet</button>
+        <button class="btn-primary" id="confirm-clear-bag-btn" type="button" data-i18n="btnConfirmClear">Pastro çantën</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1511,13 +1804,24 @@
       var IG_DM_URL = "https://ig.me/m/_juliaglow_";
       var STORAGE_KEYS = {
         lang: "jg_lang_v1",
-        bag: "jg_bag_v1",
-        filter: "jg_filter_v1"
+        currency: "jg_currency_v1",
+        rates: "jg_fx_rates_v1",
+        bag: "jg_bag_v2",
+        legacyBag: "jg_bag_v1",
+        filter: "jg_filter_v1",
+        customer: "jg_customer_v1",
+        pendingReturn: "jg_pending_return_v1"
+      };
+
+      var DEFAULT_RATES = {
+        ALL: 1,
+        EUR: 1 / 89.8,
+        USD: 1 / 82.0
       };
 
       var I18N = {
         sq: {
-          pageTitle: "Julia Glow | Rituale të Përditshme Bukurie",
+          pageTitle: "Julia Glow | Rituale të Përditshme Kujdesi",
           pageDesc: "Julia Glow sjell vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët.",
           navCollection: "Koleksioni",
           navAbout: "Rreth nesh",
@@ -1559,7 +1863,7 @@
           btnOrderNow: "Porosit tani \u2197",
           storyEyebrow: "Historia e Markës",
           storyTitle: "Tekstura të buta.<br /><em>Krijuar me kujdes.</em>",
-          storyBody: "Krijuar për ta bërë rutinën e përditshme të bukurisë më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.",
+          storyBody: "Krijuar për ta bërë rutinën e përditshme të kujdesit më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.",
           storyFollow: "Ndiq @_juliaglow_ \u2197",
           captionOils: "Vajra botanikë të ndritshëm",
           captionButters: "Gjalpë kremoz për trupin dhe buzët",
@@ -1578,19 +1882,43 @@
           bagClear: "Pastro çantën",
           bagEmpty: "Çanta juaj është bosh. Shtoni produktet e preferuara nga koleksioni.",
           bagEach: "copë",
-          fallbackCopyHint: "Kopjo mesazhin e mëposhtëm dhe dërgoje te @_juliaglow_ në Instagram:",
+          deliverySectionLabel: "Të dhënat e dërgesës",
+          savedCacheHint: "Ruhen automatikisht",
+          lblName: "Emri dhe mbiemri *",
+          lblPhone: "Numri i telefonit *",
+          lblEmail: "Email *",
+          lblCity: "Qyteti *",
+          lblAddress: "Adresa *",
+          shippingFeeNote: "Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po dhe do t'ju rimbursojmë nëse nuk biem dakord.",
+          lblNotes: "Shënime (opsionale)",
           bagTotalLabel: "Totali",
-          drawerHint: "Porosia kopjohet automatikisht, mjafton ta ngjitësh (Paste) në bisedën e Instagram-it.",
+          rateApprox: "Kursi orientues: 1 {curr} = {all} ALL",
           btnCheckoutIg: "Porosit \u2197",
+          handoffTitle: "Porosia u kopjua",
+          handoffDesc: "Instagram nuk lejon mbushjen automatike të mesazhit nga faqet web. Porosia u kopjua në clipboard, mjafton ta ngjitësh (Paste) në bisedën me @_juliaglow_.",
+          btnCopyAgain: "Kopjo përsëri",
+          btnOpenIgDm: "Hap Instagram-in \u2197",
+          returnTitle: "A e dërguat porosinë?",
+          returnDesc: "Nëse e dërguat mesazhin në Instagram, mund ta pastroni çantën tani ose të vazhdoni blerjet.",
+          btnKeepShopping: "Vazhdo blerjet",
+          btnConfirmClear: "Pastro çantën",
           toastAdded: "U shtua {name} në çantë",
           toastEmptyBag: "Shtoni të paktën një produkt në çantë",
-          toastCopiedIg: "Porosia u kopjua. Bëj Paste në Instagram.",
-          toastCopyManual: "Kopjo porosinë më poshtë dhe dërgoje në Instagram.",
-          dmGreeting: "Përshëndetje Julia Glow! Do të doja të porosisja:",
-          dmTotal: "Totali:"
+          toastFillDetails: "Plotësoni të dhënat e dërgesës për të vazhduar",
+          toastCopied: "Porosia u kopjua në clipboard",
+          toastBagCleared: "Çanta u pastrua",
+          dmGreeting: "Përshëndetje Xhulia! Do të doja të porosisja:",
+          dmTotal: "Totali:",
+          dmDeliveryHeader: "Të dhënat e dërgesës:",
+          dmFieldName: "Emri:",
+          dmFieldPhone: "Telefoni:",
+          dmFieldEmail: "Email:",
+          dmFieldCity: "Qyteti:",
+          dmFieldAddress: "Adresa:",
+          dmFieldNotes: "Shënime:"
         },
         en: {
-          pageTitle: "Julia Glow | Everyday Beauty Rituals",
+          pageTitle: "Julia Glow | Everyday Care Rituals",
           pageDesc: "Julia Glow brings together silky body oils, rich butters and gentle essentials for skin, hair and lips.",
           navCollection: "Collection",
           navAbout: "About",
@@ -1632,7 +1960,7 @@
           btnOrderNow: "Order now \u2197",
           storyEyebrow: "Behind the Brand",
           storyTitle: "Soft textures.<br /><em>Refined with care.</em>",
-          storyBody: "Created to make daily beauty feel unhurried, with comforting oils, whipped butters and gentle staples designed to sit effortlessly on your vanity and in your bag.",
+          storyBody: "Created to make your daily routine feel unhurried, with comforting oils, whipped butters and gentle staples designed to sit effortlessly on your vanity and in your bag.",
           storyFollow: "Follow @_juliaglow_ \u2197",
           captionOils: "Luminous botanical oils",
           captionButters: "Whipped body & lip butters",
@@ -1651,16 +1979,40 @@
           bagClear: "Clear bag",
           bagEmpty: "Your bag is empty. Add your favourites from the collection.",
           bagEach: "each",
-          fallbackCopyHint: "Copy the message below and send it to @_juliaglow_ on Instagram:",
+          deliverySectionLabel: "Delivery details",
+          savedCacheHint: "Saved automatically",
+          lblName: "Full name *",
+          lblPhone: "Phone number *",
+          lblEmail: "Email *",
+          lblCity: "City *",
+          lblAddress: "Address *",
+          shippingFeeNote: "Note: Transportation fees may apply; we will contact you if so and refund if there is no agreement.",
+          lblNotes: "Notes (optional)",
           bagTotalLabel: "Total",
-          drawerHint: "Your order is copied automatically. Just paste it into the Instagram chat.",
+          rateApprox: "Indicative rate: 1 {curr} = {all} ALL",
           btnCheckoutIg: "Order \u2197",
+          handoffTitle: "Order copied",
+          handoffDesc: "Instagram does not allow websites to auto-fill DM text. Your order is copied to the clipboard, so simply paste it into the chat with @_juliaglow_.",
+          btnCopyAgain: "Copy again",
+          btnOpenIgDm: "Open Instagram \u2197",
+          returnTitle: "Did you send your order?",
+          returnDesc: "If you sent your order on Instagram, you can clear your bag now or keep shopping.",
+          btnKeepShopping: "Keep shopping",
+          btnConfirmClear: "Clear bag",
           toastAdded: "Added {name} to your bag",
           toastEmptyBag: "Add at least one item to your bag",
-          toastCopiedIg: "Order copied. Paste it in Instagram chat.",
-          toastCopyManual: "Copy the text below and send it on Instagram.",
-          dmGreeting: "Hi Julia Glow! I would like to order:",
-          dmTotal: "Total:"
+          toastFillDetails: "Please fill in your delivery details to continue",
+          toastCopied: "Order copied to clipboard",
+          toastBagCleared: "Bag cleared",
+          dmGreeting: "Hi Julia! I would like to order:",
+          dmTotal: "Total:",
+          dmDeliveryHeader: "Delivery details:",
+          dmFieldName: "Name:",
+          dmFieldPhone: "Phone:",
+          dmFieldEmail: "Email:",
+          dmFieldCity: "City:",
+          dmFieldAddress: "Address:",
+          dmFieldNotes: "Notes:"
         }
       };
 
@@ -1683,9 +2035,32 @@
         } catch (err) {}
       }
 
+      function removeStorage(key) {
+        try {
+          window.localStorage.removeItem(key);
+        } catch (err) {}
+      }
+
       var currentLang = readStorage(STORAGE_KEYS.lang, "sq");
       if (currentLang !== "sq" && currentLang !== "en") {
         currentLang = "sq";
+      }
+
+      var currentCurrency = readStorage(STORAGE_KEYS.currency, "ALL");
+      if (currentCurrency !== "ALL" && currentCurrency !== "EUR" && currentCurrency !== "USD") {
+        currentCurrency = "ALL";
+      }
+
+      var fxRates = {
+        ALL: 1,
+        EUR: DEFAULT_RATES.EUR,
+        USD: DEFAULT_RATES.USD
+      };
+
+      var cachedRates = readStorage(STORAGE_KEYS.rates, null);
+      if (cachedRates && typeof cachedRates === "object" && Number(cachedRates.EUR) > 0 && Number(cachedRates.USD) > 0) {
+        fxRates.EUR = Number(cachedRates.EUR);
+        fxRates.USD = Number(cachedRates.USD);
       }
 
       function t(key) {
@@ -1693,22 +2068,253 @@
         return pack[key] !== undefined ? pack[key] : (I18N.sq[key] || key);
       }
 
+      function formatNumberTwoDecimals(num) {
+        var val = Number(num) || 0;
+        try {
+          return val.toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+          });
+        } catch (err) {
+          var parts = val.toFixed(2).split(".");
+          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+          return parts.join(".");
+        }
+      }
+
+      function convertFromAll(amountAll, targetCurr) {
+        var curr = targetCurr || currentCurrency;
+        var base = Number(amountAll) || 0;
+        if (curr === "EUR") return base * fxRates.EUR;
+        if (curr === "USD") return base * fxRates.USD;
+        return base;
+      }
+
+      function formatMoney(amountAll, targetCurr) {
+        var curr = targetCurr || currentCurrency;
+        var converted = convertFromAll(amountAll, curr);
+        var formatted = formatNumberTwoDecimals(converted);
+        if (curr === "EUR") return "\u20AC" + formatted;
+        if (curr === "USD") return "$" + formatted;
+        return formatted + " ALL";
+      }
+
+      var productCards = toArray(document.querySelectorAll(".product-card"));
+      var catalogPriceMap = {};
+      productCards.forEach(function (card) {
+        var pName = card.dataset.name;
+        var pAll = Number(card.dataset.priceAll);
+        if (pName && pAll > 0) {
+          catalogPriceMap[pName] = pAll;
+        }
+      });
+
       var bag = new Map();
-      var storedBag = readStorage(STORAGE_KEYS.bag, []);
+      var storedBag = readStorage(STORAGE_KEYS.bag, null);
       if (Array.isArray(storedBag)) {
         storedBag.forEach(function (entry) {
-          if (entry && entry.name && Number(entry.price) > 0 && Number(entry.qty) > 0) {
-            bag.set(entry.name, { price: Number(entry.price), qty: Math.floor(Number(entry.qty)) });
+          if (entry && entry.name && Number(entry.qty) > 0) {
+            var pAll = catalogPriceMap[entry.name] || Number(entry.priceAll);
+            if (pAll > 0) {
+              bag.set(entry.name, { priceAll: pAll, qty: Math.floor(Number(entry.qty)) });
+            }
           }
         });
+      } else {
+        var legacyBag = readStorage(STORAGE_KEYS.legacyBag, null);
+        if (Array.isArray(legacyBag)) {
+          legacyBag.forEach(function (entry) {
+            if (entry && entry.name && Number(entry.qty) > 0 && catalogPriceMap[entry.name]) {
+              bag.set(entry.name, { priceAll: catalogPriceMap[entry.name], qty: Math.floor(Number(entry.qty)) });
+            }
+          });
+          removeStorage(STORAGE_KEYS.legacyBag);
+          persistBag();
+        }
       }
 
       function persistBag() {
         var arr = [];
         bag.forEach(function (item, name) {
-          arr.push({ name: name, price: item.price, qty: item.qty });
+          arr.push({ name: name, priceAll: item.priceAll, qty: item.qty });
         });
         writeStorage(STORAGE_KEYS.bag, arr);
+      }
+
+      var customerInputs = {
+        name: document.getElementById("cust-name"),
+        phone: document.getElementById("cust-phone"),
+        email: document.getElementById("cust-email"),
+        city: document.getElementById("cust-city"),
+        address: document.getElementById("cust-address"),
+        notes: document.getElementById("cust-notes")
+      };
+
+      var savedCustomer = readStorage(STORAGE_KEYS.customer, {});
+      if (savedCustomer && typeof savedCustomer === "object") {
+        Object.keys(customerInputs).forEach(function (key) {
+          if (typeof savedCustomer[key] === "string") {
+            customerInputs[key].value = savedCustomer[key];
+          }
+        });
+      }
+
+      function saveCustomerDetails() {
+        var data = {};
+        Object.keys(customerInputs).forEach(function (key) {
+          data[key] = customerInputs[key].value;
+        });
+        writeStorage(STORAGE_KEYS.customer, data);
+      }
+
+      Object.keys(customerInputs).forEach(function (key) {
+        customerInputs[key].addEventListener("input", function () {
+          customerInputs[key].classList.remove("invalid");
+          saveCustomerDetails();
+        });
+      });
+
+      function getCustomerDetails() {
+        return {
+          name: customerInputs.name.value.trim(),
+          phone: customerInputs.phone.value.trim(),
+          email: customerInputs.email.value.trim(),
+          city: customerInputs.city.value.trim(),
+          address: customerInputs.address.value.trim(),
+          notes: customerInputs.notes.value.trim()
+        };
+      }
+
+      function validateCustomerDetails() {
+        var details = getCustomerDetails();
+        var requiredKeys = ["name", "phone", "email", "city", "address"];
+        var firstInvalid = null;
+
+        requiredKeys.forEach(function (key) {
+          var isEmpty = !details[key];
+          customerInputs[key].classList.toggle("invalid", isEmpty);
+          if (isEmpty && !firstInvalid) {
+            firstInvalid = customerInputs[key];
+          }
+        });
+
+        return {
+          valid: !firstInvalid,
+          firstInvalid: firstInvalid,
+          details: details
+        };
+      }
+
+      var currencyButtons = toArray(document.querySelectorAll(".curr-btn"));
+      var rateNoteEl = document.getElementById("rate-note");
+
+      function updateAllPricesOnPage() {
+        productCards.forEach(function (card) {
+          var priceAll = Number(card.dataset.priceAll);
+          var priceEl = card.querySelector(".price");
+          if (priceEl && priceAll > 0) {
+            priceEl.textContent = formatMoney(priceAll);
+          }
+        });
+
+        if (currentCurrency === "ALL") {
+          rateNoteEl.style.display = "none";
+        } else {
+          var unitRate = currentCurrency === "EUR" ? (1 / fxRates.EUR) : (1 / fxRates.USD);
+          rateNoteEl.style.display = "block";
+          rateNoteEl.textContent = t("rateApprox")
+            .replace("{curr}", currentCurrency)
+            .replace("{all}", formatNumberTwoDecimals(unitRate));
+        }
+
+        renderBag();
+        if (handoffModal.classList.contains("open") && activeOrderItems.length > 0) {
+          handoffPreview.value = buildOrderMessage(activeOrderItems, getCustomerDetails());
+        }
+      }
+
+      function applyCurrency(curr) {
+        if (curr !== "ALL" && curr !== "EUR" && curr !== "USD") curr = "ALL";
+        currentCurrency = curr;
+        writeStorage(STORAGE_KEYS.currency, currentCurrency);
+
+        currencyButtons.forEach(function (btn) {
+          var isMatch = btn.dataset.curr === currentCurrency;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+
+        updateAllPricesOnPage();
+      }
+
+      currencyButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyCurrency(btn.dataset.curr);
+        });
+      });
+
+      function fetchLiveExchangeRates() {
+        var now = Date.now();
+        if (cachedRates && cachedRates.ts && (now - cachedRates.ts) < 6 * 3600 * 1000) {
+          return;
+        }
+
+        var endpoints = [
+          {
+            url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/all.min.json",
+            parse: function (data) {
+              if (data && data.all && Number(data.all.eur) > 0 && Number(data.all.usd) > 0) {
+                return { EUR: Number(data.all.eur), USD: Number(data.all.usd) };
+              }
+              return null;
+            }
+          },
+          {
+            url: "https://latest.currency-api.pages.dev/v1/currencies/all.min.json",
+            parse: function (data) {
+              if (data && data.all && Number(data.all.eur) > 0 && Number(data.all.usd) > 0) {
+                return { EUR: Number(data.all.eur), USD: Number(data.all.usd) };
+              }
+              return null;
+            }
+          },
+          {
+            url: "https://open.er-api.com/v6/latest/ALL",
+            parse: function (data) {
+              if (data && data.rates && Number(data.rates.EUR) > 0 && Number(data.rates.USD) > 0) {
+                return { EUR: Number(data.rates.EUR), USD: Number(data.rates.USD) };
+              }
+              return null;
+            }
+          }
+        ];
+
+        function tryEndpoint(index) {
+          if (index >= endpoints.length || !window.fetch) return;
+          var ep = endpoints[index];
+          fetch(ep.url)
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              return res.json();
+            })
+            .then(function (json) {
+              var parsed = ep.parse(json);
+              if (!parsed) throw new Error("Invalid rate payload");
+              fxRates.EUR = parsed.EUR;
+              fxRates.USD = parsed.USD;
+              writeStorage(STORAGE_KEYS.rates, {
+                EUR: parsed.EUR,
+                USD: parsed.USD,
+                ts: Date.now()
+              });
+              updateAllPricesOnPage();
+            })
+            .catch(function () {
+              tryEndpoint(index + 1);
+            });
+        }
+
+        tryEndpoint(0);
       }
 
       var langToggle = document.getElementById("lang-toggle");
@@ -1716,8 +2322,8 @@
       var langOptions = toArray(langToggle.querySelectorAll(".lang-option"));
 
       function getToggleMaxTravel() {
-        var w = langToggle.clientWidth || 76;
-        var tw = langThumb.offsetWidth || 35;
+        var w = langToggle.clientWidth || 72;
+        var tw = langThumb.offsetWidth || 33;
         return Math.max(0, w - tw - 4);
       }
 
@@ -1752,7 +2358,7 @@
           el.innerHTML = t(el.dataset.i18nHtml);
         });
 
-        renderBag();
+        updateAllPricesOnPage();
       }
 
       (function initDraggableToggle() {
@@ -1882,7 +2488,6 @@
       });
 
       var filterButtons = toArray(document.querySelectorAll(".filter-btn"));
-      var productCards = toArray(document.querySelectorAll(".product-card"));
       var savedFilter = readStorage(STORAGE_KEYS.filter, "all");
 
       function applyFilter(selected) {
@@ -1923,15 +2528,40 @@
         }, 3500);
       }
 
-      function copyTextSync(text) {
+      function copyTextReliable(text, visibleTextarea) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            navigator.clipboard.writeText(text).catch(function () {});
+          } catch (err) {}
+        }
+
+        if (visibleTextarea) {
+          visibleTextarea.value = text;
+          visibleTextarea.focus();
+          visibleTextarea.select();
+          try {
+            visibleTextarea.setSelectionRange(0, 99999);
+          } catch (err) {}
+          try {
+            if (document.execCommand("copy")) return true;
+          } catch (err) {}
+        }
+
         var ok = false;
         var area = document.createElement("textarea");
         area.value = text;
         area.setAttribute("readonly", "");
         area.style.position = "fixed";
         area.style.top = "0";
-        area.style.left = "-9999px";
-        area.style.opacity = "0";
+        area.style.left = "0";
+        area.style.width = "2em";
+        area.style.height = "2em";
+        area.style.padding = "0";
+        area.style.border = "none";
+        area.style.outline = "none";
+        area.style.boxShadow = "none";
+        area.style.background = "transparent";
+        area.style.opacity = "0.01";
         document.body.appendChild(area);
         area.focus();
         area.select();
@@ -1942,45 +2572,36 @@
           ok = document.execCommand("copy");
         } catch (err) {}
         document.body.removeChild(area);
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try {
-            navigator.clipboard.writeText(text).catch(function () {});
-          } catch (err) {}
-        }
         return ok;
       }
 
-      function isInAppWebView() {
-        var ua = navigator.userAgent || navigator.vendor || "";
-        return /Instagram|FBAN|FBAV|FB_IAB|TikTok|Line\//i.test(ua);
-      }
-
-      function navigateToInstagram() {
-        if (isInAppWebView()) {
-          window.location.href = IG_DM_URL;
-          return;
-        }
-        var win = null;
-        try {
-          win = window.open(IG_DM_URL, "_blank", "noopener,noreferrer");
-        } catch (err) {}
-        if (!win || win.closed || typeof win.closed === "undefined") {
-          window.location.href = IG_DM_URL;
-        }
-      }
-
-      function buildOrderMessage(itemsList) {
+      function buildOrderMessage(itemsList, details) {
         var lines = [t("dmGreeting")];
-        var total = 0;
+        var totalAll = 0;
 
         itemsList.forEach(function (entry) {
-          var sub = entry.price * entry.qty;
-          total += sub;
-          lines.push("- " + entry.qty + "x " + entry.name + " (\u20AC" + sub.toFixed(2) + ")");
+          var subAll = entry.priceAll * entry.qty;
+          totalAll += subAll;
+          lines.push("- " + entry.qty + "x " + entry.name + " (" + formatMoney(subAll) + ")");
         });
 
-        lines.push(t("dmTotal") + " \u20AC" + total.toFixed(2));
+        lines.push("");
+        var totalStr = formatMoney(totalAll);
+        if (currentCurrency !== "ALL") {
+          totalStr += " (" + formatMoney(totalAll, "ALL") + ")";
+        }
+        lines.push(t("dmTotal") + " " + totalStr);
+        lines.push("");
+        lines.push(t("dmDeliveryHeader"));
+        lines.push(t("dmFieldName") + " " + details.name);
+        lines.push(t("dmFieldPhone") + " " + details.phone);
+        lines.push(t("dmFieldEmail") + " " + details.email);
+        lines.push(t("dmFieldCity") + " " + details.city);
+        lines.push(t("dmFieldAddress") + " " + details.address);
+        if (details.notes) {
+          lines.push(t("dmFieldNotes") + " " + details.notes);
+        }
+
         return lines.join("\n");
       }
 
@@ -1990,8 +2611,12 @@
       var bagItemsHead = document.getElementById("bag-items-head");
       var bagTotalEl = document.getElementById("bag-total");
       var bagCountEl = document.getElementById("bag-count");
-      var fallbackBox = document.getElementById("copy-fallback-box");
-      var fallbackText = document.getElementById("copy-fallback-text");
+
+      var handoffModal = document.getElementById("handoff-modal");
+      var handoffPreview = document.getElementById("handoff-preview");
+      var openIgDmLink = document.getElementById("open-ig-dm-link");
+      var returnModal = document.getElementById("return-modal");
+      var activeOrderItems = [];
 
       function setDrawerOpenState(open, instant) {
         if (instant) {
@@ -2067,17 +2692,117 @@
       document.getElementById("close-bag").addEventListener("click", closeBagViaBack);
       drawerBackdrop.addEventListener("click", closeBagViaBack);
 
-      document.addEventListener("keydown", function (e) {
-        if (!bagDrawer.classList.contains("open")) return;
-        if (e.key === "Escape") {
-          e.preventDefault();
-          closeBagViaBack();
-          return;
+      function openHandoffModal(itemsList, details) {
+        activeOrderItems = itemsList.slice();
+        var message = buildOrderMessage(itemsList, details);
+        handoffPreview.value = message;
+        handoffModal.classList.add("open");
+        handoffModal.setAttribute("aria-hidden", "false");
+        copyTextReliable(message, handoffPreview);
+        showToast(t("toastCopied"));
+      }
+
+      function closeHandoffModal() {
+        handoffModal.classList.remove("open");
+        handoffModal.setAttribute("aria-hidden", "true");
+      }
+
+      function openReturnModal() {
+        closeHandoffModal();
+        returnModal.classList.add("open");
+        returnModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeReturnModal() {
+        returnModal.classList.remove("open");
+        returnModal.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("close-handoff").addEventListener("click", closeHandoffModal);
+      handoffModal.addEventListener("click", function (e) {
+        if (e.target === handoffModal) closeHandoffModal();
+      });
+
+      document.getElementById("copy-again-btn").addEventListener("click", function () {
+        copyTextReliable(handoffPreview.value, handoffPreview);
+        showToast(t("toastCopied"));
+      });
+
+      openIgDmLink.addEventListener("click", function () {
+        copyTextReliable(handoffPreview.value, handoffPreview);
+        if (bag.size > 0) {
+          writeStorage(STORAGE_KEYS.pendingReturn, { at: Date.now() });
         }
-        var tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
-        if (e.key === "Backspace" && tag !== "INPUT" && tag !== "TEXTAREA") {
-          e.preventDefault();
+      });
+
+      function checkPendingReturn() {
+        var pending = readStorage(STORAGE_KEYS.pendingReturn, null);
+        if (!pending || !pending.at) return;
+        removeStorage(STORAGE_KEYS.pendingReturn);
+        if (bag.size > 0) {
+          openReturnModal();
+        } else {
+          closeHandoffModal();
+        }
+      }
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") {
+          setTimeout(checkPendingReturn, 250);
+        }
+      });
+
+      window.addEventListener("focus", function () {
+        setTimeout(checkPendingReturn, 250);
+      });
+
+      document.getElementById("close-return").addEventListener("click", closeReturnModal);
+      returnModal.addEventListener("click", function (e) {
+        if (e.target === returnModal) closeReturnModal();
+      });
+
+      document.getElementById("keep-shopping-btn").addEventListener("click", function () {
+        closeReturnModal();
+        if (bagDrawer.classList.contains("open")) {
           closeBagViaBack();
+        }
+      });
+
+      document.getElementById("confirm-clear-bag-btn").addEventListener("click", function () {
+        bag.clear();
+        persistBag();
+        renderBag();
+        closeReturnModal();
+        if (bagDrawer.classList.contains("open")) {
+          closeBagViaBack();
+        }
+        showToast(t("toastBagCleared"));
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (returnModal.classList.contains("open")) {
+            e.preventDefault();
+            closeReturnModal();
+            return;
+          }
+          if (handoffModal.classList.contains("open")) {
+            e.preventDefault();
+            closeHandoffModal();
+            return;
+          }
+          if (bagDrawer.classList.contains("open")) {
+            e.preventDefault();
+            closeBagViaBack();
+            return;
+          }
+        }
+        if (bagDrawer.classList.contains("open") && !handoffModal.classList.contains("open") && !returnModal.classList.contains("open")) {
+          var tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+          if (e.key === "Backspace" && tag !== "INPUT" && tag !== "TEXTAREA") {
+            e.preventDefault();
+            closeBagViaBack();
+          }
         }
       });
 
@@ -2109,13 +2834,13 @@
       document.getElementById("clear-bag").addEventListener("click", function () {
         bag.clear();
         persistBag();
-        fallbackBox.classList.remove("visible");
         renderBag();
+        showToast(t("toastBagCleared"));
       });
 
       function renderBag() {
         var totalQty = 0;
-        var totalPrice = 0;
+        var totalPriceAll = 0;
         bagItemsEl.innerHTML = "";
 
         if (bag.size === 0) {
@@ -2125,14 +2850,14 @@
           bagItemsHead.style.display = "flex";
           bag.forEach(function (item, name) {
             totalQty += item.qty;
-            totalPrice += item.price * item.qty;
+            totalPriceAll += item.priceAll * item.qty;
 
             var row = document.createElement("div");
             row.className = "bag-item";
             row.innerHTML =
               "<div>" +
                 '<p class="bag-item-title">' + name + "</p>" +
-                '<p class="bag-item-price">&euro;' + item.price.toFixed(2) + " / " + t("bagEach") + "</p>" +
+                '<p class="bag-item-price">' + formatMoney(item.priceAll) + " / " + t("bagEach") + "</p>" +
               "</div>" +
               '<div class="qty-controls">' +
                 '<button class="qty-btn" type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
@@ -2161,19 +2886,19 @@
         }
 
         bagCountEl.textContent = String(totalQty);
-        bagTotalEl.textContent = "\u20AC" + totalPrice.toFixed(2);
+        bagTotalEl.textContent = formatMoney(totalPriceAll);
       }
 
       productCards.forEach(function (card) {
         var name = card.dataset.name;
-        var price = Number(card.dataset.price);
+        var priceAll = Number(card.dataset.priceAll);
 
         card.querySelector(".add-bag-btn").addEventListener("click", function () {
           var existing = bag.get(name);
           if (existing) {
             existing.qty += 1;
           } else {
-            bag.set(name, { price: price, qty: 1 });
+            bag.set(name, { priceAll: priceAll, qty: 1 });
           }
           persistBag();
           renderBag();
@@ -2181,26 +2906,34 @@
         });
 
         card.querySelector(".quick-order-btn").addEventListener("click", function () {
-          var message = buildOrderMessage([{ name: name, price: price, qty: 1 }]);
-          var copied = copyTextSync(message);
-          if (copied) {
-            showToast(t("toastCopiedIg"));
-            navigateToInstagram();
-          } else {
+          var validation = validateCustomerDetails();
+          if (!validation.valid) {
+            if (!bag.has(name)) {
+              bag.set(name, { priceAll: priceAll, qty: 1 });
+              persistBag();
+              renderBag();
+            }
             openBag(true);
-            fallbackText.value = message;
-            fallbackBox.classList.add("visible");
-            fallbackText.focus();
-            fallbackText.select();
-            showToast(t("toastCopyManual"));
+            showToast(t("toastFillDetails"));
+            setTimeout(function () {
+              if (validation.firstInvalid) validation.firstInvalid.focus();
+            }, 180);
+            return;
           }
+
+          if (!bag.has(name)) {
+            bag.set(name, { priceAll: priceAll, qty: 1 });
+            persistBag();
+            renderBag();
+          }
+          openHandoffModal([{ name: name, priceAll: priceAll, qty: 1 }], validation.details);
         });
       });
 
       function getBagItemsList() {
         var list = [];
         bag.forEach(function (item, name) {
-          list.push({ name: name, price: item.price, qty: item.qty });
+          list.push({ name: name, priceAll: item.priceAll, qty: item.qty });
         });
         return list;
       }
@@ -2210,23 +2943,19 @@
           showToast(t("toastEmptyBag"));
           return;
         }
-        var message = buildOrderMessage(getBagItemsList());
-        var copied = copyTextSync(message);
-        if (copied) {
-          fallbackBox.classList.remove("visible");
-          showToast(t("toastCopiedIg"));
-          navigateToInstagram();
-        } else {
-          fallbackText.value = message;
-          fallbackBox.classList.add("visible");
-          fallbackText.focus();
-          fallbackText.select();
-          showToast(t("toastCopyManual"));
+        var validation = validateCustomerDetails();
+        if (!validation.valid) {
+          showToast(t("toastFillDetails"));
+          if (validation.firstInvalid) validation.firstInvalid.focus();
+          return;
         }
+        openHandoffModal(getBagItemsList(), validation.details);
       });
 
+      applyCurrency(currentCurrency);
       applyLanguage(currentLang);
       applyFilter(savedFilter);
+      fetchLiveExchangeRates();
 
       var initialHash = window.location.hash;
       if (initialHash && initialHash !== "#top") {
@@ -2247,6 +2976,8 @@
           }
         }
       }
+
+      setTimeout(checkPendingReturn, 300);
     })();
   </script>
 </body>
