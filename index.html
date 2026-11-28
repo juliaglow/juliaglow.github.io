@@ -28,7 +28,7 @@
       --line: rgba(44, 29, 25, 0.13);
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --max-w: 1180px;
+      --max-w: 1120px;
     }
 
     *, *::before, *::after {
@@ -63,7 +63,7 @@
     }
 
     section[id] {
-      scroll-margin-top: 86px;
+      scroll-margin-top: 84px;
     }
 
     img {
@@ -76,7 +76,7 @@
       text-decoration: none;
     }
 
-    button, input, textarea {
+    button, textarea {
       font-family: inherit;
     }
 
@@ -84,11 +84,11 @@
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
     .eyebrow {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.18em;
@@ -101,10 +101,10 @@
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 13px 28px;
+      padding: 12px 28px;
       background-color: var(--ink);
       color: var(--bg-cream);
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       border: 1px solid var(--ink);
@@ -117,33 +117,12 @@
       color: var(--ink);
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 40px;
-      padding: 9px 16px;
-      background-color: transparent;
-      color: var(--ink);
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      border: 1px solid rgba(44, 29, 25, 0.28);
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink);
-      background-color: rgba(44, 29, 25, 0.04);
-    }
-
     .editorial-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-height: 36px;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--ink);
       background: transparent;
@@ -173,7 +152,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
+      height: 70px;
       gap: 16px;
     }
 
@@ -196,21 +175,16 @@
       flex-shrink: 0;
     }
 
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
-
     .brand-title {
       display: inline-flex;
       align-items: baseline;
-      gap: 5px;
+      gap: 0.22em;
       font-family: var(--serif);
-      font-size: 1.52rem;
+      font-size: 1.62rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+      line-height: 1;
     }
 
     .brand-title em {
@@ -218,24 +192,15 @@
       font-weight: 500;
       text-transform: none;
       letter-spacing: 0.01em;
-      font-size: 1.72rem;
+      font-size: 1.78rem;
       color: var(--rose-accent);
-    }
-
-    .brand-sub {
-      margin-top: 3px;
-      font-size: 0.56rem;
-      font-weight: 500;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
     }
 
     .main-nav {
       display: flex;
       align-items: center;
-      gap: 20px;
-      font-size: 0.86rem;
+      gap: 24px;
+      font-size: 0.88rem;
       color: var(--ink-soft);
     }
 
@@ -243,50 +208,78 @@
       color: var(--ink);
     }
 
-    .lang-switch {
+    .lang-toggle {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      border: 1px solid var(--line);
-      background-color: rgba(255, 255, 255, 0.45);
+      width: 76px;
+      height: 32px;
       padding: 2px;
-    }
-
-    .lang-btn {
-      min-width: 34px;
-      min-height: 30px;
-      padding: 3px 8px;
-      border: none;
-      background: transparent;
-      color: var(--ink-soft);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background-color: rgba(44, 29, 25, 0.05);
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      flex-shrink: 0;
     }
 
-    .lang-btn:hover {
-      color: var(--ink);
+    .lang-toggle:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
-    .lang-btn.active {
+    .lang-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 35px;
+      height: 26px;
+      border-radius: 999px;
       background-color: var(--ink);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .lang-toggle.dragging .lang-thumb {
+      transition: none;
+    }
+
+    .lang-option {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      line-height: 26px;
+      color: var(--ink-soft);
+      transition: color 0.2s ease;
+      pointer-events: none;
+    }
+
+    .lang-option.active {
       color: var(--bg-cream);
     }
 
     .bag-trigger {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 8px;
       min-height: 38px;
       padding: 6px 14px;
+      margin: 0;
       border: 1px solid var(--line);
       background-color: var(--bg-cream);
       color: var(--ink);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease;
+      flex-shrink: 0;
     }
 
     .bag-trigger:hover {
@@ -315,20 +308,20 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.96fr 1.04fr;
+      grid-template-columns: 1.04fr 0.96fr;
       align-items: center;
-      gap: 48px;
-      padding: 64px 24px;
+      gap: 56px;
+      padding: 56px 32px;
       max-width: var(--max-w);
       margin: 0 auto;
     }
 
     .hero-copy h1 {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       font-family: var(--serif);
-      font-size: clamp(2.85rem, 6vw, 4.6rem);
+      font-size: clamp(2.5rem, 3.8vw, 3.45rem);
       font-weight: 400;
-      line-height: 1.02;
+      line-height: 1.05;
       letter-spacing: -0.01em;
     }
 
@@ -337,9 +330,10 @@
     }
 
     .hero-copy p.lead {
-      margin: 0 0 32px;
-      max-width: 46ch;
-      font-size: 1rem;
+      margin: 0 0 28px;
+      max-width: 48ch;
+      font-size: 1.02rem;
+      line-height: 1.65;
       color: var(--ink-soft);
     }
 
@@ -353,7 +347,7 @@
     .hero-media {
       position: relative;
       background-color: var(--bg-sand);
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 16 / 10.5;
       overflow: hidden;
       border: 1px solid rgba(44, 29, 25, 0.08);
     }
@@ -380,15 +374,15 @@
     @supports not (aspect-ratio: 1 / 1) {
       .hero-media {
         height: 0;
-        padding-top: 62.5%;
+        padding-top: 65%;
       }
       .product-thumb {
         height: 0;
-        padding-top: 100%;
+        padding-top: 94%;
       }
       .texture-swatch {
         height: 0;
-        padding-top: 56.25%;
+        padding-top: 44%;
       }
       .hero-media img,
       .product-thumb img,
@@ -425,13 +419,13 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: center;
-      padding: 20px 0;
+      padding: 18px 0;
     }
 
     .pillar-item {
       padding: 6px 16px;
       font-family: var(--serif);
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-style: italic;
       color: var(--ink-soft);
     }
@@ -441,7 +435,7 @@
     }
 
     .collection-section {
-      padding: 84px 0 96px;
+      padding: 72px 0 88px;
     }
 
     .section-top {
@@ -449,13 +443,13 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 24px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
     }
 
     .section-top h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
       font-weight: 400;
       line-height: 1.1;
     }
@@ -466,8 +460,8 @@
 
     .section-note {
       margin: 0;
-      max-width: 38ch;
-      font-size: 0.9rem;
+      max-width: 40ch;
+      font-size: 0.92rem;
       color: var(--ink-soft);
       text-align: right;
     }
@@ -477,8 +471,8 @@
       align-items: center;
       gap: 10px;
       overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 36px;
+      padding-bottom: 14px;
+      margin-bottom: 34px;
       border-bottom: 1px solid var(--line);
       scrollbar-width: none;
     }
@@ -489,12 +483,12 @@
 
     .filter-btn {
       flex: 0 0 auto;
-      min-height: 40px;
-      padding: 8px 18px;
+      min-height: 38px;
+      padding: 7px 17px;
       border: 1px solid var(--line);
       background: transparent;
       color: var(--ink-soft);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -513,7 +507,7 @@
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 44px 28px;
+      gap: 38px 26px;
     }
 
     .product-card {
@@ -526,8 +520,8 @@
     }
 
     .product-thumb {
-      aspect-ratio: 1 / 1;
-      margin-bottom: 16px;
+      aspect-ratio: 1 / 0.94;
+      margin-bottom: 14px;
     }
 
     .product-thumb img {
@@ -539,16 +533,13 @@
     }
 
     .product-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      padding: 4px 10px;
-      background-color: rgba(250, 246, 242, 0.92);
+      display: block;
+      margin: 0 0 4px;
       font-size: 0.68rem;
-      letter-spacing: 0.12em;
+      font-weight: 500;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--rose-accent);
     }
 
     .product-meta {
@@ -562,28 +553,29 @@
     .product-meta h3 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 1.38rem;
-      font-weight: 500;
-      line-height: 1.25;
+      font-size: 1.48rem;
+      font-weight: 600;
+      line-height: 1.22;
     }
 
     .price {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.98rem;
       font-weight: 500;
       white-space: nowrap;
     }
 
     .size {
-      margin: 0 0 8px;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      color: var(--rose-accent);
+      margin: 0 0 7px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
     }
 
     .description {
-      margin: 0 0 18px;
-      font-size: 0.9rem;
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      line-height: 1.55;
       color: var(--ink-soft);
       flex-grow: 1;
     }
@@ -593,16 +585,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .add-bag-btn {
       min-height: 38px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border: 1px solid var(--line);
       background-color: transparent;
       color: var(--ink);
-      font-size: 0.8rem;
+      font-size: 0.83rem;
       font-weight: 500;
       cursor: pointer;
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -620,21 +612,21 @@
         var(--bg-blush);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 84px 0;
+      padding: 72px 0;
     }
 
     .story-header {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: end;
       gap: 32px;
-      margin-bottom: 40px;
+      margin-bottom: 34px;
     }
 
     .story-header h2 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
       font-weight: 400;
       line-height: 1.08;
     }
@@ -645,7 +637,8 @@
 
     .story-header-copy p {
       margin: 0 0 14px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      line-height: 1.65;
       color: var(--ink-soft);
     }
 
@@ -661,7 +654,7 @@
 
     .texture-swatch {
       position: relative;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 7.5;
       border: 1px solid rgba(44, 29, 25, 0.1);
       overflow: hidden;
       margin-bottom: 10px;
@@ -676,20 +669,20 @@
     .story-figure figcaption {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: var(--ink-soft);
     }
 
     .ritual-section {
-      padding: 84px 0 92px;
+      padding: 72px 0 80px;
       text-align: center;
     }
 
     .ritual-section h2 {
-      margin: 0 auto 44px;
-      max-width: 18ch;
+      margin: 0 auto 38px;
+      max-width: 20ch;
       font-family: var(--serif);
-      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-size: clamp(2.1rem, 3.2vw, 2.75rem);
       font-weight: 400;
       line-height: 1.1;
     }
@@ -702,10 +695,10 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: left;
-      padding: 28px 0;
+      padding: 26px 0;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
 
     .ritual-step {
@@ -733,26 +726,27 @@
 
     .step-num {
       font-family: var(--serif);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       color: var(--rose-accent);
     }
 
     .step-head h3 {
       margin: 0;
       font-family: var(--serif);
-      font-size: 1.35rem;
-      font-weight: 500;
+      font-size: 1.42rem;
+      font-weight: 600;
     }
 
     .ritual-step p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
       color: var(--ink-soft);
     }
 
     .site-footer {
       border-top: 1px solid var(--line);
-      padding: 32px 0;
+      padding: 30px 0;
       background-color: var(--bg-cream);
     }
 
@@ -768,7 +762,7 @@
       display: flex;
       align-items: center;
       gap: 20px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--ink-soft);
     }
 
@@ -796,7 +790,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(440px, 100vw);
+      width: min(420px, 100vw);
       background-color: var(--bg-cream);
       border-left: 1px solid var(--line);
       display: flex;
@@ -846,17 +840,17 @@
     }
 
     .empty-bag {
-      margin: 24px 0;
+      margin: 36px 0;
       text-align: center;
       color: var(--ink-soft);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     .bag-items-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .bag-section-label {
@@ -872,7 +866,7 @@
       border: none;
       background: transparent;
       color: var(--ink-soft);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       text-decoration: underline;
       cursor: pointer;
       padding: 4px 0;
@@ -887,20 +881,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .bag-item-title {
       margin: 0 0 2px;
       font-family: var(--serif);
-      font-size: 1.18rem;
-      font-weight: 500;
+      font-size: 1.24rem;
+      font-weight: 600;
     }
 
     .bag-item-price {
       margin: 0;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--ink-soft);
     }
 
@@ -923,66 +917,13 @@
     .qty-val {
       min-width: 28px;
       text-align: center;
-      font-size: 0.85rem;
-    }
-
-    .customer-details {
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .details-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .saved-badge {
-      font-size: 0.73rem;
-      color: var(--ink-soft);
-    }
-
-    .field-group {
-      margin-bottom: 11px;
-    }
-
-    .field-group label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .field-group input {
-      width: 100%;
-      min-height: 40px;
-      padding: 8px 12px;
-      border: 1px solid rgba(44, 29, 25, 0.22);
-      background-color: #fffdfb;
-      color: var(--ink);
-      font-size: 0.88rem;
-      border-radius: 0;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .field-group input:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-
-    .field-group input.field-error {
-      border-color: #a83c32;
-      background-color: #fff6f5;
+      font-size: 0.86rem;
     }
 
     .copy-fallback-box {
       display: none;
-      margin-top: 12px;
-      padding: 10px;
+      margin-top: 16px;
+      padding: 12px;
       border: 1px solid var(--line);
       background-color: #fffdfb;
     }
@@ -992,8 +933,8 @@
     }
 
     .copy-fallback-box p {
-      margin: 0 0 6px;
-      font-size: 0.76rem;
+      margin: 0 0 8px;
+      font-size: 0.8rem;
       color: var(--ink-soft);
     }
 
@@ -1004,12 +945,12 @@
       border: 1px solid var(--line);
       background: var(--bg-cream);
       color: var(--ink);
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       resize: vertical;
     }
 
     .drawer-foot {
-      padding: 16px 24px 20px;
+      padding: 18px 24px 22px;
       border-top: 1px solid var(--line);
       background-color: var(--bg-blush);
     }
@@ -1019,48 +960,42 @@
       align-items: baseline;
       justify-content: space-between;
       margin-bottom: 6px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     .bag-total-row strong {
       font-family: var(--serif);
-      font-size: 1.45rem;
-      font-weight: 500;
+      font-size: 1.5rem;
+      font-weight: 600;
     }
 
     .drawer-hint {
-      margin: 0 0 12px;
-      font-size: 0.78rem;
+      margin: 0 0 14px;
+      font-size: 0.8rem;
       color: var(--ink-soft);
       line-height: 1.45;
     }
 
-    .drawer-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .drawer-actions .btn-primary,
-    .drawer-actions .btn-secondary {
+    .drawer-foot .btn-primary {
       width: 100%;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      top: 82px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%) translateY(-14px);
       background-color: var(--ink);
       color: var(--bg-cream);
-      padding: 11px 18px;
-      font-size: 0.83rem;
+      padding: 10px 18px;
+      font-size: 0.84rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 65;
       max-width: calc(100vw - 32px);
       text-align: center;
+      box-shadow: 0 8px 24px rgba(44, 29, 25, 0.16);
     }
 
     .toast.show {
@@ -1069,6 +1004,10 @@
     }
 
     @media (max-width: 900px) {
+      .container {
+        padding: 0 24px;
+      }
+
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -1077,7 +1016,7 @@
 
       .product-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 36px 20px;
+        gap: 34px 20px;
       }
 
       .story-header {
@@ -1101,31 +1040,21 @@
     }
 
     @media (max-width: 640px) {
+      .container {
+        padding: 0 18px;
+      }
+
       .header-inner {
-        height: 66px;
-        gap: 8px;
-      }
-
-      .brand {
-        gap: 8px;
-      }
-
-      .brand-mark {
-        width: 26px;
-        height: 31px;
+        height: 64px;
+        gap: 10px;
       }
 
       .brand-title {
-        font-size: 1.18rem;
+        font-size: 1.32rem;
       }
 
       .brand-title em {
-        font-size: 1.36rem;
-      }
-
-      .brand-sub {
-        font-size: 0.48rem;
-        letter-spacing: 0.24em;
+        font-size: 1.46rem;
       }
 
       .main-nav a.hide-mobile {
@@ -1133,20 +1062,29 @@
       }
 
       .main-nav {
-        gap: 8px;
-        font-size: 0.8rem;
+        gap: 10px;
+        font-size: 0.82rem;
       }
 
-      .lang-btn {
-        min-width: 28px;
-        min-height: 28px;
-        padding: 2px 6px;
-        font-size: 0.68rem;
+      .lang-toggle {
+        width: 68px;
+        height: 30px;
+      }
+
+      .lang-thumb {
+        width: 31px;
+        height: 24px;
+      }
+
+      .lang-option {
+        font-size: 0.66rem;
+        line-height: 24px;
       }
 
       .bag-trigger {
-        padding: 5px 10px;
-        font-size: 0.78rem;
+        min-height: 34px;
+        padding: 5px 11px;
+        font-size: 0.8rem;
       }
 
       .pillars-grid {
@@ -1162,7 +1100,7 @@
       .collection-section,
       .story-band,
       .ritual-section {
-        padding: 60px 0;
+        padding: 56px 0;
       }
 
       .section-top {
@@ -1177,7 +1115,7 @@
 
       .product-grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 34px;
       }
 
       .story-gallery {
@@ -1191,25 +1129,17 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand nav-hash" href="#top" aria-label="Julia Glow">
-        <svg class="brand-mark" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="33" height="41" rx="16.5" stroke="#2c1d19" stroke-width="1.1"/>
-          <rect x="4" y="4" width="28" height="36" rx="14" stroke="#9b675f" stroke-width="0.65" stroke-opacity="0.7"/>
-          <path d="M18 7.5L18.9 9.9L21.3 10.8L18.9 11.7L18 14.1L17.1 11.7L14.7 10.8L17.1 9.9Z" fill="#9b675f"/>
-          <text x="18" y="29.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="16" font-weight="500" fill="#2c1d19">JG</text>
-        </svg>
-        <span class="brand-wordmark">
-          <span class="brand-title">Julia <em>Glow</em></span>
-          <span class="brand-sub">Beauty</span>
-        </span>
+        <span class="brand-title">Julia <em>Glow</em></span>
       </a>
       <nav class="main-nav" aria-label="Primary">
         <a class="nav-hash" href="#collection" data-i18n="navCollection">Koleksioni</a>
         <a class="hide-mobile nav-hash" href="#story" data-i18n="navAbout">Rreth nesh</a>
         <a class="hide-mobile nav-hash" href="#ritual" data-i18n="navRitual">Rituali</a>
         <a class="hide-mobile" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <div class="lang-switch" role="group" aria-label="Language">
-          <button class="lang-btn active" type="button" data-lang="sq" aria-pressed="true">SQ</button>
-          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <div class="lang-toggle" id="lang-toggle" role="switch" tabindex="0" aria-checked="false" aria-label="Language AL / EN">
+          <span class="lang-thumb" id="lang-thumb"></span>
+          <span class="lang-option active" data-lang="sq">AL</span>
+          <span class="lang-option" data-lang="en">EN</span>
         </div>
         <button class="bag-trigger" id="open-bag" type="button" aria-label="Open order bag">
           <span data-i18n="navBag">Çanta</span> <span class="bag-count" id="bag-count">0</span>
@@ -1222,10 +1152,10 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Julia Glow Beauty</p>
+          <p class="eyebrow">Julia Glow</p>
           <h1 id="hero-heading" data-i18n-html="heroTitle">Gjej kohë<br /><em>për të shkëlqyer.</em></h1>
           <p class="lead" data-i18n="heroLead">
-            Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja përfundimtare, çdo produkt të dhuron një çast kujdesi për veten.
+            Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja e fundit, çdo produkt të dhuron një çast kujdesi për veten.
           </p>
           <div class="hero-actions">
             <a class="btn-primary nav-hash" href="#collection" data-i18n="heroCta">Zbulo koleksionin</a>
@@ -1241,7 +1171,7 @@
     <div class="pillars">
       <div class="container pillars-grid">
         <div class="pillar-item" data-i18n="pillar1">Përbërës botanikë të mëndafshtë</div>
-        <div class="pillar-item" data-i18n="pillar2">Tekstura të pasura e të buta</div>
+        <div class="pillar-item" data-i18n="pillar2">Tekstura të pasura dhe të buta</div>
         <div class="pillar-item" data-i18n="pillar3">Rituale të përditshme kujdesi</div>
       </div>
     </div>
@@ -1253,7 +1183,7 @@
             <p class="eyebrow" data-i18n="collectionEyebrow">Përzgjedhja Esenciale</p>
             <h2 id="collection-heading" data-i18n-html="collectionTitle"><em>Koleksioni.</em></h2>
           </div>
-          <p class="section-note" data-i18n="collectionNote">Shto produktet në çantë ose shtyp Porosit tani për të kopjuar porosinë dhe për të na shkruar në Instagram.</p>
+          <p class="section-note" data-i18n="collectionNote">Shto produktet në çantë ose shtyp Porosit tani për të dërguar porosinë në Instagram.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter products by category">
@@ -1269,9 +1199,9 @@
         <div class="product-grid" id="product-grid">
           <article class="product-card" data-category="hair" data-name="Therapy Hair Oil" data-price="15">
             <div class="product-thumb" data-fallback="Therapy Hair Oil">
-              <span class="product-tag" data-i18n="tagHair">Flokët</span>
               <img src="images/products/therapy-hair-oil.jpeg" alt="Therapy Hair Oil" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagHair">Flokët</span>
             <div class="product-meta">
               <h3>Therapy Hair Oil</h3>
               <p class="price">&euro;15.00</p>
@@ -1286,9 +1216,9 @@
 
           <article class="product-card" data-category="body" data-name="Organic Body Butter" data-price="15">
             <div class="product-thumb" data-fallback="Organic Body Butter">
-              <span class="product-tag" data-i18n="tagBody">Trupi</span>
               <img src="images/products/organic-body-butter.jpeg" alt="Organic Body Butter" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagBody">Trupi</span>
             <div class="product-meta">
               <h3>Organic Body Butter</h3>
               <p class="price">&euro;15.00</p>
@@ -1303,15 +1233,15 @@
 
           <article class="product-card" data-category="face" data-name="Face Cleansing Balm" data-price="15">
             <div class="product-thumb" data-fallback="Face Cleansing Balm">
-              <span class="product-tag" data-i18n="tagFace">Fytyra</span>
               <img src="images/products/gentle-cleansing-balm.jpeg" alt="Face Cleansing Balm" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagFace">Fytyra</span>
             <div class="product-meta">
               <h3>Face Cleansing Balm</h3>
               <p class="price">&euro;15.00</p>
             </div>
             <p class="size">100 ml</p>
-            <p class="description" data-i18n="descCleansingBalm">Balsam i butë pastrues që shkrin grimin dhe e lë lëkurën të mëndafshtë.</p>
+            <p class="description" data-i18n="descCleansingBalm">Balsam i butë pastrues që shkrin grimin dhe e lë lëkurën të butë.</p>
             <div class="card-actions">
               <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
               <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani &#8599;</button>
@@ -1320,14 +1250,14 @@
 
           <article class="product-card" data-category="face" data-name="Sea Clay Mask" data-price="10">
             <div class="product-thumb" data-fallback="Sea Clay Mask">
-              <span class="product-tag" data-i18n="tagFace">Fytyra</span>
               <img src="images/products/sea-clay-mask.jpeg" alt="Sea Clay Mask" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagFace">Fytyra</span>
             <div class="product-meta">
               <h3>Sea Clay Mask</h3>
               <p class="price">&euro;10.00</p>
             </div>
-            <p class="description" data-i18n="descClayMask">Maskë pluhur me argjilë deti për një ritual freskues fytyre.</p>
+            <p class="description" data-i18n="descClayMask">Maskë pluhur me argjilë deti për një ritual freskues për fytyrën.</p>
             <div class="card-actions">
               <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
               <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani &#8599;</button>
@@ -1336,9 +1266,9 @@
 
           <article class="product-card" data-category="lips" data-name="Strawberry Lip Butter" data-price="10">
             <div class="product-thumb" data-fallback="Strawberry Lip Butter">
-              <span class="product-tag" data-i18n="tagLips">Buzët</span>
               <img src="images/products/lip-mask-pink.jpeg" alt="Strawberry Lip Butter" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagLips">Buzët</span>
             <div class="product-meta">
               <h3>Strawberry Lip Butter</h3>
               <p class="price">&euro;10.00</p>
@@ -1352,14 +1282,14 @@
 
           <article class="product-card" data-category="lips" data-name="Honey Lip Butter" data-price="10">
             <div class="product-thumb" data-fallback="Honey Lip Butter">
-              <span class="product-tag" data-i18n="tagLips">Buzët</span>
               <img src="images/products/lip-mask-yellow.jpeg" alt="Honey Lip Butter" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagLips">Buzët</span>
             <div class="product-meta">
               <h3>Honey Lip Butter</h3>
               <p class="price">&euro;10.00</p>
             </div>
-            <p class="description" data-i18n="descHoneyLip">Gjalpë i pasur buzësh me mjaltë për buzë të buta e të ushqyera.</p>
+            <p class="description" data-i18n="descHoneyLip">Gjalpë i pasur buzësh me mjaltë për buzë të buta dhe të ushqyera.</p>
             <div class="card-actions">
               <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
               <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani &#8599;</button>
@@ -1368,9 +1298,9 @@
 
           <article class="product-card" data-category="lash-brow" data-name="Lash + Brow Serum" data-price="10">
             <div class="product-thumb" data-fallback="Lash + Brow Serum">
-              <span class="product-tag" data-i18n="tagLash">Qerpikët &amp; Vetullat</span>
               <img src="images/products/lash-and-brow-serum.jpeg" alt="Lash + Brow Serum" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagLash">Qerpikët &amp; Vetullat</span>
             <div class="product-meta">
               <h3>Lash + Brow Serum</h3>
               <p class="price">&euro;10.00</p>
@@ -1385,9 +1315,9 @@
 
           <article class="product-card" data-category="beach" data-name="Tanning Oil" data-price="20">
             <div class="product-thumb" data-fallback="Tanning Oil">
-              <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
               <img src="images/products/tanning-oil.jpeg" alt="Tanning Oil" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
             <div class="product-meta">
               <h3>Tanning Oil</h3>
               <p class="price">&euro;20.00</p>
@@ -1402,9 +1332,9 @@
 
           <article class="product-card" data-category="beach" data-name="Body Balm" data-price="15">
             <div class="product-thumb" data-fallback="Body Balm">
-              <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
               <img src="images/products/body-balm.jpeg" alt="Body Balm" loading="lazy" />
             </div>
+            <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
             <div class="product-meta">
               <h3>Body Balm</h3>
               <p class="price">&euro;15.00</p>
@@ -1428,7 +1358,7 @@
             <h2 id="story-heading" data-i18n-html="storyTitle">Tekstura të buta.<br /><em>Krijuar me kujdes.</em></h2>
           </div>
           <div class="story-header-copy">
-            <p data-i18n="storyBody">Krijuar për ta bërë rutinën e përditshme të bukurisë më të qetë — vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.</p>
+            <p data-i18n="storyBody">Krijuar për ta bërë rutinën e përditshme të bukurisë më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.</p>
             <a class="editorial-link" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer" data-i18n="storyFollow">Ndiq @_juliaglow_ &#8599;</a>
           </div>
         </div>
@@ -1436,7 +1366,7 @@
         <div class="story-gallery">
           <figure class="story-figure">
             <div class="texture-swatch" aria-hidden="true">
-              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+              <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <linearGradient id="silk-base" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#f7ece3"/>
@@ -1449,22 +1379,22 @@
                     <stop offset="100%" stop-color="#cfa07a" stop-opacity="0"/>
                   </radialGradient>
                 </defs>
-                <rect width="640" height="360" fill="url(#silk-base)"/>
-                <rect width="640" height="360" fill="url(#amber-glow)"/>
-                <path d="M-20 260 C130 190, 270 310, 430 220 C520 170, 590 195, 670 150 L670 380 L-20 380 Z" fill="#fffaf6" fill-opacity="0.42"/>
-                <path d="M-20 305 C160 245, 310 340, 490 265 C565 235, 615 245, 670 225 L670 380 L-20 380 Z" fill="#fffaf6" fill-opacity="0.55"/>
-                <circle cx="420" cy="145" r="46" fill="#e2ae6e" fill-opacity="0.22"/>
-                <circle cx="420" cy="145" r="46" fill="none" stroke="#fffaf6" stroke-opacity="0.65" stroke-width="1"/>
-                <ellipse cx="406" cy="130" rx="12" ry="6" transform="rotate(-28 406 130)" fill="#fffaf6" fill-opacity="0.6"/>
-                <circle cx="476" cy="194" r="20" fill="#d9a162" fill-opacity="0.25"/>
-                <circle cx="476" cy="194" r="20" fill="none" stroke="#fffaf6" stroke-opacity="0.6" stroke-width="0.9"/>
+                <rect width="640" height="300" fill="url(#silk-base)"/>
+                <rect width="640" height="300" fill="url(#amber-glow)"/>
+                <path d="M-20 215 C130 155, 270 255, 430 180 C520 140, 590 160, 670 120 L670 320 L-20 320 Z" fill="#fffaf6" fill-opacity="0.42"/>
+                <path d="M-20 255 C160 205, 310 280, 490 215 C565 190, 615 200, 670 185 L670 320 L-20 320 Z" fill="#fffaf6" fill-opacity="0.55"/>
+                <circle cx="420" cy="122" r="40" fill="#e2ae6e" fill-opacity="0.22"/>
+                <circle cx="420" cy="122" r="40" fill="none" stroke="#fffaf6" stroke-opacity="0.65" stroke-width="1"/>
+                <ellipse cx="408" cy="109" rx="10" ry="5" transform="rotate(-28 408 109)" fill="#fffaf6" fill-opacity="0.6"/>
+                <circle cx="470" cy="164" r="18" fill="#d9a162" fill-opacity="0.25"/>
+                <circle cx="470" cy="164" r="18" fill="none" stroke="#fffaf6" stroke-opacity="0.6" stroke-width="0.9"/>
               </svg>
             </div>
             <figcaption data-i18n="captionOils">Vajra botanikë të ndritshëm</figcaption>
           </figure>
           <figure class="story-figure">
             <div class="texture-swatch" aria-hidden="true">
-              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+              <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice">
                 <defs>
                   <linearGradient id="cream-base" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#fbf6f2"/>
@@ -1476,15 +1406,15 @@
                     <stop offset="100%" stop-color="#e6d1c7" stop-opacity="0.35"/>
                   </linearGradient>
                 </defs>
-                <rect width="640" height="360" fill="url(#cream-base)"/>
-                <path d="M40 360 C95 210, 220 120, 390 110 C510 102, 595 145, 650 215 L650 360 Z" fill="url(#cream-ridge)"/>
-                <path d="M115 360 C165 240, 275 168, 425 162 C525 158, 595 192, 650 250 L650 360 Z" fill="#faf4ef" fill-opacity="0.72"/>
-                <path d="M195 360 C240 272, 330 216, 460 214 C545 212, 605 240, 650 288 L650 360 Z" fill="#ffffff" fill-opacity="0.78"/>
-                <path d="M135 280 C205 205, 315 162, 455 165" fill="none" stroke="#cfaea1" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M215 315 C280 252, 375 218, 495 222" fill="none" stroke="#cfaea1" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/>
+                <rect width="640" height="300" fill="url(#cream-base)"/>
+                <path d="M40 300 C95 175, 220 100, 390 92 C510 86, 595 120, 650 180 L650 300 Z" fill="url(#cream-ridge)"/>
+                <path d="M115 300 C165 200, 275 140, 425 135 C525 132, 595 160, 650 210 L650 300 Z" fill="#faf4ef" fill-opacity="0.72"/>
+                <path d="M195 300 C240 226, 330 180, 460 178 C545 176, 605 200, 650 240 L650 300 Z" fill="#ffffff" fill-opacity="0.78"/>
+                <path d="M135 235 C205 170, 315 135, 455 138" fill="none" stroke="#cfaea1" stroke-opacity="0.35" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M215 265 C280 210, 375 182, 495 185" fill="none" stroke="#cfaea1" stroke-opacity="0.3" stroke-width="1.2" stroke-linecap="round"/>
               </svg>
             </div>
-            <figcaption data-i18n="captionButters">Gjalpë kremoz për trupin &amp; buzët</figcaption>
+            <figcaption data-i18n="captionButters">Gjalpë kremoz për trupin dhe buzët</figcaption>
           </figure>
         </div>
       </div>
@@ -1508,7 +1438,7 @@
               <span class="step-num">02</span>
               <h3 data-i18n="step2Title">Ushqe</h3>
             </div>
-            <p data-i18n="step2Body">Masazho Therapy Hair Oil në flokë dhe ushqe qerpikët e vetullat para gjumit.</p>
+            <p data-i18n="step2Body">Masazho Therapy Hair Oil në flokë dhe ushqe qerpikët dhe vetullat para gjumit.</p>
           </div>
           <div class="ritual-step">
             <div class="step-head">
@@ -1533,10 +1463,7 @@
           <path d="M18 7.5L18.9 9.9L21.3 10.8L18.9 11.7L18 14.1L17.1 11.7L14.7 10.8L17.1 9.9Z" fill="#9b675f"/>
           <text x="18" y="29.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="16" font-weight="500" fill="#2c1d19">JG</text>
         </svg>
-        <span class="brand-wordmark">
-          <span class="brand-title">Julia <em>Glow</em></span>
-          <span class="brand-sub">Beauty</span>
-        </span>
+        <span class="brand-title">Julia <em>Glow</em></span>
       </a>
       <div class="footer-links">
         <a href="https://juliaglow.al">juliaglow.al</a>
@@ -1561,25 +1488,6 @@
       </div>
       <div id="bag-items"></div>
 
-      <div class="customer-details">
-        <div class="details-head">
-          <p class="bag-section-label" data-i18n="detailsLabel">Të dhënat e dërgesës</p>
-          <span class="saved-badge" id="saved-badge" data-i18n="detailsSaved">Ruhet në shfletues</span>
-        </div>
-        <div class="field-group">
-          <label for="cust-name" data-i18n="labelName">Emri dhe Mbiemri *</label>
-          <input type="text" id="cust-name" name="name" autocomplete="name" placeholder="p.sh. Ana Hoxha" />
-        </div>
-        <div class="field-group">
-          <label for="cust-email" data-i18n="labelEmail">Email *</label>
-          <input type="email" id="cust-email" name="email" autocomplete="email" placeholder="p.sh. ana@email.com" />
-        </div>
-        <div class="field-group">
-          <label for="cust-address" data-i18n="labelAddress">Adresa &amp; Qyteti *</label>
-          <input type="text" id="cust-address" name="street-address" autocomplete="street-address" placeholder="p.sh. Rruga e Kavajës, Tiranë" />
-        </div>
-      </div>
-
       <div class="copy-fallback-box" id="copy-fallback-box">
         <p data-i18n="fallbackCopyHint">Kopjo mesazhin e mëposhtëm dhe dërgoje te @_juliaglow_ në Instagram:</p>
         <textarea id="copy-fallback-text" readonly></textarea>
@@ -1587,14 +1495,11 @@
     </div>
     <div class="drawer-foot">
       <div class="bag-total-row">
-        <span data-i18n="bagTotalLabel">Totali i vlerësuar</span>
+        <span data-i18n="bagTotalLabel">Totali</span>
         <strong id="bag-total">&euro;0.00</strong>
       </div>
-      <p class="drawer-hint" data-i18n="drawerHint">Mesazhi kopjohet automatikisht me të dhënat tuaja për ta ngjitur direkt në Instagram DM.</p>
-      <div class="drawer-actions">
-        <button class="btn-primary" id="checkout-ig" type="button" data-i18n="btnCheckoutIg">Kopjo porosinë &amp; hap Instagram &#8599;</button>
-        <button class="btn-secondary" id="copy-only-btn" type="button" data-i18n="btnCopyOnly">Kopjo vetëm tekstin e porosisë</button>
-      </div>
+      <p class="drawer-hint" data-i18n="drawerHint">Porosia kopjohet automatikisht, mjafton ta ngjitësh (Paste) në bisedën e Instagram-it.</p>
+      <button class="btn-primary" id="checkout-ig" type="button" data-i18n="btnCheckoutIg">Porosit &#8599;</button>
     </div>
   </aside>
 
@@ -1607,7 +1512,6 @@
       var STORAGE_KEYS = {
         lang: "jg_lang_v1",
         bag: "jg_bag_v1",
-        customer: "jg_customer_v1",
         filter: "jg_filter_v1"
       };
 
@@ -1620,15 +1524,15 @@
           navRitual: "Rituali",
           navBag: "Çanta",
           heroTitle: "Gjej kohë<br /><em>për të shkëlqyer.</em>",
-          heroLead: "Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja përfundimtare, çdo produkt të dhuron një çast kujdesi për veten.",
+          heroLead: "Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja e fundit, çdo produkt të dhuron një çast kujdesi për veten.",
           heroCta: "Zbulo koleksionin",
           heroIg: "Shkruaj në Instagram \u2197",
           pillar1: "Përbërës botanikë të mëndafshtë",
-          pillar2: "Tekstura të pasura e të buta",
+          pillar2: "Tekstura të pasura dhe të buta",
           pillar3: "Rituale të përditshme kujdesi",
           collectionEyebrow: "Përzgjedhja Esenciale",
           collectionTitle: "<em>Koleksioni.</em>",
-          collectionNote: "Shto produktet në çantë ose shtyp Porosit tani për të kopjuar porosinë dhe për të na shkruar në Instagram.",
+          collectionNote: "Shto produktet në çantë ose shtyp Porosit tani për të dërguar porosinë në Instagram.",
           filterAll: "Të gjitha (9)",
           filterHair: "Flokët",
           filterBody: "Trupi",
@@ -1644,10 +1548,10 @@
           tagBeach: "Plazhi",
           descHairOil: "Vaj ushqyes për skalpin dhe gjatësinë e flokëve.",
           descBodyButter: "Gjalpë kremoz trupi kur lëkura ka nevojë për hidratim të thellë.",
-          descCleansingBalm: "Balsam i butë pastrues që shkrin grimin dhe e lë lëkurën të mëndafshtë.",
-          descClayMask: "Maskë pluhur me argjilë deti për një ritual freskues fytyre.",
+          descCleansingBalm: "Balsam i butë pastrues që shkrin grimin dhe e lë lëkurën të butë.",
+          descClayMask: "Maskë pluhur me argjilë deti për një ritual freskues për fytyrën.",
           descStrawberryLip: "Gjalpë kremoz buzësh me aromë luleshtrydheje për kujdes të përditshëm.",
-          descHoneyLip: "Gjalpë i pasur buzësh me mjaltë për buzë të buta e të ushqyera.",
+          descHoneyLip: "Gjalpë i pasur buzësh me mjaltë për buzë të buta dhe të ushqyera.",
           descLashSerum: "Serum ushqyes dhe forcues për qerpikët dhe vetullat.",
           descTanningOil: "Vaj i mëndafshtë bronzues që i jep lëkurës një shkëlqim të artë.",
           descBodyBalm: "Balsam i pasur trupi për lëkurë të butë dhe shkëlqim të ngrohtë.",
@@ -1655,16 +1559,16 @@
           btnOrderNow: "Porosit tani \u2197",
           storyEyebrow: "Historia e Markës",
           storyTitle: "Tekstura të buta.<br /><em>Krijuar me kujdes.</em>",
-          storyBody: "Krijuar për ta bërë rutinën e përditshme të bukurisë më të qetë — vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.",
+          storyBody: "Krijuar për ta bërë rutinën e përditshme të bukurisë më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.",
           storyFollow: "Ndiq @_juliaglow_ \u2197",
           captionOils: "Vajra botanikë të ndritshëm",
-          captionButters: "Gjalpë kremoz për trupin & buzët",
+          captionButters: "Gjalpë kremoz për trupin dhe buzët",
           ritualEyebrow: "Si të Shkëlqesh",
           ritualTitle: "Një ritual i vogël.<br /><em>Një fillim i bukur.</em>",
           step1Title: "Pastro",
           step1Body: "Hiq lodhjen e ditës me Face Cleansing Balm ose fresko lëkurën me Sea Clay Mask.",
           step2Title: "Ushqe",
-          step2Body: "Masazho Therapy Hair Oil në flokë dhe ushqe qerpikët e vetullat para gjumit.",
+          step2Body: "Masazho Therapy Hair Oil në flokë dhe ushqe qerpikët dhe vetullat para gjumit.",
           step3Title: "Shkëlqe",
           step3Body: "Ruaj butësinë me Organic Body Butter, gjalpin e buzëve me mjaltë ose luleshtrydhe dhe pak Tanning Oil.",
           ritualCta: "Vizito @_juliaglow_",
@@ -1674,33 +1578,16 @@
           bagClear: "Pastro çantën",
           bagEmpty: "Çanta juaj është bosh. Shtoni produktet e preferuara nga koleksioni.",
           bagEach: "copë",
-          detailsLabel: "Të dhënat e dërgesës",
-          detailsSaved: "Ruhet në shfletues",
-          detailsUpdated: "U ruajt",
-          labelName: "Emri dhe Mbiemri *",
-          phName: "p.sh. Ana Hoxha",
-          labelEmail: "Email *",
-          phEmail: "p.sh. ana@email.com",
-          labelAddress: "Adresa & Qyteti *",
-          phAddress: "p.sh. Rruga e Kavajës, Tiranë",
           fallbackCopyHint: "Kopjo mesazhin e mëposhtëm dhe dërgoje te @_juliaglow_ në Instagram:",
-          bagTotalLabel: "Totali i vlerësuar",
-          drawerHint: "Mesazhi kopjohet automatikisht me të dhënat tuaja për ta ngjitur direkt në Instagram DM.",
-          btnCheckoutIg: "Kopjo porosinë & hap Instagram \u2197",
-          btnCopyOnly: "Kopjo vetëm tekstin e porosisë",
+          bagTotalLabel: "Totali",
+          drawerHint: "Porosia kopjohet automatikisht, mjafton ta ngjitësh (Paste) në bisedën e Instagram-it.",
+          btnCheckoutIg: "Porosit \u2197",
           toastAdded: "U shtua {name} në çantë",
-          toastFillDetails: "Plotësoni Emrin, Email-in dhe Adresën para porosisë",
-          toastCompleteDetailsQuick: "Plotësoni të dhënat tuaja më poshtë për ta dërguar porosinë",
           toastEmptyBag: "Shtoni të paktën një produkt në çantë",
-          toastCopiedIg: "Porosia u kopjua — ngjiteni në Instagram DM",
-          toastCopiedOnly: "Teksti i porosisë u kopjua",
-          toastCopyManual: "Kopjoni tekstin nga kutia më poshtë dhe dërgojeni në Instagram",
+          toastCopiedIg: "Porosia u kopjua. Bëj Paste në Instagram.",
+          toastCopyManual: "Kopjo porosinë më poshtë dhe dërgoje në Instagram.",
           dmGreeting: "Përshëndetje Julia Glow! Do të doja të porosisja:",
-          dmTotal: "Totali:",
-          dmDetailsHeader: "Të dhënat e dërgesës:",
-          dmName: "Emri:",
-          dmEmail: "Email:",
-          dmAddress: "Adresa:"
+          dmTotal: "Totali:"
         },
         en: {
           pageTitle: "Julia Glow | Everyday Beauty Rituals",
@@ -1718,7 +1605,7 @@
           pillar3: "Everyday self-care rituals",
           collectionEyebrow: "The Essential Edit",
           collectionTitle: "The <em>collection.</em>",
-          collectionNote: "Add items to your bag or tap Order now to copy your order and message us on Instagram.",
+          collectionNote: "Add items to your bag or tap Order now to send your order on Instagram.",
           filterAll: "All (9)",
           filterHair: "Hair",
           filterBody: "Body",
@@ -1745,7 +1632,7 @@
           btnOrderNow: "Order now \u2197",
           storyEyebrow: "Behind the Brand",
           storyTitle: "Soft textures.<br /><em>Refined with care.</em>",
-          storyBody: "Created to make daily beauty feel unhurried — comforting oils, whipped butters and gentle staples designed to sit effortlessly on your vanity and in your bag.",
+          storyBody: "Created to make daily beauty feel unhurried, with comforting oils, whipped butters and gentle staples designed to sit effortlessly on your vanity and in your bag.",
           storyFollow: "Follow @_juliaglow_ \u2197",
           captionOils: "Luminous botanical oils",
           captionButters: "Whipped body & lip butters",
@@ -1762,35 +1649,18 @@
           bagTitle: "Your <em>bag</em>",
           bagProductsLabel: "Items",
           bagClear: "Clear bag",
-          bagEmpty: "Your bag is empty. Add your favourites from the collection to send them together.",
+          bagEmpty: "Your bag is empty. Add your favourites from the collection.",
           bagEach: "each",
-          detailsLabel: "Delivery details",
-          detailsSaved: "Saved in browser",
-          detailsUpdated: "Saved",
-          labelName: "Name & Surname *",
-          phName: "e.g. Ana Hoxha",
-          labelEmail: "Email *",
-          phEmail: "e.g. ana@email.com",
-          labelAddress: "Address & City *",
-          phAddress: "e.g. Rruga e Kavajës, Tirana",
           fallbackCopyHint: "Copy the message below and send it to @_juliaglow_ on Instagram:",
-          bagTotalLabel: "Estimated total",
-          drawerHint: "Your order and delivery details are copied automatically so you can paste them into our Instagram DM.",
-          btnCheckoutIg: "Copy order & open Instagram \u2197",
-          btnCopyOnly: "Copy order text only",
+          bagTotalLabel: "Total",
+          drawerHint: "Your order is copied automatically. Just paste it into the Instagram chat.",
+          btnCheckoutIg: "Order \u2197",
           toastAdded: "Added {name} to your bag",
-          toastFillDetails: "Please enter your Name, Email and Address before ordering",
-          toastCompleteDetailsQuick: "Enter your delivery details below to send your order",
-          toastEmptyBag: "Add at least one item to your bag first",
-          toastCopiedIg: "Order copied — paste in Instagram DM",
-          toastCopiedOnly: "Order text copied to clipboard",
-          toastCopyManual: "Copy the text from the box below and send it on Instagram",
+          toastEmptyBag: "Add at least one item to your bag",
+          toastCopiedIg: "Order copied. Paste it in Instagram chat.",
+          toastCopyManual: "Copy the text below and send it on Instagram.",
           dmGreeting: "Hi Julia Glow! I would like to order:",
-          dmTotal: "Total:",
-          dmDetailsHeader: "Delivery details:",
-          dmName: "Name:",
-          dmEmail: "Email:",
-          dmAddress: "Address:"
+          dmTotal: "Total:"
         }
       };
 
@@ -1823,61 +1693,6 @@
         return pack[key] !== undefined ? pack[key] : (I18N.sq[key] || key);
       }
 
-      var custNameInput = document.getElementById("cust-name");
-      var custEmailInput = document.getElementById("cust-email");
-      var custAddressInput = document.getElementById("cust-address");
-      var savedBadge = document.getElementById("saved-badge");
-
-      var savedCustomer = readStorage(STORAGE_KEYS.customer, { name: "", email: "", address: "" });
-      custNameInput.value = savedCustomer.name || "";
-      custEmailInput.value = savedCustomer.email || "";
-      custAddressInput.value = savedCustomer.address || "";
-
-      function getCustomerDetails() {
-        return {
-          name: custNameInput.value.trim(),
-          email: custEmailInput.value.trim(),
-          address: custAddressInput.value.trim()
-        };
-      }
-
-      function saveCustomerDetails() {
-        var details = getCustomerDetails();
-        writeStorage(STORAGE_KEYS.customer, details);
-        savedBadge.textContent = t("detailsUpdated");
-        setTimeout(function () {
-          savedBadge.textContent = t("detailsSaved");
-        }, 1600);
-      }
-
-      [custNameInput, custEmailInput, custAddressInput].forEach(function (input) {
-        input.addEventListener("input", function () {
-          input.classList.remove("field-error");
-          saveCustomerDetails();
-        });
-      });
-
-      function validateCustomerDetails(focusMissing) {
-        var details = getCustomerDetails();
-        var missing = null;
-        if (!details.name) {
-          custNameInput.classList.add("field-error");
-          if (!missing) missing = custNameInput;
-        }
-        if (!details.email || details.email.indexOf("@") === -1) {
-          custEmailInput.classList.add("field-error");
-          if (!missing) missing = custEmailInput;
-        }
-        if (!details.address) {
-          custAddressInput.classList.add("field-error");
-          if (!missing) missing = custAddressInput;
-        }
-        if (missing && focusMissing) {
-          missing.focus();
-        }
-        return !missing;
-      }
-
       var bag = new Map();
       var storedBag = readStorage(STORAGE_KEYS.bag, []);
       if (Array.isArray(storedBag)) {
@@ -1896,6 +1711,26 @@
         writeStorage(STORAGE_KEYS.bag, arr);
       }
 
+      var langToggle = document.getElementById("lang-toggle");
+      var langThumb = document.getElementById("lang-thumb");
+      var langOptions = toArray(langToggle.querySelectorAll(".lang-option"));
+
+      function getToggleMaxTravel() {
+        var w = langToggle.clientWidth || 76;
+        var tw = langThumb.offsetWidth || 35;
+        return Math.max(0, w - tw - 4);
+      }
+
+      function syncToggleVisual(lang) {
+        var isEn = lang === "en";
+        var travel = isEn ? getToggleMaxTravel() : 0;
+        langThumb.style.transform = "translateX(" + travel + "px)";
+        langToggle.setAttribute("aria-checked", isEn ? "true" : "false");
+        langOptions.forEach(function (opt) {
+          opt.classList.toggle("active", opt.dataset.lang === lang);
+        });
+      }
+
       function applyLanguage(lang) {
         currentLang = lang === "en" ? "en" : "sq";
         writeStorage(STORAGE_KEYS.lang, currentLang);
@@ -1907,11 +1742,7 @@
           metaDesc.setAttribute("content", t("pageDesc"));
         }
 
-        toArray(document.querySelectorAll(".lang-btn")).forEach(function (btn) {
-          var active = btn.dataset.lang === currentLang;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
+        syncToggleVisual(currentLang);
 
         toArray(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
           el.textContent = t(el.dataset.i18n);
@@ -1921,18 +1752,116 @@
           el.innerHTML = t(el.dataset.i18nHtml);
         });
 
-        custNameInput.placeholder = t("phName");
-        custEmailInput.placeholder = t("phEmail");
-        custAddressInput.placeholder = t("phAddress");
-
         renderBag();
       }
 
-      toArray(document.querySelectorAll(".lang-btn")).forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyLanguage(btn.dataset.lang);
+      (function initDraggableToggle() {
+        var dragging = false;
+        var moved = false;
+        var startX = 0;
+        var startOffset = 0;
+        var currentOffset = 0;
+
+        function onDown(clientX) {
+          dragging = true;
+          moved = false;
+          startX = clientX;
+          startOffset = currentLang === "en" ? getToggleMaxTravel() : 0;
+          currentOffset = startOffset;
+          langToggle.classList.add("dragging");
+        }
+
+        function onMove(clientX) {
+          if (!dragging) return;
+          var dx = clientX - startX;
+          if (Math.abs(dx) > 3) moved = true;
+          var maxT = getToggleMaxTravel();
+          currentOffset = Math.max(0, Math.min(maxT, startOffset + dx));
+          langThumb.style.transform = "translateX(" + currentOffset + "px)";
+          var mid = maxT / 2;
+          var previewLang = currentOffset >= mid ? "en" : "sq";
+          langOptions.forEach(function (opt) {
+            opt.classList.toggle("active", opt.dataset.lang === previewLang);
+          });
+        }
+
+        function onUp(clientX) {
+          if (!dragging) return;
+          dragging = false;
+          langToggle.classList.remove("dragging");
+          var maxT = getToggleMaxTravel();
+          if (!moved) {
+            var rect = langToggle.getBoundingClientRect();
+            var clickRatio = (clientX - rect.left) / (rect.width || 1);
+            if (clickRatio < 0.45) {
+              applyLanguage("sq");
+            } else if (clickRatio > 0.55) {
+              applyLanguage("en");
+            } else {
+              applyLanguage(currentLang === "sq" ? "en" : "sq");
+            }
+          } else {
+            var targetLang = currentOffset >= maxT / 2 ? "en" : "sq";
+            applyLanguage(targetLang);
+          }
+        }
+
+        if (window.PointerEvent) {
+          langToggle.addEventListener("pointerdown", function (e) {
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+            onDown(e.clientX);
+            try {
+              langToggle.setPointerCapture(e.pointerId);
+            } catch (err) {}
+          });
+          langToggle.addEventListener("pointermove", function (e) {
+            onMove(e.clientX);
+          });
+          langToggle.addEventListener("pointerup", function (e) {
+            onUp(e.clientX);
+          });
+          langToggle.addEventListener("pointercancel", function (e) {
+            onUp(e.clientX);
+          });
+        } else {
+          langToggle.addEventListener("mousedown", function (e) {
+            onDown(e.clientX);
+          });
+          window.addEventListener("mousemove", function (e) {
+            onMove(e.clientX);
+          });
+          window.addEventListener("mouseup", function (e) {
+            onUp(e.clientX);
+          });
+          langToggle.addEventListener("touchstart", function (e) {
+            if (e.touches && e.touches[0]) onDown(e.touches[0].clientX);
+          }, { passive: true });
+          langToggle.addEventListener("touchmove", function (e) {
+            if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
+          }, { passive: true });
+          langToggle.addEventListener("touchend", function (e) {
+            var cx = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : startX;
+            onUp(cx);
+          });
+        }
+
+        langToggle.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            applyLanguage("sq");
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            applyLanguage("en");
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            applyLanguage(currentLang === "sq" ? "en" : "sq");
+          }
         });
-      });
+
+        window.addEventListener("resize", function () {
+          syncToggleVisual(currentLang);
+        });
+      })();
 
       toArray(document.querySelectorAll("img")).forEach(function (img) {
         if (IMAGE_BASE) {
@@ -1991,7 +1920,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
           toast.classList.remove("show");
-        }, 3400);
+        }, 3500);
       }
 
       function copyTextSync(text) {
@@ -2042,7 +1971,6 @@
       }
 
       function buildOrderMessage(itemsList) {
-        var details = getCustomerDetails();
         var lines = [t("dmGreeting")];
         var total = 0;
 
@@ -2053,12 +1981,6 @@
         });
 
         lines.push(t("dmTotal") + " \u20AC" + total.toFixed(2));
-        lines.push("");
-        lines.push(t("dmDetailsHeader"));
-        lines.push(t("dmName") + " " + details.name);
-        lines.push(t("dmEmail") + " " + details.email);
-        lines.push(t("dmAddress") + " " + details.address);
-
         return lines.join("\n");
       }
 
@@ -2259,18 +2181,6 @@
         });
 
         card.querySelector(".quick-order-btn").addEventListener("click", function () {
-          if (!validateCustomerDetails(false)) {
-            if (!bag.has(name)) {
-              bag.set(name, { price: price, qty: 1 });
-              persistBag();
-              renderBag();
-            }
-            openBag(true);
-            validateCustomerDetails(true);
-            showToast(t("toastCompleteDetailsQuick"));
-            return;
-          }
-
           var message = buildOrderMessage([{ name: name, price: price, qty: 1 }]);
           var copied = copyTextSync(message);
           if (copied) {
@@ -2300,39 +2210,12 @@
           showToast(t("toastEmptyBag"));
           return;
         }
-        if (!validateCustomerDetails(true)) {
-          showToast(t("toastFillDetails"));
-          return;
-        }
         var message = buildOrderMessage(getBagItemsList());
         var copied = copyTextSync(message);
         if (copied) {
           fallbackBox.classList.remove("visible");
           showToast(t("toastCopiedIg"));
           navigateToInstagram();
-        } else {
-          fallbackText.value = message;
-          fallbackBox.classList.add("visible");
-          fallbackText.focus();
-          fallbackText.select();
-          showToast(t("toastCopyManual"));
-        }
-      });
-
-      document.getElementById("copy-only-btn").addEventListener("click", function () {
-        if (bag.size === 0) {
-          showToast(t("toastEmptyBag"));
-          return;
-        }
-        if (!validateCustomerDetails(true)) {
-          showToast(t("toastFillDetails"));
-          return;
-        }
-        var message = buildOrderMessage(getBagItemsList());
-        var copied = copyTextSync(message);
-        if (copied) {
-          fallbackBox.classList.remove("visible");
-          showToast(t("toastCopiedOnly"));
         } else {
           fallbackText.value = message;
           fallbackBox.classList.add("visible");
