@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Julia Glow brings together silky body oils, rich butters and gentle essentials for skin, hair and lips." />
+  <meta name="theme-color" content="#faf6f2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Julia Glow" />
+  <meta property="og:title" content="Julia Glow | Everyday Beauty Rituals" />
+  <meta property="og:description" content="Silky body oils, rich butters and gentle essentials for skin, hair and lips." />
+  <meta property="og:url" content="https://juliaglow.al" />
+  <meta property="og:image" content="https://juliaglow.al/images/hero-banner.jpg" />
+  <title>Julia Glow | Everyday Beauty Rituals</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c1d19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23faf6f2'%3EJG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf6f2;
+      --bg-blush: #f2e5df;
+      --bg-sand: #ebe0d8;
+      --ink: #2c1d19;
+      --ink-soft: #6a5751;
+      --rose-accent: #9b675f;
+      --line: rgba(44, 29, 25, 0.13);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 13px 28px;
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
+    .editorial-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(44, 29, 25, 0.4);
+      padding: 4px 0 3px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .editorial-link:hover {
+      color: var(--rose-accent);
+      border-color: var(--rose-accent);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 246, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+
+    .main-nav a:hover {
+      color: var(--ink);
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .bag-trigger:hover {
+      border-color: var(--ink);
+    }
+
+    .bag-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      font-size: 0.72rem;
+      border-radius: 999px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #f6ece6 0%, #eddcd3 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 48px;
+      padding: 64px 24px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(2.85rem, 6vw, 4.6rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-copy h1 em {
+      font-style: italic;
+    }
+
+    .hero-copy p.lead {
+      margin: 0 0 32px;
+      max-width: 46ch;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .hero-media,
+    .product-thumb,
+    .story-figure-frame,
+    .ritual-banner {
+      position: relative;
+      background-color: var(--bg-sand);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      aspect-ratio: 4 / 5;
+    }
+
+    .hero-media img,
+    .product-thumb img,
+    .story-figure-frame img,
+    .ritual-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-missing {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #efe4dc 0%, #e5d5cb 100%);
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    .img-missing img {
+      display: none;
+    }
+
+    .pillars {
+      border-bottom: 1px solid var(--line);
+      background-color: var(--bg-cream);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .pillar-item {
+      padding: 6px 16px;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .pillar-item + .pillar-item {
+      border-left: 1px solid var(--line);
+    }
+
+    .collection-section {
+      padding: 84px 0 96px;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .section-top h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .section-top h2 em {
+      font-style: italic;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 36ch;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      text-align: right;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 8px 18px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg-cream);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px 28px;
+    }
+
+    .product-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card.hidden {
+      display: none;
+    }
+
+    .product-thumb {
+      aspect-ratio: 1 / 1;
+      margin-bottom: 16px;
+    }
+
+    .product-thumb img {
+      transition: transform 0.45s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.03);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      background-color: rgba(250, 246, 242, 0.92);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .product-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .product-meta h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .price {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .size {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--rose-accent);
+    }
+
+    .description {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      flex-grow: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .add-bag-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border: 1px solid var(--line);
+      background-color: transparent;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .add-bag-btn:hover {
+      border-color: var(--ink);
+      background-color: var(--ink);
+      color: var(--bg-cream);
+    }
+
+    .story-band {
+      background-color: var(--bg-blush);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 84px 0;
+    }
+
+    .story-header {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .story-header h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .story-header h2 em {
+      font-style: italic;
+    }
+
+    .story-header-copy p {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .story-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .story-figure {
+      margin: 0;
+    }
+
+    .story-figure-frame {
+      aspect-ratio: 4 / 3;
+      margin-bottom: 10px;
+    }
+
+    .story-figure figcaption {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .ritual-section {
+      padding: 84px 0 92px;
+      text-align: center;
+    }
+
+    .ritual-section h2 {
+      margin: 0 auto 44px;
+      max-width: 18ch;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .ritual-section h2 em {
+      font-style: italic;
+    }
+
+    .ritual-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: left;
+      margin-bottom: 44px;
+    }
+
+    .ritual-step {
+      padding: 8px 28px;
+    }
+
+    .ritual-step:first-child {
+      padding-left: 0;
+    }
+
+    .ritual-step:last-child {
+      padding-right: 0;
+    }
+
+    .ritual-step + .ritual-step {
+      border-left: 1px solid var(--line);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      color: var(--rose-accent);
+    }
+
+    .step-head h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .ritual-step p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .ritual-banner {
+      aspect-ratio: 21 / 8;
+      margin-bottom: 36px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      background-color: var(--bg-cream);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(44, 29, 25, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 100vw);
+      background-color: var(--bg-cream);
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 55;
+    }
+
+    .bag-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+
+    .close-drawer {
+      min-width: 40px;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+
+    .empty-bag {
+      margin: 32px 0;
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+
+    .bag-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bag-item-title {
+      margin: 0 0 2px;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .bag-item-price {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+    }
+
+    .qty-btn {
+      min-width: 34px;
+      min-height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .drawer-foot {
+      padding: 20px 24px 24px;
+      border-top: 1px solid var(--line);
+      background-color: var(--bg-blush);
+    }
+
+    .bag-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .bag-total-row strong {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+
+    .drawer-hint {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .drawer-foot .btn-primary {
+      width: 100%;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--ink);
+      color: var(--bg-cream);
+      padding: 11px 18px;
+      font-size: 0.83rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 65;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 40px 24px 48px;
+      }
+
+      .hero-media {
+        aspect-ratio: 4 / 3;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 36px 20px;
+      }
+
+      .story-header {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .ritual-steps {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .ritual-step {
+        padding: 16px 0 0;
+      }
+
+      .ritual-step + .ritual-step {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .ritual-banner {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .main-nav a.hide-mobile {
+        display: none;
+      }
+
+      .main-nav {
+        gap: 14px;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        padding: 12px 0;
+      }
+
+      .pillar-item + .pillar-item {
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .collection-section,
+      .story-band,
+      .ritual-section {
+        padding: 60px 0;
+      }
+
+      .section-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .section-note {
+        text-align: left;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .story-gallery {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Julia <em>Glow</em></a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#collection">Collection</a>
+        <a class="hide-mobile" href="#story">About</a>
+        <a class="hide-mobile" href="#ritual">Ritual</a>
+        <a href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener">Instagram</a>
+        <button class="bag-trigger" id="open-bag" type="button" aria-label="Open order bag">
+          Bag <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Julia Glow Beauty</p>
+          <h1 id="hero-heading">Make time<br /><em>to glow.</em></h1>
+          <p class="lead">
+            Julia Glow brings together silky body oils, rich butters and gentle essentials for skin, hair and lips. From the first cleanse to the finishing touch, each product gives you a moment to care for yourself.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#collection">Explore the collection</a>
+            <a class="editorial-link" href="https://ig.me/m/_juliaglow_" target="_blank" rel="noopener">Message on Instagram &#8599;</a>
+          </div>
+        </div>
+        <div class="hero-media" data-fallback="Hero Banner">
+          <img src="images/hero-banner.jpg" alt="Julia Glow beauty essentials arranged in soft natural light" fetchpriority="high" />
+        </div>
+      </div>
+    </section>
+
+    <div class="pillars">
+      <div class="container pillars-grid">
+        <div class="pillar-item">Silky botanicals</div>
+        <div class="pillar-item">Rich, gentle textures</div>
+        <div class="pillar-item">Everyday self-care rituals</div>
+      </div>
+    </div>
+
+    <section class="collection-section" id="collection" aria-labelledby="collection-heading">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">The Essential Edit</p>
+            <h2 id="collection-heading">The <em>collection.</em></h2>
+          </div>
+          <p class="section-note">Add items to your bag or tap Order now to copy your order and message us on Instagram.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter products by category">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (9)</button>
+          <button class="filter-btn" type="button" data-filter="hair" aria-pressed="false">Hair</button>
+          <button class="filter-btn" type="button" data-filter="body" aria-pressed="false">Body</button>
+          <button class="filter-btn" type="button" data-filter="face" aria-pressed="false">Face</button>
+          <button class="filter-btn" type="button" data-filter="lips" aria-pressed="false">Lips</button>
+          <button class="filter-btn" type="button" data-filter="lash-brow" aria-pressed="false">Lashes &amp; Brows</button>
+          <button class="filter-btn" type="button" data-filter="beach" aria-pressed="false">Beach</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-category="hair" data-name="Therapy Hair Oil" data-price="15">
+            <div class="product-thumb" data-fallback="Therapy Hair Oil">
+              <span class="product-tag">Hair</span>
+              <img src="images/products/therapy-hair-oil.jpeg" alt="Therapy Hair Oil" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Therapy Hair Oil</h3>
+              <p class="price">&euro;15.00</p>
+            </div>
+            <p class="size">50 ml</p>
+            <p class="description">A nourishing oil for your scalp and the lengths of your hair.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="body" data-name="Organic Body Butter" data-price="15">
+            <div class="product-thumb" data-fallback="Organic Body Butter">
+              <span class="product-tag">Body</span>
+              <img src="images/products/organic-body-butter.jpeg" alt="Organic Body Butter" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Organic Body Butter</h3>
+              <p class="price">&euro;15.00</p>
+            </div>
+            <p class="size">100 ml</p>
+            <p class="description">A creamy body butter for when your skin needs a richer layer of moisture.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="face" data-name="Face Cleansing Balm" data-price="15">
+            <div class="product-thumb" data-fallback="Face Cleansing Balm">
+              <span class="product-tag">Face</span>
+              <img src="images/products/gentle-cleansing-balm.jpeg" alt="Face Cleansing Balm" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Face Cleansing Balm</h3>
+              <p class="price">&euro;15.00</p>
+            </div>
+            <p class="size">100 ml</p>
+            <p class="description">A gentle balm that melts away makeup and leaves skin feeling soft.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="face" data-name="Sea Clay Mask" data-price="10">
+            <div class="product-thumb" data-fallback="Sea Clay Mask">
+              <span class="product-tag">Face</span>
+              <img src="images/products/sea-clay-mask.jpeg" alt="Sea Clay Mask" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Sea Clay Mask</h3>
+              <p class="price">&euro;10.00</p>
+            </div>
+            <p class="description">A sea clay powder mask for an occasional face-care ritual.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="lips" data-name="Strawberry Lip Butter" data-price="10">
+            <div class="product-thumb" data-fallback="Strawberry Lip Butter">
+              <span class="product-tag">Lips</span>
+              <img src="images/products/lip-mask-pink.jpeg" alt="Strawberry Lip Butter" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Strawberry Lip Butter</h3>
+              <p class="price">&euro;10.00</p>
+            </div>
+            <p class="description">A creamy strawberry lip butter for everyday lip care.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="lips" data-name="Honey Lip Butter" data-price="10">
+            <div class="product-thumb" data-fallback="Honey Lip Butter">
+              <span class="product-tag">Lips</span>
+              <img src="images/products/lip-mask-yellow.jpeg" alt="Honey Lip Butter" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Honey Lip Butter</h3>
+              <p class="price">&euro;10.00</p>
+            </div>
+            <p class="description">A rich honey lip butter for soft-feeling lips.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="lash-brow" data-name="Lash + Brow Serum" data-price="10">
+            <div class="product-thumb" data-fallback="Lash + Brow Serum">
+              <span class="product-tag">Lashes &amp; Brows</span>
+              <img src="images/products/lash-and-brow-serum.jpeg" alt="Lash + Brow Serum" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Lash + Brow Serum</h3>
+              <p class="price">&euro;10.00</p>
+            </div>
+            <p class="size">10 ml</p>
+            <p class="description">A conditioning serum for your lashes and brows.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="beach" data-name="Tanning Oil" data-price="20">
+            <div class="product-thumb" data-fallback="Tanning Oil">
+              <span class="product-tag">Beach</span>
+              <img src="images/products/tanning-oil.jpeg" alt="Tanning Oil" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Tanning Oil</h3>
+              <p class="price">&euro;20.00</p>
+            </div>
+            <p class="size">50 ml</p>
+            <p class="description">A silky bronze body oil that leaves skin with a golden shimmer.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="beach" data-name="Body Balm" data-price="15">
+            <div class="product-thumb" data-fallback="Body Balm">
+              <span class="product-tag">Beach</span>
+              <img src="images/products/body-balm.jpeg" alt="Body Balm" loading="lazy" />
+            </div>
+            <div class="product-meta">
+              <h3>Body Balm</h3>
+              <p class="price">&euro;15.00</p>
+            </div>
+            <p class="size">100 ml</p>
+            <p class="description">A rich body balm for soft-feeling skin and a warm glow.</p>
+            <div class="card-actions">
+              <button class="add-bag-btn" type="button">+ Add to bag</button>
+              <button class="editorial-link quick-order-btn" type="button">Order now &#8599;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-band" id="story" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-header">
+          <div>
+            <p class="eyebrow">Behind the Brand</p>
+            <h2 id="story-heading">Soft textures.<br /><em>Refined with care.</em></h2>
+          </div>
+          <div class="story-header-copy">
+            <p>Created to make daily beauty feel unhurried — comforting oils, whipped butters and gentle staples designed to sit effortlessly on your vanity and in your bag.</p>
+            <a class="editorial-link" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener">Follow @_juliaglow_ &#8599;</a>
+          </div>
+        </div>
+
+        <div class="story-gallery">
+          <figure class="story-figure">
+            <div class="story-figure-frame" data-fallback="Founder Portrait">
+              <img src="images/founder-portrait.jpeg" alt="Julia Glow founder seated at her desk" loading="lazy" />
+            </div>
+            <figcaption>Curated for everyday self-care</figcaption>
+          </figure>
+          <figure class="story-figure">
+            <div class="story-figure-frame" data-fallback="Texture Close-up">
+              <img src="images/texture-closeup.jpg" alt="Close-up of rich cream and oil skincare texture" loading="lazy" />
+            </div>
+            <figcaption>Silky oils &amp; whipped body butters</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ritual-section" id="ritual" aria-labelledby="ritual-heading">
+      <div class="container">
+        <p class="eyebrow">How to Glow</p>
+        <h2 id="ritual-heading">A little ritual.<br /><em>A lovely beginning.</em></h2>
+
+        <div class="ritual-steps">
+          <div class="ritual-step">
+            <div class="step-head">
+              <span class="step-num">01</span>
+              <h3>Cleanse</h3>
+            </div>
+            <p>Melt away the day with the Face Cleansing Balm or refresh with a weekly Sea Clay Mask.</p>
+          </div>
+          <div class="ritual-step">
+            <div class="step-head">
+              <span class="step-num">02</span>
+              <h3>Nourish</h3>
+            </div>
+            <p>Work Therapy Hair Oil through your lengths and condition lashes and brows before bed.</p>
+          </div>
+          <div class="ritual-step">
+            <div class="step-head">
+              <span class="step-num">03</span>
+              <h3>Glow</h3>
+            </div>
+            <p>Lock in softness with Organic Body Butter, Honey or Strawberry Lip Butter, and a touch of Tanning Oil.</p>
+          </div>
+        </div>
+
+        <div class="ritual-banner" data-fallback="Ritual Banner">
+          <img src="images/ritual-banner.jpg" alt="Applying silky beauty care on glowing skin" loading="lazy" />
+        </div>
+
+        <a class="btn-primary" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener">Visit @_juliaglow_</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#top">Julia <em>Glow</em></a>
+      <div class="footer-links">
+        <a href="https://juliaglow.al">juliaglow.al</a>
+        <span>|</span>
+        <a href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener">Instagram</a>
+        <span>|</span>
+        <a href="#top">Top &#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Your order bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your <em>bag</em></h2>
+      <button class="close-drawer" id="close-bag" type="button" aria-label="Close bag">&#10005;</button>
+    </div>
+    <div class="drawer-body" id="bag-items"></div>
+    <div class="drawer-foot">
+      <div class="bag-total-row">
+        <span>Estimated total</span>
+        <strong id="bag-total">&euro;0.00</strong>
+      </div>
+      <p class="drawer-hint">Tapping below copies your item list so you can paste it directly into our Instagram DM.</p>
+      <button class="btn-primary" id="checkout-ig" type="button">Copy order &amp; open Instagram &#8599;</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const IMAGE_BASE = "";
+    const IG_DM_URL = "https://ig.me/m/_juliaglow_";
+
+    document.querySelectorAll("img").forEach((img) => {
+      if (IMAGE_BASE) {
+        const rawSrc = img.getAttribute("src");
+        if (rawSrc && !rawSrc.startsWith("http")) {
+          img.src = IMAGE_BASE.replace(/\/$/, "") + "/" + rawSrc.replace(/^\//, "");
+        }
+      }
+      img.addEventListener("error", () => {
+        const frame = img.parentElement;
+        if (frame && !frame.classList.contains("img-missing")) {
+          frame.classList.add("img-missing");
+          const label = document.createElement("span");
+          label.textContent = frame.dataset.fallback || img.alt || "Julia Glow";
+          frame.appendChild(label);
+        }
+      });
+    });
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const productCards = document.querySelectorAll(".product-card");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((btn) => {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        productCards.forEach((card) => {
+          const match = selected === "all" || card.dataset.category === selected;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {}
+      }
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    const bag = new Map();
+    const bagDrawer = document.getElementById("bag-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+    const bagItemsEl = document.getElementById("bag-items");
+    const bagTotalEl = document.getElementById("bag-total");
+    const bagCountEl = document.getElementById("bag-count");
+
+    function openBag() {
+      bagDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      bagDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeBag() {
+      bagDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      bagDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("open-bag").addEventListener("click", openBag);
+    document.getElementById("close-bag").addEventListener("click", closeBag);
+    drawerBackdrop.addEventListener("click", closeBag);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && bagDrawer.classList.contains("open")) {
+        closeBag();
+      }
+    });
+
+    function renderBag() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      bagItemsEl.innerHTML = "";
+
+      if (bag.size === 0) {
+        bagItemsEl.innerHTML = '<p class="empty-bag">Your bag is empty. Add your favourites from the collection to send them together.</p>';
+      } else {
+        bag.forEach((item, name) => {
+          totalQty += item.qty;
+          totalPrice += item.price * item.qty;
+
+          const row = document.createElement("div");
+          row.className = "bag-item";
+          row.innerHTML =
+            '<div>' +
+              '<p class="bag-item-title">' + name + '</p>' +
+              '<p class="bag-item-price">&euro;' + item.price.toFixed(2) + ' each</p>' +
+            '</div>' +
+            '<div class="qty-controls">' +
+              '<button class="qty-btn" type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
+              '<span class="qty-val">' + item.qty + '</span>' +
+              '<button class="qty-btn" type="button" data-action="inc" aria-label="Increase quantity">+</button>' +
+            '</div>';
+
+          row.querySelector('[data-action="dec"]').addEventListener("click", () => {
+            if (item.qty > 1) {
+              item.qty -= 1;
+            } else {
+              bag.delete(name);
+            }
+            renderBag();
+          });
+
+          row.querySelector('[data-action="inc"]').addEventListener("click", () => {
+            item.qty += 1;
+            renderBag();
+          });
+
+          bagItemsEl.appendChild(row);
+        });
+      }
+
+      bagCountEl.textContent = String(totalQty);
+      bagTotalEl.textContent = "\u20AC" + totalPrice.toFixed(2);
+    }
+
+    productCards.forEach((card) => {
+      const name = card.dataset.name;
+      const price = Number(card.dataset.price);
+
+      card.querySelector(".add-bag-btn").addEventListener("click", () => {
+        const existing = bag.get(name);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          bag.set(name, { price, qty: 1 });
+        }
+        renderBag();
+        showToast("Added " + name + " to your bag");
+      });
+
+      card.querySelector(".quick-order-btn").addEventListener("click", async () => {
+        const message = "Hi Julia Glow! I would like to order:\n- 1x " + name + " (\u20AC" + price.toFixed(2) + ")";
+        await copyText(message);
+        showToast("Order copied — paste in Instagram DM");
+        window.open(IG_DM_URL, "_blank", "noopener");
+      });
+    });
+
+    document.getElementById("checkout-ig").addEventListener("click", async () => {
+      if (bag.size === 0) {
+        window.open(IG_DM_URL, "_blank", "noopener");
+        return;
+      }
+      const lines = ["Hi Julia Glow! I would like to order:"];
+      let total = 0;
+      bag.forEach((item, name) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        lines.push("- " + item.qty + "x " + name + " (\u20AC" + sub.toFixed(2) + ")");
+      });
+      lines.push("Total: \u20AC" + total.toFixed(2));
+      await copyText(lines.join("\n"));
+      showToast("Full order copied — paste in Instagram DM");
+      window.open(IG_DM_URL, "_blank", "noopener");
+    });
+
+    renderBag();
+  </script>
+</body>
+</html>
