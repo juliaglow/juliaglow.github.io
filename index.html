@@ -4,20 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Julia Glow sjell vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët." />
+  <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#faf6f2" />
+  <meta name="msapplication-TileColor" content="#faf6f2" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Julia Glow" />
-  <meta property="og:title" content="Julia Glow | Rituale të Përditshme Kujdesi" />
+  <meta property="og:title" content="Julia Glow · Rituale të Përditshme Kujdesi" />
   <meta property="og:description" content="Vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët." />
   <meta property="og:url" content="https://juliaglow.github.io/" />
   <meta property="og:image" content="https://juliaglow.github.io/images/founder-portrait.jpeg" />
-  <title>Julia Glow | Rituale të Përditshme Kujdesi</title>
+  <title>Julia Glow · Rituale të Përditshme Kujdesi</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Etext {font-family: Georgia, serif;font-style: italic;font-weight: 700;font-size: 43px;fill: %232c1d19;stroke: %23faf6f2;stroke-width: 3px;stroke-linejoin: round;paint-order: stroke fill;}@media (prefers-color-scheme: dark) {text {fill: %23faf6f2;stroke: %232c1d19;}}%3C/style%3E%3Ctext x='32' y='45' text-anchor='middle'%3EJG%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..500;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light;
       --bg-cream: #faf6f2;
       --bg-blush: #f2e5df;
       --bg-sand: #ebe0d8;
@@ -40,16 +44,17 @@
       background-color: var(--bg-cream);
       color: var(--ink);
       font-family: var(--sans);
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body {
       margin: 0;
       line-height: 1.6;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(184, 132, 122, 0.06), transparent 42%),
-        radial-gradient(circle at 85% 35%, rgba(214, 186, 174, 0.12), transparent 48%);
+      background-color: var(--bg-cream);
     }
 
     body::before {
@@ -78,6 +83,107 @@
 
     button, input, textarea, select {
       font-family: inherit;
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    button,
+    a,
+    .pill-switch {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .site-header,
+    .eyebrow,
+    h1, h2, h3,
+    .btn-primary,
+    .btn-secondary,
+    .editorial-link,
+    button,
+    .pillars,
+    .section-note,
+    .filter-bar,
+    .product-thumb,
+    .product-tag,
+    .product-meta,
+    .price,
+    .size,
+    .card-actions,
+    .story-figure,
+    .texture-swatch,
+    .step-head,
+    .site-footer,
+    .bag-drawer,
+    .modal-card,
+    .toast {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    [data-i18n],
+    [data-i18n-html],
+    .empty-bag,
+    .bag-item-price,
+    .rate-note {
+      transition: opacity 0.16s ease;
+    }
+
+    .btn-primary[data-i18n],
+    .btn-secondary[data-i18n],
+    .filter-btn[data-i18n],
+    .add-bag-btn[data-i18n],
+    .editorial-link[data-i18n] {
+      transition: color 0.16s ease, background-color 0.25s ease, border-color 0.2s ease;
+    }
+
+    .price,
+    #bag-total {
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    #bag-total {
+      display: inline-block;
+    }
+
+    body.i18n-switching [data-i18n],
+    body.i18n-switching [data-i18n-html],
+    body.i18n-switching .empty-bag,
+    body.i18n-switching .bag-item-price,
+    body.i18n-switching .rate-note {
+      opacity: 0;
+    }
+
+    body.i18n-switching .btn-primary[data-i18n],
+    body.i18n-switching .btn-secondary[data-i18n],
+    body.i18n-switching .filter-btn[data-i18n],
+    body.i18n-switching .add-bag-btn[data-i18n],
+    body.i18n-switching .editorial-link[data-i18n] {
+      opacity: 1;
+      color: transparent !important;
+    }
+
+    body.currency-switching .price,
+    body.currency-switching .bag-item-price,
+    body.currency-switching #bag-total,
+    body.currency-switching .rate-note {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-i18n],
+      [data-i18n-html],
+      .empty-bag,
+      .bag-item-price,
+      .rate-note,
+      .price,
+      #bag-total,
+      .switch-thumb {
+        transition: none !important;
+      }
     }
 
     .container {
@@ -162,9 +268,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: rgba(250, 246, 242, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background-color: var(--bg-cream);
       border-bottom: 1px solid var(--line);
     }
 
@@ -235,94 +339,84 @@
       flex-shrink: 0;
     }
 
-    .currency-switch {
-      display: inline-flex;
-      align-items: center;
-      height: 32px;
-      padding: 2px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background-color: rgba(44, 29, 25, 0.05);
-      flex-shrink: 0;
-    }
-
-    .curr-btn {
-      height: 26px;
-      padding: 0 8px;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--ink-soft);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .curr-btn:hover {
-      color: var(--ink);
-    }
-
-    .curr-btn.active {
-      background-color: var(--ink);
-      color: var(--bg-cream);
-    }
-
-    .lang-toggle {
+    .pill-switch {
       position: relative;
-      display: inline-flex;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
       align-items: center;
-      width: 72px;
       height: 32px;
       padding: 2px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      background-color: rgba(44, 29, 25, 0.05);
+      background-color: var(--bg-cream);
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       touch-action: pan-y;
       flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .lang-toggle:focus-visible {
+    .pill-switch:hover {
+      border-color: rgba(44, 29, 25, 0.28);
+    }
+
+    .pill-switch.dragging {
+      cursor: pointer;
+    }
+
+    .pill-switch:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 2px;
     }
 
-    .lang-thumb {
+    .switch-thumb {
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 33px;
       height: 26px;
       border-radius: 999px;
       background-color: var(--ink);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 1px 4px rgba(44, 29, 25, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
+      z-index: 0;
     }
 
-    .lang-toggle.dragging .lang-thumb {
+    .pill-switch.dragging .switch-thumb {
       transition: none;
     }
 
-    .lang-option {
+    .switch-option {
       position: relative;
       z-index: 1;
-      flex: 1;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
       font-size: 0.68rem;
       font-weight: 500;
-      letter-spacing: 0.07em;
-      line-height: 26px;
+      letter-spacing: 0.06em;
+      line-height: 1;
       color: var(--ink-soft);
       transition: color 0.2s ease;
-      pointer-events: none;
+      white-space: nowrap;
     }
 
-    .lang-option.active {
+    .switch-option:hover:not(.active) {
+      color: var(--ink);
+    }
+
+    .switch-option.active {
       color: var(--bg-cream);
+    }
+
+    .lang-toggle .switch-option {
+      min-width: 33px;
+      padding: 0 9px;
     }
 
     .bag-trigger {
@@ -330,13 +424,15 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 36px;
-      padding: 6px 13px;
+      height: 32px;
+      min-height: 32px;
+      padding: 0 13px;
       margin: 0;
       border: 1px solid var(--line);
+      border-radius: 999px;
       background-color: var(--bg-cream);
       color: var(--ink);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -381,13 +477,14 @@
       margin: 0 0 18px;
       font-family: var(--serif);
       font-size: clamp(2.5rem, 3.8vw, 3.45rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.05;
       letter-spacing: -0.01em;
     }
 
     .hero-copy h1 em {
       font-style: italic;
+      font-weight: 500;
     }
 
     .hero-copy p.lead {
@@ -487,6 +584,7 @@
       padding: 6px 16px;
       font-family: var(--serif);
       font-size: 1.15rem;
+      font-weight: 500;
       font-style: italic;
       color: var(--ink-soft);
     }
@@ -511,12 +609,13 @@
       margin: 0;
       font-family: var(--serif);
       font-size: clamp(2.1rem, 3.2vw, 2.75rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.1;
     }
 
     .section-top h2 em {
       font-style: italic;
+      font-weight: 500;
     }
 
     .section-note {
@@ -689,12 +788,13 @@
       margin: 0;
       font-family: var(--serif);
       font-size: clamp(2.1rem, 3.2vw, 2.75rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.08;
     }
 
     .story-header h2 em {
       font-style: italic;
+      font-weight: 500;
     }
 
     .story-header-copy p {
@@ -730,6 +830,7 @@
 
     .story-figure figcaption {
       font-family: var(--serif);
+      font-weight: 500;
       font-style: italic;
       font-size: 1.05rem;
       color: var(--ink-soft);
@@ -745,12 +846,13 @@
       max-width: 20ch;
       font-family: var(--serif);
       font-size: clamp(2.1rem, 3.2vw, 2.75rem);
-      font-weight: 400;
+      font-weight: 500;
       line-height: 1.1;
     }
 
     .ritual-section h2 em {
       font-style: italic;
+      font-weight: 500;
     }
 
     .ritual-steps {
@@ -1028,7 +1130,7 @@
       width: 100%;
       padding: 9px 11px;
       border: 1px solid var(--line);
-      background-color: #fffdfb;
+      background-color: var(--bg-cream);
       color: var(--ink);
       font-size: 0.86rem;
       border-radius: 0;
@@ -1043,7 +1145,95 @@
 
     .field-group input.invalid {
       border-color: #b4463c;
-      background-color: #fff8f7;
+      background-color: #faf0ee;
+    }
+
+    .country-combobox {
+      position: relative;
+      width: 100%;
+    }
+
+    .country-combobox input {
+      padding-right: 32px;
+    }
+
+    .country-toggle-btn {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      bottom: 1px;
+      width: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .country-toggle-btn:hover {
+      color: var(--ink);
+    }
+
+    .country-combobox.open .country-toggle-btn {
+      color: var(--ink);
+      transform: rotate(180deg);
+    }
+
+    .country-dropdown {
+      position: absolute;
+      top: calc(100% + 2px);
+      left: 0;
+      right: 0;
+      max-height: 210px;
+      overflow-y: auto;
+      margin: 0;
+      padding: 4px 0;
+      list-style: none;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--ink);
+      box-shadow: 0 12px 28px rgba(44, 29, 25, 0.14);
+      z-index: 30;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .country-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+
+    .country-option:hover,
+    .country-option.highlighted {
+      background-color: var(--bg-blush);
+    }
+
+    .country-option.selected {
+      font-weight: 500;
+    }
+
+    .country-dial {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .country-empty {
+      padding: 10px 11px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
     }
 
     .field-group textarea {
@@ -1152,19 +1342,6 @@
       color: var(--ink-soft);
     }
 
-    .dm-preview-box {
-      width: 100%;
-      min-height: 150px;
-      padding: 11px 12px;
-      margin-bottom: 14px;
-      border: 1px solid var(--line);
-      background-color: #fffdfb;
-      color: var(--ink);
-      font-size: 0.82rem;
-      line-height: 1.5;
-      resize: none;
-    }
-
     .modal-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1271,34 +1448,29 @@
         gap: 6px;
       }
 
-      .currency-switch {
+      .pill-switch {
         height: 28px;
       }
 
-      .curr-btn {
+      .switch-thumb {
+        height: 22px;
+      }
+
+      .switch-option {
         height: 22px;
         padding: 0 6px;
         font-size: 0.62rem;
       }
 
-      .lang-toggle {
-        width: 62px;
-        height: 28px;
-      }
-
-      .lang-thumb {
-        width: 28px;
-        height: 22px;
-      }
-
-      .lang-option {
-        font-size: 0.62rem;
-        line-height: 22px;
+      .lang-toggle .switch-option {
+        min-width: 28px;
+        padding: 0 7px;
       }
 
       .bag-trigger {
-        min-height: 32px;
-        padding: 4px 10px;
+        height: 28px;
+        min-height: 28px;
+        padding: 0 10px;
         font-size: 0.78rem;
         gap: 5px;
       }
@@ -1349,6 +1521,53 @@
         grid-template-columns: 1fr;
       }
     }
+
+    @media (max-width: 420px) {
+      .brand-title {
+        font-size: 1.12rem;
+      }
+
+      .brand-title em {
+        font-size: 1.24rem;
+      }
+
+      .header-controls {
+        gap: 4px;
+      }
+
+      .pill-switch {
+        height: 26px;
+      }
+
+      .switch-thumb {
+        height: 20px;
+      }
+
+      .switch-option {
+        height: 20px;
+        padding: 0 5px;
+        font-size: 0.58rem;
+      }
+
+      .lang-toggle .switch-option {
+        min-width: 24px;
+        padding: 0 6px;
+      }
+
+      .bag-trigger {
+        height: 26px;
+        min-height: 26px;
+        padding: 0 9px;
+        font-size: 0.74rem;
+        gap: 4px;
+      }
+
+      .bag-count {
+        min-width: 17px;
+        height: 17px;
+        font-size: 0.64rem;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -1363,15 +1582,16 @@
         <a class="hide-tablet nav-hash" href="#ritual" data-i18n="navRitual">Rituali</a>
         <a class="hide-tablet" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <div class="header-controls">
-          <div class="currency-switch" id="currency-switch" role="group" aria-label="Currency selector">
-            <button class="curr-btn active" type="button" data-curr="ALL" aria-pressed="true">ALL</button>
-            <button class="curr-btn" type="button" data-curr="EUR" aria-pressed="false">EUR</button>
-            <button class="curr-btn" type="button" data-curr="USD" aria-pressed="false">USD</button>
+          <div class="pill-switch currency-switch" id="currency-switch" role="radiogroup" tabindex="0" aria-label="Currency selector">
+            <span class="switch-thumb" id="currency-thumb" aria-hidden="true"></span>
+            <span class="switch-option active" role="radio" aria-checked="true" data-switch-val="ALL">ALL</span>
+            <span class="switch-option" role="radio" aria-checked="false" data-switch-val="EUR">EUR</span>
+            <span class="switch-option" role="radio" aria-checked="false" data-switch-val="USD">USD</span>
           </div>
-          <div class="lang-toggle" id="lang-toggle" role="switch" tabindex="0" aria-checked="false" aria-label="Language AL / EN">
-            <span class="lang-thumb" id="lang-thumb"></span>
-            <span class="lang-option active" data-lang="sq">AL</span>
-            <span class="lang-option" data-lang="en">EN</span>
+          <div class="pill-switch lang-toggle" id="lang-toggle" role="radiogroup" tabindex="0" aria-label="Language AL / EN">
+            <span class="switch-thumb" id="lang-thumb" aria-hidden="true"></span>
+            <span class="switch-option active" role="radio" aria-checked="true" data-switch-val="sq">AL</span>
+            <span class="switch-option" role="radio" aria-checked="false" data-switch-val="en">EN</span>
           </div>
           <button class="bag-trigger" id="open-bag" type="button" aria-label="Open order bag">
             <span data-i18n="navBag">Çanta</span> <span class="bag-count" id="bag-count">0</span>
@@ -1700,9 +1920,9 @@
       </a>
       <div class="footer-links">
         <a href="https://juliaglow.al">juliaglow.al</a>
-        <span>|</span>
+        <span aria-hidden="true">&middot;</span>
         <a href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <span>|</span>
+        <span aria-hidden="true">&middot;</span>
         <a class="nav-hash" href="#top" data-i18n="footerTop">Lart &#8593;</a>
       </div>
     </div>
@@ -1729,26 +1949,34 @@
         <div class="field-grid">
           <div class="field-group full">
             <label for="cust-name" data-i18n="lblName">Emri dhe mbiemri *</label>
-            <input type="text" id="cust-name" autocomplete="name" />
+            <input type="text" id="cust-name" autocomplete="name" autocapitalize="words" />
           </div>
-          <div class="field-group">
-            <label for="cust-phone" data-i18n="lblPhone">Numri i telefonit *</label>
-            <input type="tel" id="cust-phone" autocomplete="tel" />
-          </div>
-          <div class="field-group">
-            <label for="cust-email" data-i18n="lblEmail">Email *</label>
-            <input type="email" id="cust-email" autocomplete="email" />
+          <div class="field-group full">
+            <label for="cust-address" data-i18n="lblAddress">Adresa *</label>
+            <input type="text" id="cust-address" autocomplete="street-address" autocapitalize="words" />
           </div>
           <div class="field-group">
             <label for="cust-city" data-i18n="lblCity">Qyteti *</label>
-            <input type="text" id="cust-city" autocomplete="address-level2" />
+            <input type="text" id="cust-city" autocomplete="address-level2" autocapitalize="words" />
           </div>
           <div class="field-group">
-            <label for="cust-address" data-i18n="lblAddress">Adresa *</label>
-            <input type="text" id="cust-address" autocomplete="street-address" />
+            <label for="cust-country" data-i18n="lblCountry">Shteti *</label>
+            <div class="country-combobox" id="country-combobox">
+              <input type="text" id="cust-country" autocomplete="country-name" autocapitalize="words" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-dropdown" />
+              <button type="button" class="country-toggle-btn" id="country-toggle-btn" tabindex="-1" aria-label="Toggle country list">&#9662;</button>
+              <ul class="country-dropdown" id="country-dropdown" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cust-phone" data-i18n="lblPhone">Numri i telefonit *</label>
+            <input type="tel" id="cust-phone" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="field-group">
+            <label for="cust-email" data-i18n="lblEmail">Email *</label>
+            <input type="email" id="cust-email" autocomplete="email" inputmode="email" />
           </div>
           <div class="field-group full">
-            <p class="shipping-note" data-i18n="shippingFeeNote">Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po dhe do t'ju rimbursojmë nëse nuk biem dakord.</p>
+            <p class="shipping-note" data-i18n="shippingFeeNote">Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po.</p>
           </div>
           <div class="field-group full">
             <label for="cust-notes" data-i18n="lblNotes">Shënime (opsionale)</label>
@@ -1766,21 +1994,6 @@
       <button class="btn-primary" id="checkout-ig" type="button" data-i18n="btnCheckoutIg">Porosit &#8599;</button>
     </div>
   </aside>
-
-  <div class="modal-backdrop" id="handoff-modal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="handoff-title">
-      <div class="modal-head">
-        <h3 id="handoff-title" data-i18n="handoffTitle">Porosia u kopjua</h3>
-        <button class="modal-close" id="close-handoff" type="button" aria-label="Close">&#10005;</button>
-      </div>
-      <p class="modal-desc" data-i18n="handoffDesc">Instagram nuk lejon mbushjen automatike të mesazhit nga faqet web. Porosia u kopjua në clipboard, mjafton ta ngjitësh (Paste) në bisedën me @_juliaglow_.</p>
-      <textarea class="dm-preview-box" id="handoff-preview" readonly></textarea>
-      <div class="modal-actions">
-        <button class="btn-secondary" id="copy-again-btn" type="button" data-i18n="btnCopyAgain">Kopjo përsëri</button>
-        <a class="btn-primary" id="open-ig-dm-link" href="https://ig.me/m/_juliaglow_" target="_blank" rel="noopener noreferrer" data-i18n="btnOpenIgDm">Hap Instagram-in &#8599;</a>
-      </div>
-    </div>
-  </div>
 
   <div class="modal-backdrop" id="return-modal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="return-title">
@@ -1802,10 +2015,16 @@
     (function () {
       var IMAGE_BASE = "";
       var IG_DM_URL = "https://ig.me/m/_juliaglow_";
+      var ORDER_CONFIG = {
+        formEndpoint: "",
+        web3formsKey: "",
+        whatsappNumber: ""
+      };
       var STORAGE_KEYS = {
         lang: "jg_lang_v1",
         currency: "jg_currency_v1",
         rates: "jg_fx_rates_v1",
+        countries: "jg_countries_v1",
         bag: "jg_bag_v2",
         legacyBag: "jg_bag_v1",
         filter: "jg_filter_v1",
@@ -1821,7 +2040,7 @@
 
       var I18N = {
         sq: {
-          pageTitle: "Julia Glow | Rituale të Përditshme Kujdesi",
+          pageTitle: "Julia Glow · Rituale të Përditshme Kujdesi",
           pageDesc: "Julia Glow sjell vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët.",
           navCollection: "Koleksioni",
           navAbout: "Rreth nesh",
@@ -1885,19 +2104,17 @@
           deliverySectionLabel: "Të dhënat e dërgesës",
           savedCacheHint: "Ruhen automatikisht",
           lblName: "Emri dhe mbiemri *",
+          lblAddress: "Adresa *",
+          lblCity: "Qyteti *",
+          lblCountry: "Shteti *",
           lblPhone: "Numri i telefonit *",
           lblEmail: "Email *",
-          lblCity: "Qyteti *",
-          lblAddress: "Adresa *",
-          shippingFeeNote: "Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po dhe do t'ju rimbursojmë nëse nuk biem dakord.",
+          countryNoMatch: "Asnjë shtet nuk u gjet",
+          shippingFeeNote: "Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po.",
           lblNotes: "Shënime (opsionale)",
           bagTotalLabel: "Totali",
           rateApprox: "Kursi orientues: 1 {curr} = {all} ALL",
           btnCheckoutIg: "Porosit \u2197",
-          handoffTitle: "Porosia u kopjua",
-          handoffDesc: "Instagram nuk lejon mbushjen automatike të mesazhit nga faqet web. Porosia u kopjua në clipboard, mjafton ta ngjitësh (Paste) në bisedën me @_juliaglow_.",
-          btnCopyAgain: "Kopjo përsëri",
-          btnOpenIgDm: "Hap Instagram-in \u2197",
           returnTitle: "A e dërguat porosinë?",
           returnDesc: "Nëse e dërguat mesazhin në Instagram, mund ta pastroni çantën tani ose të vazhdoni blerjet.",
           btnKeepShopping: "Vazhdo blerjet",
@@ -1905,20 +2122,22 @@
           toastAdded: "U shtua {name} në çantë",
           toastEmptyBag: "Shtoni të paktën një produkt në çantë",
           toastFillDetails: "Plotësoni të dhënat e dërgesës për të vazhduar",
-          toastCopied: "Porosia u kopjua në clipboard",
           toastBagCleared: "Çanta u pastrua",
+          toastOrderSent: "Porosia u dërgua me sukses! Do t'ju kontaktojmë së shpejti.",
+          toastOrderFailed: "Nuk u dërgua dot tani — po hapim Instagram-in.",
           dmGreeting: "Përshëndetje Xhulia! Do të doja të porosisja:",
           dmTotal: "Totali:",
           dmDeliveryHeader: "Të dhënat e dërgesës:",
           dmFieldName: "Emri:",
+          dmFieldAddress: "Adresa:",
+          dmFieldCity: "Qyteti:",
+          dmFieldCountry: "Shteti:",
           dmFieldPhone: "Telefoni:",
           dmFieldEmail: "Email:",
-          dmFieldCity: "Qyteti:",
-          dmFieldAddress: "Adresa:",
           dmFieldNotes: "Shënime:"
         },
         en: {
-          pageTitle: "Julia Glow | Everyday Care Rituals",
+          pageTitle: "Julia Glow · Everyday Care Rituals",
           pageDesc: "Julia Glow brings together silky body oils, rich butters and gentle essentials for skin, hair and lips.",
           navCollection: "Collection",
           navAbout: "About",
@@ -1982,19 +2201,17 @@
           deliverySectionLabel: "Delivery details",
           savedCacheHint: "Saved automatically",
           lblName: "Full name *",
+          lblAddress: "Address *",
+          lblCity: "City *",
+          lblCountry: "Country *",
           lblPhone: "Phone number *",
           lblEmail: "Email *",
-          lblCity: "City *",
-          lblAddress: "Address *",
-          shippingFeeNote: "Note: Transportation fees may apply; we will contact you if so and refund if there is no agreement.",
+          countryNoMatch: "No matching country",
+          shippingFeeNote: "Note: Transportation fees may apply; we will contact you if so.",
           lblNotes: "Notes (optional)",
           bagTotalLabel: "Total",
           rateApprox: "Indicative rate: 1 {curr} = {all} ALL",
           btnCheckoutIg: "Order \u2197",
-          handoffTitle: "Order copied",
-          handoffDesc: "Instagram does not allow websites to auto-fill DM text. Your order is copied to the clipboard, so simply paste it into the chat with @_juliaglow_.",
-          btnCopyAgain: "Copy again",
-          btnOpenIgDm: "Open Instagram \u2197",
           returnTitle: "Did you send your order?",
           returnDesc: "If you sent your order on Instagram, you can clear your bag now or keep shopping.",
           btnKeepShopping: "Keep shopping",
@@ -2002,16 +2219,18 @@
           toastAdded: "Added {name} to your bag",
           toastEmptyBag: "Add at least one item to your bag",
           toastFillDetails: "Please fill in your delivery details to continue",
-          toastCopied: "Order copied to clipboard",
           toastBagCleared: "Bag cleared",
+          toastOrderSent: "Order received! We will contact you shortly.",
+          toastOrderFailed: "Could not send directly — opening Instagram.",
           dmGreeting: "Hi Julia! I would like to order:",
           dmTotal: "Total:",
           dmDeliveryHeader: "Delivery details:",
           dmFieldName: "Name:",
+          dmFieldAddress: "Address:",
+          dmFieldCity: "City:",
+          dmFieldCountry: "Country:",
           dmFieldPhone: "Phone:",
           dmFieldEmail: "Email:",
-          dmFieldCity: "City:",
-          dmFieldAddress: "Address:",
           dmFieldNotes: "Notes:"
         }
       };
@@ -2143,12 +2362,122 @@
 
       var customerInputs = {
         name: document.getElementById("cust-name"),
+        address: document.getElementById("cust-address"),
+        city: document.getElementById("cust-city"),
+        country: document.getElementById("cust-country"),
         phone: document.getElementById("cust-phone"),
         email: document.getElementById("cust-email"),
-        city: document.getElementById("cust-city"),
-        address: document.getElementById("cust-address"),
         notes: document.getElementById("cust-notes")
       };
+
+      var FALLBACK_COUNTRIES = [
+        { name: "Albania", dial: "+355" },
+        { name: "Kosovo", dial: "+383" },
+        { name: "Italy", dial: "+39" },
+        { name: "Germany", dial: "+49" },
+        { name: "Greece", dial: "+30" },
+        { name: "North Macedonia", dial: "+389" },
+        { name: "Montenegro", dial: "+382" },
+        { name: "United Kingdom", dial: "+44" },
+        { name: "United States", dial: "+1" },
+        { name: "Switzerland", dial: "+41" },
+        { name: "Austria", dial: "+43" },
+        { name: "France", dial: "+33" },
+        { name: "Spain", dial: "+34" },
+        { name: "Netherlands", dial: "+31" },
+        { name: "Belgium", dial: "+32" },
+        { name: "Sweden", dial: "+46" },
+        { name: "Norway", dial: "+47" },
+        { name: "Turkey", dial: "+90" },
+        { name: "Canada", dial: "+1" },
+        { name: "Australia", dial: "+61" }
+      ];
+
+      var countriesList = FALLBACK_COUNTRIES.slice().sort(function (a, b) {
+        return a.name.localeCompare(b.name);
+      });
+      var cachedCountries = readStorage(STORAGE_KEYS.countries, null);
+      if (cachedCountries && Array.isArray(cachedCountries.list) && cachedCountries.list.length > 20) {
+        countriesList = cachedCountries.list;
+      }
+
+      function findCountryByName(name) {
+        var q = (name || "").trim().toLowerCase();
+        if (!q) return null;
+        for (var i = 0; i < countriesList.length; i++) {
+          if (countriesList[i].name.toLowerCase() === q) {
+            return countriesList[i];
+          }
+        }
+        return null;
+      }
+
+      function getActiveDialCode() {
+        var matched = findCountryByName(customerInputs.country.value);
+        return matched && matched.dial ? matched.dial : "+355";
+      }
+
+      var lastCountryDial = "+355";
+
+      function updateSmartPlaceholders() {
+        var dial = getActiveDialCode();
+        customerInputs.phone.placeholder = dial === "+355" ? "+355 69 123 4567" : (dial + " 123 456 789");
+        customerInputs.email.placeholder = currentLang === "sq" ? "emri@shembull.com" : "name@example.com";
+        var isAlb = customerInputs.country.value.trim().toLowerCase() === "albania";
+        customerInputs.city.placeholder = isAlb ? "Tiran\u00EB" : "";
+      }
+
+      function syncPhoneToCountry(countryName) {
+        var countryObj = findCountryByName(countryName);
+        if (!countryObj || !countryObj.dial) {
+          updateSmartPlaceholders();
+          return;
+        }
+        var newDial = countryObj.dial;
+        var currentPhone = customerInputs.phone.value.trim();
+
+        if (!currentPhone) {
+          customerInputs.phone.value = newDial + " ";
+        } else if (currentPhone === lastCountryDial || currentPhone.indexOf(lastCountryDial) === 0) {
+          var rest = currentPhone.slice(lastCountryDial.length).replace(/^\s+/, "");
+          customerInputs.phone.value = newDial + " " + rest;
+        } else if (currentPhone.charAt(0) !== "+") {
+          customerInputs.phone.value = newDial + " " + currentPhone;
+        }
+
+        lastCountryDial = newDial;
+        updateSmartPlaceholders();
+        saveCustomerDetails();
+      }
+
+      function detectCountryFromPhone() {
+        var raw = customerInputs.phone.value.trim();
+        if (raw.charAt(0) !== "+") return;
+        var compact = raw.replace(/[\s\-()]/g, "");
+        var dialMap = {};
+        countriesList.forEach(function (c) {
+          if (!c.dial) return;
+          if (!dialMap[c.dial]) dialMap[c.dial] = [];
+          dialMap[c.dial].push(c);
+        });
+        var codes = Object.keys(dialMap).sort(function (a, b) {
+          return b.length - a.length;
+        });
+        for (var i = 0; i < codes.length; i++) {
+          var code = codes[i];
+          if (compact.indexOf(code) === 0 && dialMap[code].length === 1) {
+            var matchedCountry = dialMap[code][0];
+            if (customerInputs.country.value.trim().toLowerCase() !== matchedCountry.name.toLowerCase()) {
+              customerInputs.country.value = matchedCountry.name;
+              customerInputs.country.classList.remove("invalid");
+              lastCountryDial = matchedCountry.dial;
+              updateSmartPlaceholders();
+              saveCustomerDetails();
+            }
+            break;
+          }
+        }
+      }
 
       var savedCustomer = readStorage(STORAGE_KEYS.customer, {});
       if (savedCustomer && typeof savedCustomer === "object") {
@@ -2157,6 +2486,13 @@
             customerInputs[key].value = savedCustomer[key];
           }
         });
+      }
+      if (!customerInputs.country.value.trim()) {
+        customerInputs.country.value = "Albania";
+      }
+      lastCountryDial = getActiveDialCode();
+      if (!customerInputs.phone.value.trim()) {
+        customerInputs.phone.value = lastCountryDial + " ";
       }
 
       function saveCustomerDetails() {
@@ -2170,30 +2506,248 @@
       Object.keys(customerInputs).forEach(function (key) {
         customerInputs[key].addEventListener("input", function () {
           customerInputs[key].classList.remove("invalid");
+          if (key === "phone") {
+            detectCountryFromPhone();
+          }
           saveCustomerDetails();
         });
       });
 
+      var countryCombobox = document.getElementById("country-combobox");
+      var countryToggleBtn = document.getElementById("country-toggle-btn");
+      var countryDropdown = document.getElementById("country-dropdown");
+      var countryHighlightIdx = -1;
+      var filteredCountries = [];
+
+      function closeCountryDropdown() {
+        countryDropdown.hidden = true;
+        countryCombobox.classList.remove("open");
+        customerInputs.country.setAttribute("aria-expanded", "false");
+        countryHighlightIdx = -1;
+      }
+
+      function selectCountryOption(countryObj) {
+        customerInputs.country.value = countryObj.name;
+        customerInputs.country.classList.remove("invalid");
+        syncPhoneToCountry(countryObj.name);
+        saveCustomerDetails();
+        closeCountryDropdown();
+      }
+
+      function renderCountryDropdown(showAll) {
+        var query = showAll ? "" : customerInputs.country.value.trim().toLowerCase();
+        var starts = [];
+        var contains = [];
+
+        countriesList.forEach(function (c) {
+          var lower = c.name.toLowerCase();
+          if (!query) {
+            starts.push(c);
+          } else if (lower.indexOf(query) === 0) {
+            starts.push(c);
+          } else if (lower.indexOf(query) > 0) {
+            contains.push(c);
+          }
+        });
+
+        filteredCountries = starts.concat(contains);
+        countryDropdown.innerHTML = "";
+        countryHighlightIdx = -1;
+
+        var currentExact = customerInputs.country.value.trim().toLowerCase();
+        if (filteredCountries.length === 0) {
+          var emptyLi = document.createElement("li");
+          emptyLi.className = "country-empty";
+          emptyLi.textContent = t("countryNoMatch");
+          countryDropdown.appendChild(emptyLi);
+        } else {
+          filteredCountries.forEach(function (c, idx) {
+            var li = document.createElement("li");
+            li.className = "country-option";
+            li.setAttribute("role", "option");
+            var isSelected = c.name.toLowerCase() === currentExact;
+            if (isSelected) {
+              li.classList.add("selected");
+              li.setAttribute("aria-selected", "true");
+              countryHighlightIdx = idx;
+            }
+            var nameSpan = document.createElement("span");
+            nameSpan.textContent = c.name;
+            li.appendChild(nameSpan);
+
+            if (c.dial) {
+              var dialSpan = document.createElement("span");
+              dialSpan.className = "country-dial";
+              dialSpan.textContent = c.dial;
+              li.appendChild(dialSpan);
+            }
+
+            li.addEventListener("mousedown", function (e) {
+              e.preventDefault();
+              selectCountryOption(c);
+            });
+            countryDropdown.appendChild(li);
+          });
+        }
+
+        countryDropdown.hidden = false;
+        countryCombobox.classList.add("open");
+        customerInputs.country.setAttribute("aria-expanded", "true");
+
+        if (countryHighlightIdx >= 0) {
+          var activeEl = countryDropdown.children[countryHighlightIdx];
+          if (activeEl) {
+            activeEl.classList.add("highlighted");
+            if (typeof activeEl.scrollIntoView === "function") {
+              activeEl.scrollIntoView({ block: "nearest" });
+            }
+          }
+        }
+      }
+
+      function moveCountryHighlight(delta) {
+        if (countryDropdown.hidden || filteredCountries.length === 0) return;
+        var items = countryDropdown.children;
+        if (countryHighlightIdx >= 0 && items[countryHighlightIdx]) {
+          items[countryHighlightIdx].classList.remove("highlighted");
+        }
+        countryHighlightIdx = (countryHighlightIdx + delta + filteredCountries.length) % filteredCountries.length;
+        var target = items[countryHighlightIdx];
+        if (target) {
+          target.classList.add("highlighted");
+          target.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      customerInputs.country.addEventListener("click", function () {
+        var exact = Boolean(findCountryByName(customerInputs.country.value));
+        renderCountryDropdown(exact);
+      });
+
+      customerInputs.country.addEventListener("input", function () {
+        renderCountryDropdown(false);
+        var exact = findCountryByName(customerInputs.country.value);
+        if (exact) {
+          syncPhoneToCountry(exact.name);
+        }
+      });
+
+      customerInputs.country.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (countryDropdown.hidden) {
+            renderCountryDropdown(Boolean(findCountryByName(customerInputs.country.value)));
+          } else {
+            moveCountryHighlight(1);
+          }
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!countryDropdown.hidden) {
+            moveCountryHighlight(-1);
+          }
+        } else if (e.key === "Enter" && !countryDropdown.hidden && countryHighlightIdx >= 0 && filteredCountries[countryHighlightIdx]) {
+          e.preventDefault();
+          selectCountryOption(filteredCountries[countryHighlightIdx]);
+        } else if (e.key === "Escape" && !countryDropdown.hidden) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeCountryDropdown();
+        }
+      });
+
+      customerInputs.country.addEventListener("blur", function () {
+        setTimeout(function () {
+          if (!countryCombobox.contains(document.activeElement)) {
+            closeCountryDropdown();
+          }
+        }, 120);
+      });
+
+      countryToggleBtn.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+        if (countryDropdown.hidden) {
+          customerInputs.country.focus();
+          renderCountryDropdown(true);
+        } else {
+          closeCountryDropdown();
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!countryCombobox.contains(e.target)) {
+          closeCountryDropdown();
+        }
+      });
+
+      function fetchOpenSourceCountries() {
+        var now = Date.now();
+        if (cachedCountries && cachedCountries.ts && (now - cachedCountries.ts) < 7 * 24 * 3600 * 1000) {
+          return;
+        }
+        if (!window.fetch) return;
+        fetch("https://restcountries.com/v3.1/all?fields=name,idd")
+          .then(function (res) {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (rows) {
+            if (!Array.isArray(rows) || rows.length < 50) return;
+            var parsed = [];
+            rows.forEach(function (item) {
+              var cName = item && item.name && item.name.common;
+              if (!cName) return;
+              var dial = "";
+              if (item.idd && item.idd.root) {
+                var suffixes = Array.isArray(item.idd.suffixes) ? item.idd.suffixes : [];
+                dial = suffixes.length === 1 ? (item.idd.root + suffixes[0]) : item.idd.root;
+              }
+              parsed.push({ name: cName, dial: dial });
+            });
+            parsed.sort(function (a, b) {
+              return a.name.localeCompare(b.name);
+            });
+            countriesList = parsed;
+            writeStorage(STORAGE_KEYS.countries, { list: parsed, ts: Date.now() });
+            lastCountryDial = getActiveDialCode();
+            updateSmartPlaceholders();
+          })
+          .catch(function () {});
+      }
+
       function getCustomerDetails() {
         return {
           name: customerInputs.name.value.trim(),
+          address: customerInputs.address.value.trim(),
+          city: customerInputs.city.value.trim(),
+          country: customerInputs.country.value.trim(),
           phone: customerInputs.phone.value.trim(),
           email: customerInputs.email.value.trim(),
-          city: customerInputs.city.value.trim(),
-          address: customerInputs.address.value.trim(),
           notes: customerInputs.notes.value.trim()
         };
       }
 
+      function isFieldValid(key, value) {
+        if (!value) return false;
+        if (key === "email") {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+        if (key === "phone") {
+          var digits = value.replace(/\D/g, "");
+          var dialDigits = getActiveDialCode().replace(/\D/g, "");
+          return digits.length >= 7 && digits.length > dialDigits.length + 3;
+        }
+        return true;
+      }
+
       function validateCustomerDetails() {
         var details = getCustomerDetails();
-        var requiredKeys = ["name", "phone", "email", "city", "address"];
+        var requiredKeys = ["name", "address", "city", "country", "phone", "email"];
         var firstInvalid = null;
 
         requiredKeys.forEach(function (key) {
-          var isEmpty = !details[key];
-          customerInputs[key].classList.toggle("invalid", isEmpty);
-          if (isEmpty && !firstInvalid) {
+          var valid = isFieldValid(key, details[key]);
+          customerInputs[key].classList.toggle("invalid", !valid);
+          if (!valid && !firstInvalid) {
             firstInvalid = customerInputs[key];
           }
         });
@@ -2205,8 +2759,207 @@
         };
       }
 
-      var currencyButtons = toArray(document.querySelectorAll(".curr-btn"));
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var rateNoteEl = document.getElementById("rate-note");
+      var currSwitchTimer = null;
+      var langSwitchTimer = null;
+
+      function createDraggableSwitch(containerEl, thumbEl, initialValue, onCommit) {
+        var options = toArray(containerEl.querySelectorAll("[data-switch-val]"));
+        var values = options.map(function (opt) { return opt.dataset.switchVal; });
+        var currentVal = values.indexOf(initialValue) >= 0 ? initialValue : values[0];
+        var dragging = false;
+        var moved = false;
+        var startX = 0;
+        var startOffset = 0;
+        var currentOffset = 0;
+
+        function getStopMetrics(index) {
+          var opt = options[index];
+          if (!opt) return { x: 0, w: 32 };
+          return {
+            x: Math.max(0, opt.offsetLeft - 2),
+            w: opt.offsetWidth || 32
+          };
+        }
+
+        function updatePreview(activeVal) {
+          options.forEach(function (opt) {
+            var match = opt.dataset.switchVal === activeVal;
+            opt.classList.toggle("active", match);
+            opt.setAttribute("aria-checked", match ? "true" : "false");
+          });
+        }
+
+        function syncVisual(val, instant) {
+          if (val !== undefined && values.indexOf(val) >= 0) {
+            currentVal = val;
+          }
+          var idx = Math.max(0, values.indexOf(currentVal));
+          var m = getStopMetrics(idx);
+          if (instant) {
+            containerEl.classList.add("dragging");
+          }
+          thumbEl.style.width = m.w + "px";
+          thumbEl.style.transform = "translateX(" + m.x + "px)";
+          updatePreview(currentVal);
+          if (instant) {
+            void thumbEl.offsetWidth;
+            containerEl.classList.remove("dragging");
+          }
+        }
+
+        function findNearestIndex(offsetX) {
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          for (var i = 0; i < options.length; i++) {
+            var dist = Math.abs(offsetX - getStopMetrics(i).x);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          }
+          return bestIdx;
+        }
+
+        function findOptionAtClientX(clientX) {
+          for (var i = 0; i < options.length; i++) {
+            var rect = options[i].getBoundingClientRect();
+            if (clientX >= rect.left && clientX <= rect.right) {
+              return values[i];
+            }
+          }
+          var containerRect = containerEl.getBoundingClientRect();
+          var relX = clientX - containerRect.left - 2;
+          return values[findNearestIndex(relX)];
+        }
+
+        function onDown(clientX) {
+          dragging = true;
+          moved = false;
+          startX = clientX;
+          var idx = Math.max(0, values.indexOf(currentVal));
+          startOffset = getStopMetrics(idx).x;
+          currentOffset = startOffset;
+        }
+
+        function onMove(clientX) {
+          if (!dragging) return;
+          var dx = clientX - startX;
+          if (!moved && Math.abs(dx) > 3) {
+            moved = true;
+            containerEl.classList.add("dragging");
+          }
+          if (!moved) return;
+          var minX = getStopMetrics(0).x;
+          var maxX = getStopMetrics(options.length - 1).x;
+          currentOffset = Math.max(minX, Math.min(maxX, startOffset + dx));
+          var nearestIdx = findNearestIndex(currentOffset);
+          thumbEl.style.width = getStopMetrics(nearestIdx).w + "px";
+          thumbEl.style.transform = "translateX(" + currentOffset + "px)";
+          updatePreview(values[nearestIdx]);
+        }
+
+        function onUp(clientX) {
+          if (!dragging) return;
+          dragging = false;
+          containerEl.classList.remove("dragging");
+          var prevVal = currentVal;
+          var targetVal;
+          if (!moved) {
+            targetVal = findOptionAtClientX(clientX);
+          } else {
+            targetVal = values[findNearestIndex(currentOffset)];
+          }
+          syncVisual(targetVal, false);
+          if (targetVal !== prevVal) {
+            onCommit(targetVal);
+          }
+        }
+
+        if (window.PointerEvent) {
+          containerEl.addEventListener("pointerdown", function (e) {
+            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+            onDown(e.clientX);
+            try {
+              containerEl.setPointerCapture(e.pointerId);
+            } catch (err) {}
+          });
+          containerEl.addEventListener("pointermove", function (e) {
+            onMove(e.clientX);
+          });
+          containerEl.addEventListener("pointerup", function (e) {
+            onUp(e.clientX);
+          });
+          containerEl.addEventListener("pointercancel", function (e) {
+            onUp(e.clientX);
+          });
+        } else {
+          containerEl.addEventListener("mousedown", function (e) {
+            onDown(e.clientX);
+          });
+          window.addEventListener("mousemove", function (e) {
+            onMove(e.clientX);
+          });
+          window.addEventListener("mouseup", function (e) {
+            onUp(e.clientX);
+          });
+          containerEl.addEventListener("touchstart", function (e) {
+            if (e.touches && e.touches[0]) onDown(e.touches[0].clientX);
+          }, { passive: true });
+          containerEl.addEventListener("touchmove", function (e) {
+            if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
+          }, { passive: true });
+          containerEl.addEventListener("touchend", function (e) {
+            var cx = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : startX;
+            onUp(cx);
+          });
+        }
+
+        containerEl.addEventListener("keydown", function (e) {
+          var idx = Math.max(0, values.indexOf(currentVal));
+          var nextIdx = idx;
+          if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            nextIdx = Math.max(0, idx - 1);
+          } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            e.preventDefault();
+            nextIdx = Math.min(values.length - 1, idx + 1);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            nextIdx = 0;
+          } else if (e.key === "End") {
+            e.preventDefault();
+            nextIdx = values.length - 1;
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            nextIdx = (idx + 1) % values.length;
+          } else {
+            return;
+          }
+          var nextVal = values[nextIdx];
+          syncVisual(nextVal, false);
+          onCommit(nextVal);
+        });
+
+        window.addEventListener("resize", function () {
+          syncVisual(currentVal, true);
+        });
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            syncVisual(currentVal, true);
+          });
+        }
+
+        syncVisual(currentVal, true);
+
+        return {
+          setValue: function (val, instant) {
+            syncVisual(val, Boolean(instant));
+          }
+        };
+      }
 
       function updateAllPricesOnPage() {
         productCards.forEach(function (card) {
@@ -2228,30 +2981,35 @@
         }
 
         renderBag();
-        if (handoffModal.classList.contains("open") && activeOrderItems.length > 0) {
-          handoffPreview.value = buildOrderMessage(activeOrderItems, getCustomerDetails());
-        }
       }
 
-      function applyCurrency(curr) {
+      var currencySwitchControl = createDraggableSwitch(
+        document.getElementById("currency-switch"),
+        document.getElementById("currency-thumb"),
+        currentCurrency,
+        function (nextCurr) {
+          applyCurrency(nextCurr, true);
+        }
+      );
+
+      function applyCurrency(curr, animate) {
         if (curr !== "ALL" && curr !== "EUR" && curr !== "USD") curr = "ALL";
+        var changed = curr !== currentCurrency;
         currentCurrency = curr;
         writeStorage(STORAGE_KEYS.currency, currentCurrency);
+        currencySwitchControl.setValue(currentCurrency, !animate);
 
-        currencyButtons.forEach(function (btn) {
-          var isMatch = btn.dataset.curr === currentCurrency;
-          btn.classList.toggle("active", isMatch);
-          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
-        });
-
-        updateAllPricesOnPage();
+        if (animate && changed && !prefersReducedMotion) {
+          clearTimeout(currSwitchTimer);
+          document.body.classList.add("currency-switching");
+          currSwitchTimer = setTimeout(function () {
+            updateAllPricesOnPage();
+            document.body.classList.remove("currency-switching");
+          }, 130);
+        } else {
+          updateAllPricesOnPage();
+        }
       }
-
-      currencyButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          applyCurrency(btn.dataset.curr);
-        });
-      });
 
       function fetchLiveExchangeRates() {
         var now = Date.now();
@@ -2317,29 +3075,16 @@
         tryEndpoint(0);
       }
 
-      var langToggle = document.getElementById("lang-toggle");
-      var langThumb = document.getElementById("lang-thumb");
-      var langOptions = toArray(langToggle.querySelectorAll(".lang-option"));
+      var langSwitchControl = createDraggableSwitch(
+        document.getElementById("lang-toggle"),
+        document.getElementById("lang-thumb"),
+        currentLang,
+        function (nextLang) {
+          applyLanguage(nextLang, true);
+        }
+      );
 
-      function getToggleMaxTravel() {
-        var w = langToggle.clientWidth || 72;
-        var tw = langThumb.offsetWidth || 33;
-        return Math.max(0, w - tw - 4);
-      }
-
-      function syncToggleVisual(lang) {
-        var isEn = lang === "en";
-        var travel = isEn ? getToggleMaxTravel() : 0;
-        langThumb.style.transform = "translateX(" + travel + "px)";
-        langToggle.setAttribute("aria-checked", isEn ? "true" : "false");
-        langOptions.forEach(function (opt) {
-          opt.classList.toggle("active", opt.dataset.lang === lang);
-        });
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang === "en" ? "en" : "sq";
-        writeStorage(STORAGE_KEYS.lang, currentLang);
+      function commitLanguageDOM() {
         document.documentElement.lang = currentLang;
         document.title = t("pageTitle");
 
@@ -2347,8 +3092,6 @@
         if (metaDesc) {
           metaDesc.setAttribute("content", t("pageDesc"));
         }
-
-        syncToggleVisual(currentLang);
 
         toArray(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
           el.textContent = t(el.dataset.i18n);
@@ -2358,116 +3101,28 @@
           el.innerHTML = t(el.dataset.i18nHtml);
         });
 
+        updateSmartPlaceholders();
         updateAllPricesOnPage();
       }
 
-      (function initDraggableToggle() {
-        var dragging = false;
-        var moved = false;
-        var startX = 0;
-        var startOffset = 0;
-        var currentOffset = 0;
+      function applyLanguage(lang, animate) {
+        var nextLang = lang === "en" ? "en" : "sq";
+        var changed = nextLang !== currentLang;
+        currentLang = nextLang;
+        writeStorage(STORAGE_KEYS.lang, currentLang);
+        langSwitchControl.setValue(currentLang, !animate);
 
-        function onDown(clientX) {
-          dragging = true;
-          moved = false;
-          startX = clientX;
-          startOffset = currentLang === "en" ? getToggleMaxTravel() : 0;
-          currentOffset = startOffset;
-          langToggle.classList.add("dragging");
-        }
-
-        function onMove(clientX) {
-          if (!dragging) return;
-          var dx = clientX - startX;
-          if (Math.abs(dx) > 3) moved = true;
-          var maxT = getToggleMaxTravel();
-          currentOffset = Math.max(0, Math.min(maxT, startOffset + dx));
-          langThumb.style.transform = "translateX(" + currentOffset + "px)";
-          var mid = maxT / 2;
-          var previewLang = currentOffset >= mid ? "en" : "sq";
-          langOptions.forEach(function (opt) {
-            opt.classList.toggle("active", opt.dataset.lang === previewLang);
-          });
-        }
-
-        function onUp(clientX) {
-          if (!dragging) return;
-          dragging = false;
-          langToggle.classList.remove("dragging");
-          var maxT = getToggleMaxTravel();
-          if (!moved) {
-            var rect = langToggle.getBoundingClientRect();
-            var clickRatio = (clientX - rect.left) / (rect.width || 1);
-            if (clickRatio < 0.45) {
-              applyLanguage("sq");
-            } else if (clickRatio > 0.55) {
-              applyLanguage("en");
-            } else {
-              applyLanguage(currentLang === "sq" ? "en" : "sq");
-            }
-          } else {
-            var targetLang = currentOffset >= maxT / 2 ? "en" : "sq";
-            applyLanguage(targetLang);
-          }
-        }
-
-        if (window.PointerEvent) {
-          langToggle.addEventListener("pointerdown", function (e) {
-            if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-            onDown(e.clientX);
-            try {
-              langToggle.setPointerCapture(e.pointerId);
-            } catch (err) {}
-          });
-          langToggle.addEventListener("pointermove", function (e) {
-            onMove(e.clientX);
-          });
-          langToggle.addEventListener("pointerup", function (e) {
-            onUp(e.clientX);
-          });
-          langToggle.addEventListener("pointercancel", function (e) {
-            onUp(e.clientX);
-          });
+        if (animate && changed && !prefersReducedMotion) {
+          clearTimeout(langSwitchTimer);
+          document.body.classList.add("i18n-switching");
+          langSwitchTimer = setTimeout(function () {
+            commitLanguageDOM();
+            document.body.classList.remove("i18n-switching");
+          }, 140);
         } else {
-          langToggle.addEventListener("mousedown", function (e) {
-            onDown(e.clientX);
-          });
-          window.addEventListener("mousemove", function (e) {
-            onMove(e.clientX);
-          });
-          window.addEventListener("mouseup", function (e) {
-            onUp(e.clientX);
-          });
-          langToggle.addEventListener("touchstart", function (e) {
-            if (e.touches && e.touches[0]) onDown(e.touches[0].clientX);
-          }, { passive: true });
-          langToggle.addEventListener("touchmove", function (e) {
-            if (e.touches && e.touches[0]) onMove(e.touches[0].clientX);
-          }, { passive: true });
-          langToggle.addEventListener("touchend", function (e) {
-            var cx = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : startX;
-            onUp(cx);
-          });
+          commitLanguageDOM();
         }
-
-        langToggle.addEventListener("keydown", function (e) {
-          if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            applyLanguage("sq");
-          } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            applyLanguage("en");
-          } else if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            applyLanguage(currentLang === "sq" ? "en" : "sq");
-          }
-        });
-
-        window.addEventListener("resize", function () {
-          syncToggleVisual(currentLang);
-        });
-      })();
+      }
 
       toArray(document.querySelectorAll("img")).forEach(function (img) {
         if (IMAGE_BASE) {
@@ -2528,26 +3183,15 @@
         }, 3500);
       }
 
-      function copyTextReliable(text, visibleTextarea) {
+      function copyTextSilently(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           try {
             navigator.clipboard.writeText(text).catch(function () {});
+            return;
           } catch (err) {}
         }
 
-        if (visibleTextarea) {
-          visibleTextarea.value = text;
-          visibleTextarea.focus();
-          visibleTextarea.select();
-          try {
-            visibleTextarea.setSelectionRange(0, 99999);
-          } catch (err) {}
-          try {
-            if (document.execCommand("copy")) return true;
-          } catch (err) {}
-        }
-
-        var ok = false;
+        var prevActive = document.activeElement;
         var area = document.createElement("textarea");
         area.value = text;
         area.setAttribute("readonly", "");
@@ -2563,16 +3207,24 @@
         area.style.background = "transparent";
         area.style.opacity = "0.01";
         document.body.appendChild(area);
-        area.focus();
+        try {
+          area.focus({ preventScroll: true });
+        } catch (err) {
+          area.focus();
+        }
         area.select();
         try {
           area.setSelectionRange(0, 99999);
         } catch (err) {}
         try {
-          ok = document.execCommand("copy");
+          document.execCommand("copy");
         } catch (err) {}
         document.body.removeChild(area);
-        return ok;
+        if (prevActive && typeof prevActive.focus === "function") {
+          try {
+            prevActive.focus({ preventScroll: true });
+          } catch (err) {}
+        }
       }
 
       function buildOrderMessage(itemsList, details) {
@@ -2594,10 +3246,11 @@
         lines.push("");
         lines.push(t("dmDeliveryHeader"));
         lines.push(t("dmFieldName") + " " + details.name);
+        lines.push(t("dmFieldAddress") + " " + details.address);
+        lines.push(t("dmFieldCity") + " " + details.city);
+        lines.push(t("dmFieldCountry") + " " + details.country);
         lines.push(t("dmFieldPhone") + " " + details.phone);
         lines.push(t("dmFieldEmail") + " " + details.email);
-        lines.push(t("dmFieldCity") + " " + details.city);
-        lines.push(t("dmFieldAddress") + " " + details.address);
         if (details.notes) {
           lines.push(t("dmFieldNotes") + " " + details.notes);
         }
@@ -2612,11 +3265,7 @@
       var bagTotalEl = document.getElementById("bag-total");
       var bagCountEl = document.getElementById("bag-count");
 
-      var handoffModal = document.getElementById("handoff-modal");
-      var handoffPreview = document.getElementById("handoff-preview");
-      var openIgDmLink = document.getElementById("open-ig-dm-link");
       var returnModal = document.getElementById("return-modal");
-      var activeOrderItems = [];
 
       function setDrawerOpenState(open, instant) {
         if (instant) {
@@ -2692,23 +3341,77 @@
       document.getElementById("close-bag").addEventListener("click", closeBagViaBack);
       drawerBackdrop.addEventListener("click", closeBagViaBack);
 
-      function openHandoffModal(itemsList, details) {
-        activeOrderItems = itemsList.slice();
-        var message = buildOrderMessage(itemsList, details);
-        handoffPreview.value = message;
-        handoffModal.classList.add("open");
-        handoffModal.setAttribute("aria-hidden", "false");
-        copyTextReliable(message, handoffPreview);
-        showToast(t("toastCopied"));
+      function openInstagramDirect(message) {
+        copyTextSilently(message);
+        if (bag.size > 0) {
+          writeStorage(STORAGE_KEYS.pendingReturn, { at: Date.now() });
+        }
+        var win = window.open(IG_DM_URL, "_blank", "noopener,noreferrer");
+        if (!win) {
+          window.location.href = IG_DM_URL;
+        }
       }
 
-      function closeHandoffModal() {
-        handoffModal.classList.remove("open");
-        handoffModal.setAttribute("aria-hidden", "true");
+      function submitOrder(itemsList, details) {
+        var message = buildOrderMessage(itemsList, details);
+
+        if (ORDER_CONFIG.web3formsKey || ORDER_CONFIG.formEndpoint) {
+          var endpoint = ORDER_CONFIG.web3formsKey
+            ? "https://api.web3forms.com/submit"
+            : ORDER_CONFIG.formEndpoint;
+          var payload = {
+            subject: "New Julia Glow Order - " + details.name,
+            name: details.name,
+            address: details.address,
+            city: details.city,
+            country: details.country,
+            phone: details.phone,
+            email: details.email,
+            notes: details.notes,
+            order: message
+          };
+          if (ORDER_CONFIG.web3formsKey) {
+            payload.access_key = ORDER_CONFIG.web3formsKey;
+          }
+
+          fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("HTTP " + res.status);
+              bag.clear();
+              persistBag();
+              renderBag();
+              if (bagDrawer.classList.contains("open")) {
+                closeBagViaBack();
+              }
+              showToast(t("toastOrderSent"));
+            })
+            .catch(function () {
+              showToast(t("toastOrderFailed"));
+              openInstagramDirect(message);
+            });
+          return;
+        }
+
+        if (ORDER_CONFIG.whatsappNumber) {
+          var waUrl = "https://wa.me/" + ORDER_CONFIG.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(message);
+          if (bag.size > 0) {
+            writeStorage(STORAGE_KEYS.pendingReturn, { at: Date.now() });
+          }
+          var waWin = window.open(waUrl, "_blank", "noopener,noreferrer");
+          if (!waWin) {
+            window.location.href = waUrl;
+          }
+          return;
+        }
+
+        openInstagramDirect(message);
       }
 
       function openReturnModal() {
-        closeHandoffModal();
         returnModal.classList.add("open");
         returnModal.setAttribute("aria-hidden", "false");
       }
@@ -2718,31 +3421,12 @@
         returnModal.setAttribute("aria-hidden", "true");
       }
 
-      document.getElementById("close-handoff").addEventListener("click", closeHandoffModal);
-      handoffModal.addEventListener("click", function (e) {
-        if (e.target === handoffModal) closeHandoffModal();
-      });
-
-      document.getElementById("copy-again-btn").addEventListener("click", function () {
-        copyTextReliable(handoffPreview.value, handoffPreview);
-        showToast(t("toastCopied"));
-      });
-
-      openIgDmLink.addEventListener("click", function () {
-        copyTextReliable(handoffPreview.value, handoffPreview);
-        if (bag.size > 0) {
-          writeStorage(STORAGE_KEYS.pendingReturn, { at: Date.now() });
-        }
-      });
-
       function checkPendingReturn() {
         var pending = readStorage(STORAGE_KEYS.pendingReturn, null);
         if (!pending || !pending.at) return;
         removeStorage(STORAGE_KEYS.pendingReturn);
         if (bag.size > 0) {
           openReturnModal();
-        } else {
-          closeHandoffModal();
         }
       }
 
@@ -2781,14 +3465,14 @@
 
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
+          if (!countryDropdown.hidden) {
+            e.preventDefault();
+            closeCountryDropdown();
+            return;
+          }
           if (returnModal.classList.contains("open")) {
             e.preventDefault();
             closeReturnModal();
-            return;
-          }
-          if (handoffModal.classList.contains("open")) {
-            e.preventDefault();
-            closeHandoffModal();
             return;
           }
           if (bagDrawer.classList.contains("open")) {
@@ -2797,7 +3481,7 @@
             return;
           }
         }
-        if (bagDrawer.classList.contains("open") && !handoffModal.classList.contains("open") && !returnModal.classList.contains("open")) {
+        if (bagDrawer.classList.contains("open") && !returnModal.classList.contains("open")) {
           var tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
           if (e.key === "Backspace" && tag !== "INPUT" && tag !== "TEXTAREA") {
             e.preventDefault();
@@ -2926,7 +3610,7 @@
             persistBag();
             renderBag();
           }
-          openHandoffModal([{ name: name, priceAll: priceAll, qty: 1 }], validation.details);
+          submitOrder([{ name: name, priceAll: priceAll, qty: 1 }], validation.details);
         });
       });
 
@@ -2949,13 +3633,14 @@
           if (validation.firstInvalid) validation.firstInvalid.focus();
           return;
         }
-        openHandoffModal(getBagItemsList(), validation.details);
+        submitOrder(getBagItemsList(), validation.details);
       });
 
-      applyCurrency(currentCurrency);
-      applyLanguage(currentLang);
+      applyCurrency(currentCurrency, false);
+      applyLanguage(currentLang, false);
       applyFilter(savedFilter);
       fetchLiveExchangeRates();
+      fetchOpenSourceCountries();
 
       var initialHash = window.location.hash;
       if (initialHash && initialHash !== "#top") {
