@@ -2,7 +2,7 @@
 
 *Make time to glow.* 🤎
 
-This is the website repository for **Julia Glow**, a beauty and self-care brand made for slowing down and taking care of yourself.
+This is where the **Julia Glow** website lives. We are a beauty and self-care brand made for slowing down and taking care of yourself.
 
 From your first cleanse to the finishing touch, our collection brings together silky body oils, rich butters, and gentle essentials for skin, hair, and lips.
 
@@ -10,11 +10,9 @@ From your first cleanse to the finishing touch, our collection brings together s
 * **Shop:** [juliaglow.al](https://juliaglow.al)
 * **Instagram:** [@_juliaglow_](https://instagram.com/_juliaglow_)
 
-### Fonts & licences
-All fonts are free for commercial use under the [SIL Open Font License 1.1](https://openfontlicense.org), including in the logo.
+### Fonts
+Our lettering uses three lovely free fonts, all shared under the [SIL Open Font License](https://openfontlicense.org):
 
-* **Bodoni Moda** by Owen Earl (indestructible type\*): the "JULIA" lettering in the logo, converted to outlines in `images/logo/`.
-* **Cormorant Garamond** by Christian Thalmann: headings and the "Glow" in the logo.
-* **DM Sans** by Colophon Foundry: body text.
-
-The logo files contain only vector shapes, not the font files, so nothing extra needs to ship with them.
+* **Bodoni Moda** by Owen Earl: the "JULIA" in our logo
+* **Cormorant Garamond** by Christian Thalmann: our headings and the "Glow" in our logo
+* **DM Sans** by Colophon Foundry: everyday text

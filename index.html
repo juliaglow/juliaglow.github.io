@@ -611,15 +611,43 @@
       text-align: right;
     }
 
+    @property --fade-left {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    @property --fade-right {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    .filter-wrap {
+      margin-bottom: 34px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
     .filter-bar {
+      --fade-left: 0px;
+      --fade-right: 0px;
       display: flex;
       align-items: center;
       gap: 10px;
       overflow-x: auto;
-      padding-bottom: 14px;
-      margin-bottom: 34px;
-      border-bottom: 1px solid var(--line);
       scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+      mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+      transition: --fade-left 0.2s ease, --fade-right 0.2s ease;
+    }
+
+    .filter-bar.fade-left {
+      --fade-left: 36px;
+    }
+
+    .filter-bar.fade-right {
+      --fade-right: 36px;
     }
 
     .filter-bar::-webkit-scrollbar {
@@ -939,7 +967,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(440px, 100vw);
+      width: min(480px, 100vw);
       background-color: var(--bg-cream);
       border-left: 1px solid var(--line);
       display: flex;
@@ -1439,6 +1467,22 @@
       margin-top: 16px;
     }
 
+    body.page-locked {
+      overflow: hidden;
+    }
+
+    .drawer-body,
+    .modal-card {
+      overscroll-behavior: contain;
+    }
+
+    @media (max-width: 680px) {
+      .bag-drawer {
+        width: 100%;
+        border-left: none;
+      }
+    }
+
     .brand-logo {
       display: block;
       height: 40px;
@@ -1762,7 +1806,7 @@
       <nav class="main-nav" aria-label="Primary">
         <a class="hide-mobile nav-hash" href="#collection" data-i18n="navCollection">Koleksioni</a>
         <a class="hide-tablet nav-hash" href="#story" data-i18n="navAbout">Rreth nesh</a>
-        <a class="hide-tablet nav-hash" href="#ritual" data-i18n="navRitual">Rutina</a>
+        <a class="hide-tablet nav-hash" href="#routine" data-i18n="navRitual">Rutina</a>
         <a class="hide-tablet" href="https://www.instagram.com/_juliaglow_/" target="_blank"
           rel="noopener noreferrer">Instagram</a>
         <div class="header-controls">
@@ -1804,7 +1848,7 @@
       <div class="container pillars-grid">
         <div class="pillar-item" data-i18n="pillar1">Përbërës botanikë të përzgjedhur</div>
         <div class="pillar-item" data-i18n="pillar2">Tekstura të pasura dhe të buta</div>
-        <div class="pillar-item" data-i18n="pillar3">Kujdes i përditshëm për veten</div>
+        <div class="pillar-item" data-i18n="pillar3">Çasti juaj i përditshëm i kujdesit</div>
       </div>
     </div>
 
@@ -1818,7 +1862,8 @@
           <p class="section-note" data-i18n="collectionNote">Shtoni produktet në çantë ose shtypni «Porosisni tani» për ta dërguar porosinë në Instagram.</p>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter products by category">
+        <div class="filter-wrap">
+          <div class="filter-bar" role="group" aria-label="Filter products by category">
           <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Të
             gjitha (9)</button>
           <button class="filter-btn" type="button" data-filter="hair" aria-pressed="false"
@@ -1833,6 +1878,7 @@
             data-i18n="filterLash">Qerpikët &amp; Vetullat</button>
           <button class="filter-btn" type="button" data-filter="beach" aria-pressed="false"
             data-i18n="filterBeach">Plazhi</button>
+        </div>
         </div>
 
         <div class="product-grid" id="product-grid"></div>
@@ -1918,7 +1964,7 @@
       </div>
     </section>
 
-    <section class="ritual-section" id="ritual" aria-labelledby="ritual-heading">
+    <section class="ritual-section" id="routine" aria-labelledby="ritual-heading">
       <div class="container">
         <p class="eyebrow" data-i18n="ritualEyebrow">Si të shkëlqeni</p>
         <h2 id="ritual-heading" data-i18n-html="ritualTitle">Një rutinë e vogël.<br /><em>Një fillim i bukur.</em></h2>
@@ -2091,20 +2137,20 @@
         pendingReturn: "jg_pending_return_v1"
       };
 
-      // EUR prices (English site): each product's ALL price is converted at a *locked* rate,
-      // rounded to the nearest whole euro and set to .99 (minimum 0.99). If every rate source
-      // fails, the lock stays. TODO(Supabase): keep this lock in the database so all customers share it.
-      var EUR_LOCK_BASE = 89.8;                     // ALL per 1 EUR. Changing it re-prices everyone.
-      var EUR_LOCK_DRIFT = 0.03;                    // re-lock only when the live rate is >3% away…
-      var EUR_LOCK_MIN_HOLD = 7 * 24 * 3600 * 1000; // …and the current lock is at least 7 days old
-      var EUR_RATE_MAX_SWING = 0.15;                // rates >15% from base are ignored (re-price by hand)
-      var RATE_CHECK_EVERY = 24 * 3600 * 1000;      // rates are published once a day
+      // Euro prices for the English site. Each lek price is divided by a fixed rate, rounded to a
+      // whole euro and ends in .99 (never below 0.99). The rate only changes when the real one has
+      // moved more than 3% and the current one is at least a week old.
+      // TODO: keep this rate in Supabase so every visitor sees the same prices.
+      var EUR_LOCK_BASE = 89.8; // lek for 1 euro
+      var EUR_LOCK_DRIFT = 0.03;
+      var EUR_LOCK_MIN_HOLD = 7 * 24 * 3600 * 1000;
+      var EUR_RATE_MAX_SWING = 0.15; // a rate this far off is probably wrong, so we ignore it
+      var RATE_CHECK_EVERY = 24 * 3600 * 1000;
 
-      // Product catalogue. Each object mirrors a row of the planned Supabase `products` table,
-      // so switching to the database later means: fetch rows -> setCatalog(rows) -> renderProducts().
-      //   stock:      null = not tracked (always available), 0 = sold out, n = units left
-      //   is_limited: shows the "Limited edition" badge
-      // TODO(Julia): ingredient lists below are DRAFTS — replace them with the exact lists from the labels.
+      // The products. Each one matches a row of the future Supabase "products" table.
+      // stock: null = always available, 0 = sold out, a number = how many are left.
+      // is_limited: shows the "Limited edition" badge.
+      // TODO: the ingredient lists are drafts. Copy the real ones from the labels.
       var LOW_STOCK_AT = 5;
       var PRODUCTS = [
         {
@@ -2128,7 +2174,7 @@
         {
           id: "sea-clay-mask", name: "Sea Clay Mask", category: "face", price_all: 990, size: "100 ml",
           image: "images/products/sea-clay-mask.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 4,
-          description: { sq: "Maskë pluhur me argjilë deti për një pastrim freskues të fytyrës.", en: "A sea clay powder mask for a refreshing face treat." },
+          description: { sq: "Maskë pluhur me argjilë deti për një çast freskues kujdesi për fytyrën.", en: "A sea clay powder mask for a weekly face-care ritual." },
           ingredients: { sq: "Argjilë deti, argjilë kaolin, pluhur aloe vera.", en: "Sea clay, kaolin clay, aloe vera powder." }
         },
         {
@@ -2181,7 +2227,7 @@
           heroIg: "Na shkruani në Instagram ↗",
           pillar1: "Përbërës botanikë të përzgjedhur",
           pillar2: "Tekstura të pasura dhe të buta",
-          pillar3: "Kujdes i përditshëm për veten",
+          pillar3: "Çasti juaj i përditshëm i kujdesit",
           collectionEyebrow: "Përzgjedhja jonë",
           collectionTitle: "<em>Koleksioni.</em>",
           collectionNote: "Shtoni produktet në çantë ose shtypni «Porosisni tani» për ta dërguar porosinë në Instagram.",
@@ -2287,7 +2333,7 @@
           heroIg: "Message on Instagram \u2197",
           pillar1: "Carefully chosen botanicals",
           pillar2: "Rich, gentle textures",
-          pillar3: "Everyday self-care",
+          pillar3: "Everyday self-care rituals",
           collectionEyebrow: "The Essential Edit",
           collectionTitle: "The <em>collection.</em>",
           collectionNote: "Add items to your bag or tap Order now to send your order on Instagram.",
@@ -2414,7 +2460,7 @@
 
       var currentCurrency = currentLang === "en" ? "EUR" : "ALL";
 
-      // Rejects garbage from storage or a rate API.
+      // Ignore missing or unrealistic rates.
       function isSaneRate(rate) {
         return Number(rate) > 0 && Math.abs(Number(rate) / EUR_LOCK_BASE - 1) <= EUR_RATE_MAX_SWING;
       }
@@ -2451,7 +2497,7 @@
         }
       }
 
-      // One unit's price in the shown currency, in minor units (cents) so totals never drift.
+      // Prices are worked out in cents so the totals always add up exactly.
       function unitPriceMinor(p) {
         if (currentCurrency === "EUR") {
           var euros = Math.round(p.price_all / eurLock.rate);
@@ -2465,7 +2511,6 @@
         return currentCurrency === "EUR" ? "\u20AC" + text : text + " ALL";
       }
 
-      // ---- Catalogue -------------------------------------------------------------
       var productGrid = document.getElementById("product-grid");
       var productCards = [];
       var catalog = [];
@@ -2489,7 +2534,6 @@
         return p.stock === 0;
       }
 
-      // Max units a customer can put in the bag (Infinity when stock isn't tracked).
       function maxQty(p) {
         return typeof p.stock === "number" ? Math.max(0, p.stock) : Infinity;
       }
@@ -2560,7 +2604,7 @@
         });
         productCards = toArray(productGrid.querySelectorAll(".product-card"));
 
-        // Filter labels: live count, and hide categories with nothing in them.
+        // Show how many products each filter has, and hide the empty ones.
         toArray(document.querySelectorAll(".filter-btn")).forEach(function (btn) {
           var cat = btn.dataset.filter;
           if (cat === "all") {
@@ -2569,11 +2613,12 @@
           }
           btn.hidden = !catalog.some(function (p) { return p.category === cat; });
         });
+        if (typeof scheduleFilterFades === "function" && filterBar) scheduleFilterFades();
       }
 
       setCatalog(PRODUCTS);
 
-      // ---- Bag (keyed by product id; prices always come from the catalogue) --------
+      // The bag only remembers product ids and amounts. Prices always come from the product list.
       var bag = new Map();
 
       function restoreBagEntry(entry) {
@@ -3215,9 +3260,8 @@
         renderBag();
       }
 
-      // Checks the live EUR rate at most once a day. A new lock is saved only when the live rate is
-      // more than 3% away and the current lock has held for 7+ days; it applies from the next page
-      // load so prices never change while someone is shopping. If every source fails, the lock stays.
+      // Look up the real euro rate once a day (rules are next to EUR_LOCK_BASE at the top).
+      // A new rate only shows on the next visit, so prices never change while someone is shopping.
       function checkEurRate() {
         if (!window.fetch || Date.now() - eurLock.checked < RATE_CHECK_EVERY) return;
         var endpoints = [
@@ -3271,15 +3315,17 @@
         }
       );
 
+      // Tab title: the bag while it's open, otherwise the section on screen, otherwise "Julia Glow".
       var SECTION_TITLE_KEYS = {
-        "#collection": "navCollection",
-        "#story": "navAbout",
-        "#ritual": "navRitual",
-        "#bag": "navBag"
+        collection: "navCollection",
+        story: "navAbout",
+        routine: "navRitual"
       };
+      var sectionInView = null;
 
       function updateDocumentTitle() {
-        var key = SECTION_TITLE_KEYS[window.location.hash];
+        var drawer = document.getElementById("bag-drawer");
+        var key = drawer && drawer.classList.contains("open") ? "navBag" : SECTION_TITLE_KEYS[sectionInView];
         document.title = key ? t(key) : t("pageTitle");
       }
 
@@ -3374,6 +3420,35 @@
         });
       });
 
+      // On small screens the filters scroll sideways. Fade an edge only if there's more to see that way.
+      var filterBar = document.querySelector(".filter-bar");
+      var fadeFrame = 0;
+
+      function updateFilterFades() {
+        fadeFrame = 0;
+        var maxScroll = filterBar.scrollWidth - filterBar.clientWidth;
+        var x = filterBar.scrollLeft;
+        filterBar.classList.toggle("fade-left", maxScroll > 1 && x > 1);
+        filterBar.classList.toggle("fade-right", maxScroll > 1 && x < maxScroll - 1);
+      }
+
+      function scheduleFilterFades() {
+        if (!fadeFrame) fadeFrame = window.requestAnimationFrame(updateFilterFades);
+      }
+
+      filterBar.addEventListener("scroll", scheduleFilterFades, { passive: true });
+      window.addEventListener("resize", scheduleFilterFades);
+      if (window.ResizeObserver) {
+        var filterResize = new ResizeObserver(scheduleFilterFades);
+        filterResize.observe(filterBar);
+        filterButtons.forEach(function (button) {
+          filterResize.observe(button);
+        });
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(scheduleFilterFades);
+      }
+
       var toast = document.getElementById("toast");
       var toastTimer;
 
@@ -3392,7 +3467,7 @@
         });
       }
 
-      // Resolves true when the text reached the clipboard.
+      // Gives back true if the copy worked.
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
           try {
@@ -3493,10 +3568,69 @@
           void bagDrawer.offsetHeight;
           bagDrawer.classList.remove("no-anim");
         }
+        syncPageLock();
+        if (!open && drawerReturnFocus) {
+          var active = document.activeElement;
+          if (!active || active === document.body || bagDrawer.contains(active)) {
+            focusNoScroll(drawerReturnFocus);
+          }
+          drawerReturnFocus = null;
+        }
+      }
+
+      // While the bag or a popup is open, the page behind it can't be scrolled, clicked or tabbed to.
+      var lockedRegions = [document.querySelector(".site-header"), document.querySelector("main"), document.querySelector(".site-footer")];
+      var pageLocked = false;
+      var drawerReturnFocus = null;
+      var modalReturnFocus = null;
+
+      function focusNoScroll(el) {
+        if (!el || !document.contains(el)) return;
+        try {
+          el.focus({ preventScroll: true });
+        } catch (err) {
+          el.focus();
+        }
+      }
+
+      // Older iPhones still scroll the page on a swipe, so block swipes outside the bag and popups.
+      function blockBackgroundTouch(e) {
+        if (e.target.closest && e.target.closest(".drawer-body, .modal-card")) return;
+        e.preventDefault();
+      }
+
+      function syncPageLock() {
+        var modalOpen = document.getElementById("return-modal").classList.contains("open") ||
+          document.getElementById("send-modal").classList.contains("open");
+        var drawerOpen = bagDrawer.classList.contains("open");
+        var lock = drawerOpen || modalOpen;
+
+        lockedRegions.forEach(function (el) {
+          if (el) el.toggleAttribute("inert", lock);
+        });
+        bagDrawer.toggleAttribute("inert", !drawerOpen || modalOpen);
+
+        if (lock === pageLocked) return;
+        pageLocked = lock;
+        if (lock) {
+          // Make up for the scrollbar disappearing so nothing shifts sideways.
+          var scrollbar = window.innerWidth - document.documentElement.clientWidth;
+          document.body.style.paddingRight = scrollbar > 0 ? scrollbar + "px" : "";
+          document.body.classList.add("page-locked");
+          document.addEventListener("touchmove", blockBackgroundTouch, { passive: false });
+        } else {
+          document.body.classList.remove("page-locked");
+          document.body.style.paddingRight = "";
+          document.removeEventListener("touchmove", blockBackgroundTouch, { passive: false });
+        }
       }
 
       function openBag(pushHistory) {
+        if (!bagDrawer.contains(document.activeElement)) {
+          drawerReturnFocus = document.activeElement;
+        }
         setDrawerOpenState(true, false);
+        focusNoScroll(document.getElementById("close-bag"));
         if (pushHistory !== false && window.location.hash !== "#bag") {
           try {
             window.history.pushState({ view: "bag" }, "", "#bag");
@@ -3606,14 +3740,16 @@
         } catch (err) { }
       }
 
-      // Instagram links cannot carry message text, so we copy it and guide the customer to paste.
+      // Instagram links can't pre-fill a message, so we copy it and ask the customer to paste it.
       function openSendModal(message) {
         pendingMessage = message;
         sendPreview.textContent = message;
         setI18nText(copyMsgBtn, "btnCopyMsg");
         setCopyState(false);
+        modalReturnFocus = document.activeElement;
         sendModal.classList.add("open");
         sendModal.setAttribute("aria-hidden", "false");
+        syncPageLock();
         copyPendingMessage(false);
         setTimeout(function () {
           document.getElementById("open-ig-btn").focus({ preventScroll: true });
@@ -3623,6 +3759,9 @@
       function closeSendModal() {
         sendModal.classList.remove("open");
         sendModal.setAttribute("aria-hidden", "true");
+        syncPageLock();
+        focusNoScroll(modalReturnFocus);
+        modalReturnFocus = null;
       }
 
       function openInstagramChat() {
@@ -3707,13 +3846,19 @@
       }
 
       function openReturnModal() {
+        modalReturnFocus = document.activeElement;
         returnModal.classList.add("open");
         returnModal.setAttribute("aria-hidden", "false");
+        syncPageLock();
+        focusNoScroll(document.getElementById("keep-shopping-btn"));
       }
 
       function closeReturnModal() {
         returnModal.classList.remove("open");
         returnModal.setAttribute("aria-hidden", "true");
+        syncPageLock();
+        focusNoScroll(modalReturnFocus);
+        modalReturnFocus = null;
       }
 
       function checkPendingReturn() {
@@ -3817,7 +3962,7 @@
         }
       });
 
-      // Two-tap confirm so one stray tap doesn't empty the bag.
+      // Ask for a second tap so the bag isn't emptied by accident.
       var clearBagBtn = document.getElementById("clear-bag");
       var clearConfirmTimer;
 
@@ -3905,7 +4050,7 @@
         bagTotalEl.textContent = formatMinor(totalMinor);
       }
 
-      // Adds one unit unless the product is sold out or the bag already holds all remaining stock.
+      // Add one, unless it's sold out or the bag already has all that's left.
       function addToBag(p) {
         if (isSoldOut(p)) return false;
         var existing = bag.get(p.id);
@@ -3920,7 +4065,7 @@
         return true;
       }
 
-      // One listener for the whole grid, so cards can be re-rendered (language switch, future DB data).
+      // One click handler for the whole grid, so it keeps working when the cards are redrawn.
       productGrid.addEventListener("click", function (e) {
         var btn = e.target.closest("button[data-action]");
         if (!btn || !productGrid.contains(btn)) return;
@@ -3982,12 +4127,11 @@
         submitOrder(getBagItemsList(), validation.details);
       });
 
-      // Keep the browser's toolbar colour continuous with the page: cream normally,
-      // dimmed to match the overlay while the bag or a dialog is open (Chrome/Safari/Edge).
+      // Match the phone's browser bar to the page, and dim it with the overlay when the bag or a popup is open.
       var themeMeta = document.querySelector('meta[name="theme-color"]');
       var THEME_BASE = "#faf6f2";
-      var THEME_DRAWER = "#b0a8a4"; // cream under the drawer backdrop (36% ink)
-      var THEME_MODAL = "#978e8a";  // cream under the modal backdrop (48% ink)
+      var THEME_DRAWER = "#b0a8a4";
+      var THEME_MODAL = "#978e8a";
       function syncThemeColor() {
         if (!themeMeta) return;
         var color = THEME_BASE;
@@ -3999,9 +4143,34 @@
         themeMeta.setAttribute("content", color);
       }
       if (window.MutationObserver) {
-        var themeObserver = new MutationObserver(syncThemeColor);
+        var themeObserver = new MutationObserver(function () {
+          syncThemeColor();
+          syncPageLock();
+          updateDocumentTitle();
+        });
         [bagDrawer, returnModal, sendModal].forEach(function (el) {
           themeObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+        });
+      }
+
+      syncPageLock();
+
+      // Watch which section is in the middle of the screen, for the tab title.
+      if (window.IntersectionObserver) {
+        var sectionVisible = {};
+        var sectionSpy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            sectionVisible[entry.target.id] = entry.isIntersecting;
+          });
+          sectionInView = null;
+          Object.keys(SECTION_TITLE_KEYS).forEach(function (id) {
+            if (sectionVisible[id]) sectionInView = id;
+          });
+          updateDocumentTitle();
+        }, { rootMargin: "-45% 0px -54% 0px" });
+        Object.keys(SECTION_TITLE_KEYS).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) sectionSpy.observe(el);
         });
       }
 
