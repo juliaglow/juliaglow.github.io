@@ -12,14 +12,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Julia Glow" />
-  <meta property="og:title" content="Julia Glow · Rituale të Përditshme Kujdesi" />
+  <meta property="og:title" content="Julia Glow" />
   <meta property="og:description"
     content="Vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët." />
-  <meta property="og:url" content="https://juliaglow.github.io/" />
-  <meta property="og:image" content="https://juliaglow.github.io/images/founder-portrait.jpeg" />
-  <title>Julia Glow · Rituale të Përditshme Kujdesi</title>
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Etext {font-family: Georgia, serif;font-style: italic;font-weight: 700;font-size: 43px;fill: %232c1d19;stroke: %23faf6f2;stroke-width: 3px;stroke-linejoin: round;paint-order: stroke fill;}@media (prefers-color-scheme: dark) {text {fill: %23faf6f2;stroke: %232c1d19;}}%3C/style%3E%3Ctext x='32' y='45' text-anchor='middle'%3EJG%3C/text%3E%3C/svg%3E" />
+  <meta property="og:url" content="https://juliaglow.al/" />
+  <meta property="og:image" content="https://juliaglow.al/images/founder-portrait.jpeg" />
+  <title>Julia Glow</title>
+  <link rel="canonical" href="https://juliaglow.al/" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="images/logo/favicon.svg" />
+  <link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -140,8 +142,7 @@
     [data-i18n],
     [data-i18n-html],
     .empty-bag,
-    .bag-item-price,
-    .rate-note {
+    .bag-item-price {
       transition: opacity 0.16s ease;
     }
 
@@ -165,8 +166,7 @@
     body.i18n-switching [data-i18n],
     body.i18n-switching [data-i18n-html],
     body.i18n-switching .empty-bag,
-    body.i18n-switching .bag-item-price,
-    body.i18n-switching .rate-note {
+    body.i18n-switching .bag-item-price {
       opacity: 0;
     }
 
@@ -179,21 +179,12 @@
       color: transparent !important;
     }
 
-    body.currency-switching .price,
-    body.currency-switching .bag-item-price,
-    body.currency-switching #bag-total,
-    body.currency-switching .rate-note {
-      opacity: 0;
-      transform: translateY(3px);
-    }
-
     @media (prefers-reduced-motion: reduce) {
 
       [data-i18n],
       [data-i18n-html],
       .empty-bag,
       .bag-item-price,
-      .rate-note,
       .price,
       #bag-total,
       .switch-thumb {
@@ -308,32 +299,8 @@
       opacity: 0.85;
     }
 
-    .brand-mark {
-      width: 30px;
-      height: 36px;
-      flex-shrink: 0;
-    }
 
-    .brand-title {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.22em;
-      font-family: var(--serif);
-      font-size: 1.62rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      line-height: 1;
-    }
 
-    .brand-title em {
-      font-style: italic;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0.01em;
-      font-size: 1.78rem;
-      color: var(--rose-accent);
-    }
 
     .main-nav {
       display: flex;
@@ -1287,13 +1254,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .rate-note {
-      margin: 0 0 12px;
-      font-size: 0.74rem;
-      color: var(--ink-soft);
-      text-align: right;
-    }
-
     .drawer-foot .btn-primary {
       width: 100%;
     }
@@ -1479,6 +1439,137 @@
       margin-top: 16px;
     }
 
+    .brand-logo {
+      display: block;
+      height: 40px;
+      width: auto;
+    }
+
+    .brand-logo-stacked {
+      height: 76px;
+    }
+
+    .filter-btn[hidden] {
+      display: none;
+    }
+
+    .product-thumb {
+      position: relative;
+    }
+
+    .product-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .product-badge {
+      padding: 5px 10px;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .badge-limited {
+      background-color: var(--rose-accent);
+      border-color: var(--rose-accent);
+      color: var(--bg-cream);
+    }
+
+    .badge-low {
+      color: var(--rose-accent);
+      border-color: rgba(155, 103, 95, 0.45);
+    }
+
+    .badge-soldout {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg-cream);
+    }
+
+    .product-card.is-sold-out .product-thumb img {
+      opacity: 0.55;
+      filter: grayscale(0.35);
+    }
+
+    .product-card.is-sold-out .add-bag-btn,
+    .product-card.is-sold-out .add-bag-btn:hover {
+      background-color: transparent;
+      border-color: var(--line);
+      color: var(--ink-soft);
+      cursor: not-allowed;
+    }
+
+    .ingredients {
+      margin: -6px 0 16px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .ingredients summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-accent);
+    }
+
+    .ingredients summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .ingredients summary::after {
+      content: "+";
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .ingredients[open] summary::after {
+      content: "\2212";
+    }
+
+    .ingredients p {
+      margin: 4px 0 0;
+      line-height: 1.55;
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 680px) {
+      .brand-logo {
+        height: 34px;
+      }
+
+      .brand-logo-stacked {
+        height: 64px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand-logo {
+        height: 30px;
+      }
+    }
+
     @media (max-width: 960px) {
       .main-nav a.hide-tablet {
         display: none;
@@ -1531,13 +1622,7 @@
         gap: 8px;
       }
 
-      .brand-title {
-        font-size: 1.24rem;
-      }
 
-      .brand-title em {
-        font-size: 1.38rem;
-      }
 
       .main-nav a.hide-mobile {
         display: none;
@@ -1626,13 +1711,7 @@
     }
 
     @media (max-width: 420px) {
-      .brand-title {
-        font-size: 1.12rem;
-      }
 
-      .brand-title em {
-        font-size: 1.24rem;
-      }
 
       .header-controls {
         gap: 4px;
@@ -1678,22 +1757,15 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand nav-hash" href="#top" aria-label="Julia Glow">
-        <span class="brand-title">Julia <em>Glow</em></span>
+        <img class="brand-logo" src="images/logo/logo-one-line.svg" alt="Julia Glow" width="577" height="150" />
       </a>
       <nav class="main-nav" aria-label="Primary">
         <a class="hide-mobile nav-hash" href="#collection" data-i18n="navCollection">Koleksioni</a>
         <a class="hide-tablet nav-hash" href="#story" data-i18n="navAbout">Rreth nesh</a>
-        <a class="hide-tablet nav-hash" href="#ritual" data-i18n="navRitual">Rituali</a>
+        <a class="hide-tablet nav-hash" href="#ritual" data-i18n="navRitual">Rutina</a>
         <a class="hide-tablet" href="https://www.instagram.com/_juliaglow_/" target="_blank"
           rel="noopener noreferrer">Instagram</a>
         <div class="header-controls">
-          <div class="pill-switch currency-switch" id="currency-switch" role="radiogroup" tabindex="0"
-            aria-label="Currency selector">
-            <span class="switch-thumb" id="currency-thumb" aria-hidden="true"></span>
-            <span class="switch-option active" role="radio" aria-checked="true" data-switch-val="ALL">ALL</span>
-            <span class="switch-option" role="radio" aria-checked="false" data-switch-val="EUR">EUR</span>
-            <span class="switch-option" role="radio" aria-checked="false" data-switch-val="USD">USD</span>
-          </div>
           <div class="pill-switch lang-toggle" id="lang-toggle" role="radiogroup" tabindex="0"
             aria-label="Language AL / EN">
             <span class="switch-thumb" id="lang-thumb" aria-hidden="true"></span>
@@ -1713,19 +1785,16 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Julia Glow</p>
-          <h1 id="hero-heading" data-i18n-html="heroTitle">Gjej kohë<br /><em>për të shkëlqyer.</em></h1>
-          <p class="lead" data-i18n="heroLead">
-            Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe
-            buzët. Nga pastrimi i parë deri te prekja e fundit, çdo produkt të dhuron një çast kujdesi për veten.
-          </p>
+          <h1 id="hero-heading" data-i18n-html="heroTitle">Gjeni kohë<br /><em>për të shkëlqyer.</em></h1>
+          <p class="lead" data-i18n="heroLead">Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja e fundit, çdo produkt ju dhuron një çast kujdesi për veten.</p>
           <div class="hero-actions">
-            <a class="btn-primary nav-hash" href="#collection" data-i18n="heroCta">Zbulo koleksionin</a>
+            <a class="btn-primary nav-hash" href="#collection" data-i18n="heroCta">Zbuloni koleksionin</a>
             <a class="editorial-link" href="https://ig.me/m/_juliaglow_" target="_blank" rel="noopener noreferrer"
-              data-i18n="heroIg">Shkruaj në Instagram &#8599;</a>
+              data-i18n="heroIg">Na shkruani në Instagram ↗</a>
           </div>
         </div>
         <div class="hero-media" data-fallback="Julia Glow">
-          <img src="images/founder-portrait.jpeg" decoding="async" alt="Julia Glow founder seated at her desk"
+          <img src="images/founder-portrait.jpeg" alt="Julia Glow founder seated at her desk"
             fetchpriority="high" />
         </div>
       </div>
@@ -1733,9 +1802,9 @@
 
     <div class="pillars">
       <div class="container pillars-grid">
-        <div class="pillar-item" data-i18n="pillar1">Përbërës botanikë të mëndafshtë</div>
+        <div class="pillar-item" data-i18n="pillar1">Përbërës botanikë të përzgjedhur</div>
         <div class="pillar-item" data-i18n="pillar2">Tekstura të pasura dhe të buta</div>
-        <div class="pillar-item" data-i18n="pillar3">Rituale të përditshme kujdesi</div>
+        <div class="pillar-item" data-i18n="pillar3">Kujdes i përditshëm për veten</div>
       </div>
     </div>
 
@@ -1743,11 +1812,10 @@
       <div class="container">
         <div class="section-top">
           <div>
-            <p class="eyebrow" data-i18n="collectionEyebrow">Përzgjedhja Esenciale</p>
+            <p class="eyebrow" data-i18n="collectionEyebrow">Përzgjedhja jonë</p>
             <h2 id="collection-heading" data-i18n-html="collectionTitle"><em>Koleksioni.</em></h2>
           </div>
-          <p class="section-note" data-i18n="collectionNote">Shto produktet në çantë ose shtyp Porosit tani për të
-            dërguar porosinë në Instagram.</p>
+          <p class="section-note" data-i18n="collectionNote">Shtoni produktet në çantë ose shtypni «Porosisni tani» për ta dërguar porosinë në Instagram.</p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter products by category">
@@ -1767,177 +1835,7 @@
             data-i18n="filterBeach">Plazhi</button>
         </div>
 
-        <div class="product-grid" id="product-grid">
-          <article class="product-card" data-category="hair" data-name="Therapy Hair Oil" data-price-all="1490">
-            <div class="product-thumb" data-fallback="Therapy Hair Oil">
-              <img src="images/products/therapy-hair-oil.jpeg" decoding="async" alt="Therapy Hair Oil" loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagHair">Flokët</span>
-            <div class="product-meta">
-              <h3>Therapy Hair Oil</h3>
-              <p class="price">1,490.00 ALL</p>
-            </div>
-            <p class="size">50 ml</p>
-            <p class="description" data-i18n="descHairOil">Vaj ushqyes për skalpin dhe gjatësinë e flokëve.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="body" data-name="Organic Body Butter" data-price-all="1490">
-            <div class="product-thumb" data-fallback="Organic Body Butter">
-              <img src="images/products/organic-body-butter.jpeg" decoding="async" alt="Organic Body Butter"
-                loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagBody">Trupi</span>
-            <div class="product-meta">
-              <h3>Organic Body Butter</h3>
-              <p class="price">1,490.00 ALL</p>
-            </div>
-            <p class="size">100 ml</p>
-            <p class="description" data-i18n="descBodyButter">Gjalpë kremoz trupi kur lëkura ka nevojë për hidratim të
-              thellë.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="face" data-name="Face Cleansing Balm" data-price-all="1490">
-            <div class="product-thumb" data-fallback="Face Cleansing Balm">
-              <img src="images/products/gentle-cleansing-balm.jpeg" decoding="async" alt="Face Cleansing Balm"
-                loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagFace">Fytyra</span>
-            <div class="product-meta">
-              <h3>Face Cleansing Balm</h3>
-              <p class="price">1,490.00 ALL</p>
-            </div>
-            <p class="size">100 ml</p>
-            <p class="description" data-i18n="descCleansingBalm">Balsam i butë pastrues që shkrin grimin dhe e lë
-              lëkurën të butë.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="face" data-name="Sea Clay Mask" data-price-all="990">
-            <div class="product-thumb" data-fallback="Sea Clay Mask">
-              <img src="images/products/sea-clay-mask.jpeg" decoding="async" alt="Sea Clay Mask" loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagFace">Fytyra</span>
-            <div class="product-meta">
-              <h3>Sea Clay Mask</h3>
-              <p class="price">990.00 ALL</p>
-            </div>
-            <p class="description" data-i18n="descClayMask">Maskë pluhur me argjilë deti për një ritual freskues për
-              fytyrën.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="lips" data-name="Strawberry Lip Butter" data-price-all="990">
-            <div class="product-thumb" data-fallback="Strawberry Lip Butter">
-              <img src="images/products/lip-mask-pink.jpeg" decoding="async" alt="Strawberry Lip Butter"
-                loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagLips">Buzët</span>
-            <div class="product-meta">
-              <h3>Strawberry Lip Butter</h3>
-              <p class="price">990.00 ALL</p>
-            </div>
-            <p class="description" data-i18n="descStrawberryLip">Gjalpë kremoz buzësh me aromë luleshtrydheje për kujdes
-              të përditshëm.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="lips" data-name="Honey Lip Butter" data-price-all="990">
-            <div class="product-thumb" data-fallback="Honey Lip Butter">
-              <img src="images/products/lip-mask-yellow.jpeg" decoding="async" alt="Honey Lip Butter" loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagLips">Buzët</span>
-            <div class="product-meta">
-              <h3>Honey Lip Butter</h3>
-              <p class="price">990.00 ALL</p>
-            </div>
-            <p class="description" data-i18n="descHoneyLip">Gjalpë i pasur buzësh me mjaltë për buzë të buta dhe të
-              ushqyera.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="lash-brow" data-name="Lash + Brow Serum" data-price-all="990">
-            <div class="product-thumb" data-fallback="Lash + Brow Serum">
-              <img src="images/products/lash-and-brow-serum.jpeg" decoding="async" alt="Lash + Brow Serum"
-                loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagLash">Qerpikët &amp; Vetullat</span>
-            <div class="product-meta">
-              <h3>Lash + Brow Serum</h3>
-              <p class="price">990.00 ALL</p>
-            </div>
-            <p class="size">10 ml</p>
-            <p class="description" data-i18n="descLashSerum">Serum ushqyes dhe forcues për qerpikët dhe vetullat.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="beach" data-name="Tanning Oil" data-price-all="1990">
-            <div class="product-thumb" data-fallback="Tanning Oil">
-              <img src="images/products/tanning-oil.jpeg" decoding="async" alt="Tanning Oil" loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
-            <div class="product-meta">
-              <h3>Tanning Oil</h3>
-              <p class="price">1,990.00 ALL</p>
-            </div>
-            <p class="size">50 ml</p>
-            <p class="description" data-i18n="descTanningOil">Vaj i mëndafshtë bronzues që i jep lëkurës një shkëlqim të
-              artë.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-
-          <article class="product-card" data-category="beach" data-name="Body Balm" data-price-all="1490">
-            <div class="product-thumb" data-fallback="Body Balm">
-              <img src="images/products/body-balm.jpeg" decoding="async" alt="Body Balm" loading="lazy" />
-            </div>
-            <span class="product-tag" data-i18n="tagBeach">Plazhi</span>
-            <div class="product-meta">
-              <h3>Body Balm</h3>
-              <p class="price">1,490.00 ALL</p>
-            </div>
-            <p class="size">100 ml</p>
-            <p class="description" data-i18n="descBodyBalm">Balsam i pasur trupi për lëkurë të butë dhe shkëlqim të
-              ngrohtë.</p>
-            <div class="card-actions">
-              <button class="add-bag-btn" type="button" data-i18n="btnAddBag">+ Shto në çantë</button>
-              <button class="editorial-link quick-order-btn" type="button" data-i18n="btnOrderNow">Porosit tani
-                &#8599;</button>
-            </div>
-          </article>
-        </div>
+        <div class="product-grid" id="product-grid"></div>
       </div>
     </section>
 
@@ -1945,14 +1843,13 @@
       <div class="container">
         <div class="story-header">
           <div>
-            <p class="eyebrow" data-i18n="storyEyebrow">Historia e Markës</p>
+            <p class="eyebrow" data-i18n="storyEyebrow">Historia e markës</p>
             <h2 id="story-heading" data-i18n-html="storyTitle">Tekstura të buta.<br /><em>Krijuar me kujdes.</em></h2>
           </div>
           <div class="story-header-copy">
-            <p data-i18n="storyBody">Krijuar për ta bërë rutinën e përditshme të kujdesit më të qetë, me vajra ushqyes,
-              gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.</p>
+            <p data-i18n="storyBody">E menduar për ta bërë rutinën tuaj të përditshme më të qetë: vajra ushqyes, gjalpë të pasur dhe produkte të buta që ju shoqërojnë kudo.</p>
             <a class="editorial-link" href="https://www.instagram.com/_juliaglow_/" target="_blank"
-              rel="noopener noreferrer" data-i18n="storyFollow">Ndiq @_juliaglow_ &#8599;</a>
+              rel="noopener noreferrer" data-i18n="storyFollow">Na ndiqni @_juliaglow_ ↗</a>
           </div>
         </div>
 
@@ -2023,36 +1920,35 @@
 
     <section class="ritual-section" id="ritual" aria-labelledby="ritual-heading">
       <div class="container">
-        <p class="eyebrow" data-i18n="ritualEyebrow">Si të Shkëlqesh</p>
-        <h2 id="ritual-heading" data-i18n-html="ritualTitle">Një ritual i vogël.<br /><em>Një fillim i bukur.</em></h2>
+        <p class="eyebrow" data-i18n="ritualEyebrow">Si të shkëlqeni</p>
+        <h2 id="ritual-heading" data-i18n-html="ritualTitle">Një rutinë e vogël.<br /><em>Një fillim i bukur.</em></h2>
 
         <div class="ritual-steps">
           <div class="ritual-step">
             <div class="step-head">
               <span class="step-num">01</span>
-              <h3 data-i18n="step1Title">Pastro</h3>
+              <h3 data-i18n="step1Title">Pastroni</h3>
             </div>
-            <p data-i18n="step1Body">Hiq lodhjen e ditës me Face Cleansing Balm ose fresko lëkurën me Sea Clay Mask.</p>
+            <p data-i18n="step1Body">Hiqni lodhjen e ditës me Face Cleansing Balm ose freskoni lëkurën me Sea Clay Mask.</p>
           </div>
           <div class="ritual-step">
             <div class="step-head">
               <span class="step-num">02</span>
-              <h3 data-i18n="step2Title">Ushqe</h3>
+              <h3 data-i18n="step2Title">Ushqeni</h3>
             </div>
-            <p data-i18n="step2Body">Masazho Therapy Hair Oil në flokë dhe ushqe qerpikët dhe vetullat para gjumit.</p>
+            <p data-i18n="step2Body">Masazhoni Therapy Hair Oil në flokë dhe ushqeni qerpikët dhe vetullat me Lash + Brow Serum para gjumit.</p>
           </div>
           <div class="ritual-step">
             <div class="step-head">
               <span class="step-num">03</span>
-              <h3 data-i18n="step3Title">Shkëlqe</h3>
+              <h3 data-i18n="step3Title">Shkëlqeni</h3>
             </div>
-            <p data-i18n="step3Body">Ruaj butësinë me Organic Body Butter, gjalpin e buzëve me mjaltë ose luleshtrydhe
-              dhe pak Tanning Oil.</p>
+            <p data-i18n="step3Body">Ruani butësinë me Organic Body Butter, gjalpin e buzëve me mjaltë ose luleshtrydhe dhe pak Tanning Oil.</p>
           </div>
         </div>
 
         <a class="btn-primary" href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer"
-          data-i18n="ritualCta">Vizito @_juliaglow_</a>
+          data-i18n="ritualCta">Vizitoni @_juliaglow_</a>
       </div>
     </section>
   </main>
@@ -2060,21 +1956,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a class="brand nav-hash" href="#top" aria-label="Julia Glow">
-        <svg class="brand-mark" viewBox="0 0 36 44" fill="none" aria-hidden="true">
-          <rect x="1.5" y="1.5" width="33" height="41" rx="16.5" stroke="#2c1d19" stroke-width="1.1" />
-          <rect x="4" y="4" width="28" height="36" rx="14" stroke="#9b675f" stroke-width="0.65" stroke-opacity="0.7" />
-          <path d="M18 7.5L18.9 9.9L21.3 10.8L18.9 11.7L18 14.1L17.1 11.7L14.7 10.8L17.1 9.9Z" fill="#9b675f" />
-          <text x="18" y="29.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
-            font-style="italic" font-size="16" font-weight="500" fill="#2c1d19">JG</text>
-        </svg>
-        <span class="brand-title">Julia <em>Glow</em></span>
+        <img class="brand-logo brand-logo-stacked" src="images/logo/logo-two-lines.svg" alt="Julia Glow" width="354" height="228" loading="lazy" />
       </a>
       <div class="footer-links">
         <a href="https://juliaglow.al">juliaglow.al</a>
         <span aria-hidden="true">&middot;</span>
         <a href="https://www.instagram.com/_juliaglow_/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <span aria-hidden="true">&middot;</span>
-        <a class="nav-hash" href="#top" data-i18n="footerTop">Lart &#8593;</a>
+        <a class="nav-hash" href="#top" data-i18n="footerTop">Lart ↑</a>
       </div>
     </div>
   </footer>
@@ -2088,7 +1977,7 @@
     <div class="drawer-body">
       <div class="bag-items-head" id="bag-items-head" style="display:none;">
         <p class="bag-section-label" data-i18n="bagProductsLabel">Produktet</p>
-        <button class="clear-bag-btn" id="clear-bag" type="button" data-i18n="bagClear">Pastro çantën</button>
+        <button class="clear-bag-btn" id="clear-bag" type="button" data-i18n="bagClear">Pastroni çantën</button>
       </div>
       <div id="bag-items"></div>
 
@@ -2129,8 +2018,7 @@
             <input type="email" id="cust-email" autocomplete="email" inputmode="email" />
           </div>
           <div class="field-group full">
-            <p class="shipping-note" data-i18n="shippingFeeNote">Shënim: Mund të aplikohen tarifa transporti; do t'ju
-              kontaktojmë nëse po.</p>
+            <p class="shipping-note" data-i18n="shippingFeeNote">Shënim: Mund të aplikohet tarifë transporti; nëse po, do t'ju kontaktojmë.</p>
           </div>
           <div class="field-group full">
             <label for="cust-notes" data-i18n="lblNotes">Shënime (opsionale)</label>
@@ -2144,8 +2032,7 @@
         <span data-i18n="bagTotalLabel">Totali</span>
         <strong id="bag-total">0.00 ALL</strong>
       </div>
-      <p class="rate-note" id="rate-note" style="display:none;"></p>
-      <button class="btn-primary" id="checkout-ig" type="button" data-i18n="btnCheckoutIg">Porosit &#8599;</button>
+      <button class="btn-primary" id="checkout-ig" type="button" data-i18n="btnCheckoutIg">Porosisni ↗</button>
     </div>
   </aside>
 
@@ -2155,13 +2042,10 @@
         <h3 id="return-title" data-i18n="returnTitle">A e dërguat porosinë?</h3>
         <button class="modal-close" id="close-return" type="button" aria-label="Close">&#10005;</button>
       </div>
-      <p class="modal-desc" data-i18n="returnDesc">Nëse e dërguat mesazhin në Instagram, mund ta pastroni çantën tani
-        ose të vazhdoni blerjet.</p>
+      <p class="modal-desc" data-i18n="returnDesc">Nëse e dërguat mesazhin në Instagram, mund ta pastroni çantën tani ose të vazhdoni blerjet.</p>
       <div class="modal-actions">
-        <button class="btn-secondary" id="keep-shopping-btn" type="button" data-i18n="btnKeepShopping">Vazhdo
-          blerjet</button>
-        <button class="btn-primary" id="confirm-clear-bag-btn" type="button" data-i18n="btnConfirmClear">Pastro
-          çantën</button>
+        <button class="btn-secondary" id="keep-shopping-btn" type="button" data-i18n="btnKeepShopping">Vazhdoni blerjet</button>
+        <button class="btn-primary" id="confirm-clear-bag-btn" type="button" data-i18n="btnConfirmClear">Pastroni çantën</button>
       </div>
     </div>
   </div>
@@ -2173,14 +2057,14 @@
         <button class="modal-close" id="close-send" type="button" aria-label="Close">&#10005;</button>
       </div>
       <ol class="send-steps">
-        <li id="send-step-copy" data-i18n="sendStep1Ok">Mesazhi i porosisë u kopjua. &#10003;</li>
-        <li data-i18n="sendStep2">Shtypni «Hap Instagram» — biseda me @_juliaglow_ hapet direkt.</li>
-        <li data-i18n="sendStep3">Ngjiteni mesazhin në bisedë (prekni gjatë → Ngjit) dhe dërgojeni.</li>
+        <li id="send-step-copy" data-i18n="sendStep1Ok">Mesazhi i porosisë u kopjua. ✓</li>
+        <li data-i18n="sendStep2">Shtypni «Hapni Instagram-in» dhe biseda me @_juliaglow_ hapet menjëherë.</li>
+        <li data-i18n="sendStep3">Ngjiteni mesazhin në bisedë (mbani të shtypur → Ngjit) dhe dërgojeni.</li>
       </ol>
       <pre class="send-preview" id="send-preview"></pre>
       <div class="modal-actions">
-        <button class="btn-secondary" id="copy-msg-btn" type="button" data-i18n="btnCopyMsg">Kopjo mesazhin</button>
-        <button class="btn-primary" id="open-ig-btn" type="button" data-i18n="btnOpenIg">Hap Instagram &#8599;</button>
+        <button class="btn-secondary" id="copy-msg-btn" type="button" data-i18n="btnCopyMsg">Kopjoni mesazhin</button>
+        <button class="btn-primary" id="open-ig-btn" type="button" data-i18n="btnOpenIg">Hapni Instagram-in ↗</button>
       </div>
     </div>
   </div>
@@ -2198,8 +2082,7 @@
       };
       var STORAGE_KEYS = {
         lang: "jg_lang_v1",
-        currency: "jg_currency_v1",
-        rates: "jg_fx_rates_v1",
+        eurLock: "jg_eur_lock_v1",
         countries: "jg_countries_v1",
         bag: "jg_bag_v2",
         legacyBag: "jg_bag_v1",
@@ -2208,31 +2091,101 @@
         pendingReturn: "jg_pending_return_v1"
       };
 
-      var DEFAULT_RATES = {
-        ALL: 1,
-        EUR: 1 / 89.8,
-        USD: 1 / 82.0
+      // EUR prices (English site): each product's ALL price is converted at a *locked* rate,
+      // rounded to the nearest whole euro and set to .99 (minimum 0.99). If every rate source
+      // fails, the lock stays. TODO(Supabase): keep this lock in the database so all customers share it.
+      var EUR_LOCK_BASE = 89.8;                     // ALL per 1 EUR. Changing it re-prices everyone.
+      var EUR_LOCK_DRIFT = 0.03;                    // re-lock only when the live rate is >3% away…
+      var EUR_LOCK_MIN_HOLD = 7 * 24 * 3600 * 1000; // …and the current lock is at least 7 days old
+      var EUR_RATE_MAX_SWING = 0.15;                // rates >15% from base are ignored (re-price by hand)
+      var RATE_CHECK_EVERY = 24 * 3600 * 1000;      // rates are published once a day
+
+      // Product catalogue. Each object mirrors a row of the planned Supabase `products` table,
+      // so switching to the database later means: fetch rows -> setCatalog(rows) -> renderProducts().
+      //   stock:      null = not tracked (always available), 0 = sold out, n = units left
+      //   is_limited: shows the "Limited edition" badge
+      // TODO(Julia): ingredient lists below are DRAFTS — replace them with the exact lists from the labels.
+      var LOW_STOCK_AT = 5;
+      var PRODUCTS = [
+        {
+          id: "therapy-hair-oil", name: "Therapy Hair Oil", category: "hair", price_all: 1490, size: "50 ml",
+          image: "images/products/therapy-hair-oil.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 1,
+          description: { sq: "Vaj ushqyes për skalpin dhe gjatësinë e flokëve.", en: "A nourishing oil for your scalp and the lengths of your hair." },
+          ingredients: { sq: "Vaj argani, vaj ricini, vaj jojoba, vaj rozmarine, vitaminë E.", en: "Argan oil, castor oil, jojoba oil, rosemary oil, vitamin E." }
+        },
+        {
+          id: "organic-body-butter", name: "Organic Body Butter", category: "body", price_all: 1490, size: "100 ml",
+          image: "images/products/organic-body-butter.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 2,
+          description: { sq: "Gjalpë kremoz trupi për lëkurën që ka nevojë për hidratim të thellë.", en: "A creamy body butter for skin that needs a richer layer of moisture." },
+          ingredients: { sq: "Gjalpë shea, gjalpë kakaoje, vaj kokosi, vaj bajameje, vitaminë E.", en: "Shea butter, cocoa butter, coconut oil, sweet almond oil, vitamin E." }
+        },
+        {
+          id: "face-cleansing-balm", name: "Face Cleansing Balm", category: "face", price_all: 1490, size: "100 ml",
+          image: "images/products/gentle-cleansing-balm.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 3,
+          description: { sq: "Balsam pastrues që shkrin grimin dhe e lë lëkurën të butë.", en: "A gentle balm that melts away makeup and leaves skin feeling soft." },
+          ingredients: { sq: "Vaj luledielli, gjalpë shea, vaj jojoba, ekstrakt kalendule, vitaminë E.", en: "Sunflower seed oil, shea butter, jojoba oil, calendula extract, vitamin E." }
+        },
+        {
+          id: "sea-clay-mask", name: "Sea Clay Mask", category: "face", price_all: 990, size: "100 ml",
+          image: "images/products/sea-clay-mask.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 4,
+          description: { sq: "Maskë pluhur me argjilë deti për një pastrim freskues të fytyrës.", en: "A sea clay powder mask for a refreshing face treat." },
+          ingredients: { sq: "Argjilë deti, argjilë kaolin, pluhur aloe vera.", en: "Sea clay, kaolin clay, aloe vera powder." }
+        },
+        {
+          id: "strawberry-lip-butter", name: "Strawberry Lip Butter", category: "lips", price_all: 990, size: "",
+          image: "images/products/lip-mask-pink.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 5,
+          description: { sq: "Gjalpë kremoz buzësh me aromë luleshtrydheje për kujdes të përditshëm.", en: "A creamy strawberry lip butter for everyday lip care." },
+          ingredients: { sq: "Gjalpë shea, dyll blete, vaj bajameje, aromë luleshtrydheje, vitaminë E.", en: "Shea butter, beeswax, sweet almond oil, strawberry flavour, vitamin E." }
+        },
+        {
+          id: "honey-lip-butter", name: "Honey Lip Butter", category: "lips", price_all: 990, size: "",
+          image: "images/products/lip-mask-yellow.jpeg", stock: 0, is_limited: false, is_visible: true, sort_order: 6,
+          description: { sq: "Gjalpë i pasur buzësh me mjaltë për buzë të buta dhe të ushqyera.", en: "A rich honey lip butter for soft-feeling lips." },
+          ingredients: { sq: "Gjalpë shea, dyll blete, mjaltë, vaj bajameje, vitaminë E.", en: "Shea butter, beeswax, honey, sweet almond oil, vitamin E." }
+        },
+        {
+          id: "lash-brow-serum", name: "Lash + Brow Serum", category: "lash-brow", price_all: 990, size: "10 ml",
+          image: "images/products/lash-and-brow-serum.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 7,
+          description: { sq: "Serum ushqyes dhe forcues për qerpikët dhe vetullat.", en: "A conditioning serum for your lashes and brows." },
+          ingredients: { sq: "Vaj ricini, vaj argani, xhel aloe vera, vitaminë E.", en: "Castor oil, argan oil, aloe vera gel, vitamin E." }
+        },
+        {
+          id: "tanning-oil", name: "Tanning Oil", category: "beach", price_all: 1990, size: "50 ml",
+          image: "images/products/tanning-oil.jpeg", stock: 3, is_limited: true, is_visible: true, sort_order: 8,
+          description: { sq: "Vaj i mëndafshtë bronzues që i jep lëkurës një shkëlqim të artë.", en: "A silky bronze body oil that leaves skin with a golden shimmer." },
+          ingredients: { sq: "Vaj kokosi, vaj karote, vaj luledielli, mikë e artë, vitaminë E.", en: "Coconut oil, carrot oil, sunflower oil, gold mica, vitamin E." }
+        },
+        {
+          id: "body-balm", name: "Body Balm", category: "beach", price_all: 1490, size: "100 ml",
+          image: "images/products/body-balm.jpeg", stock: null, is_limited: false, is_visible: true, sort_order: 9,
+          description: { sq: "Balsam i pasur trupi për lëkurë të butë dhe shkëlqim të ngrohtë.", en: "A rich body balm for soft-feeling skin and a warm glow." },
+          ingredients: { sq: "Gjalpë shea, gjalpë mango, vaj kokosi, vaj jojoba, vitaminë E.", en: "Shea butter, mango butter, coconut oil, jojoba oil, vitamin E." }
+        }
+      ];
+
+      var CATEGORY_TAG_KEYS = {
+        hair: "tagHair", body: "tagBody", face: "tagFace", lips: "tagLips", "lash-brow": "tagLash", beach: "tagBeach"
       };
 
       var I18N = {
         sq: {
-          pageTitle: "Julia Glow · Rituale të Përditshme Kujdesi",
+          pageTitle: "Julia Glow",
           pageDesc: "Julia Glow sjell vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët.",
           navCollection: "Koleksioni",
           navAbout: "Rreth nesh",
-          navRitual: "Rituali",
+          navRitual: "Rutina",
           navBag: "Çanta",
-          heroTitle: "Gjej kohë<br /><em>për të shkëlqyer.</em>",
-          heroLead: "Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja e fundit, çdo produkt të dhuron një çast kujdesi për veten.",
-          heroCta: "Zbulo koleksionin",
-          heroIg: "Shkruaj në Instagram \u2197",
-          pillar1: "Përbërës botanikë të mëndafshtë",
+          heroTitle: "Gjeni kohë<br /><em>për të shkëlqyer.</em>",
+          heroLead: "Julia Glow bashkon vajra të mëndafshtë trupi, gjalpë të pasur dhe produkte të buta për lëkurën, flokët dhe buzët. Nga pastrimi i parë deri te prekja e fundit, çdo produkt ju dhuron një çast kujdesi për veten.",
+          heroCta: "Zbuloni koleksionin",
+          heroIg: "Na shkruani në Instagram ↗",
+          pillar1: "Përbërës botanikë të përzgjedhur",
           pillar2: "Tekstura të pasura dhe të buta",
-          pillar3: "Rituale të përditshme kujdesi",
-          collectionEyebrow: "Përzgjedhja Esenciale",
+          pillar3: "Kujdes i përditshëm për veten",
+          collectionEyebrow: "Përzgjedhja jonë",
           collectionTitle: "<em>Koleksioni.</em>",
-          collectionNote: "Shto produktet në çantë ose shtyp Porosit tani për të dërguar porosinë në Instagram.",
-          filterAll: "Të gjitha (9)",
+          collectionNote: "Shtoni produktet në çantë ose shtypni «Porosisni tani» për ta dërguar porosinë në Instagram.",
+          filterAll: "Të gjitha ({n})",
           filterHair: "Flokët",
           filterBody: "Trupi",
           filterFace: "Fytyra",
@@ -2245,37 +2198,36 @@
           tagLips: "Buzët",
           tagLash: "Qerpikët & Vetullat",
           tagBeach: "Plazhi",
-          descHairOil: "Vaj ushqyes për skalpin dhe gjatësinë e flokëve.",
-          descBodyButter: "Gjalpë kremoz trupi kur lëkura ka nevojë për hidratim të thellë.",
-          descCleansingBalm: "Balsam i butë pastrues që shkrin grimin dhe e lë lëkurën të butë.",
-          descClayMask: "Maskë pluhur me argjilë deti për një ritual freskues për fytyrën.",
-          descStrawberryLip: "Gjalpë kremoz buzësh me aromë luleshtrydheje për kujdes të përditshëm.",
-          descHoneyLip: "Gjalpë i pasur buzësh me mjaltë për buzë të buta dhe të ushqyera.",
-          descLashSerum: "Serum ushqyes dhe forcues për qerpikët dhe vetullat.",
-          descTanningOil: "Vaj i mëndafshtë bronzues që i jep lëkurës një shkëlqim të artë.",
-          descBodyBalm: "Balsam i pasur trupi për lëkurë të butë dhe shkëlqim të ngrohtë.",
-          btnAddBag: "+ Shto në çantë",
-          btnOrderNow: "Porosit tani \u2197",
-          storyEyebrow: "Historia e Markës",
+          btnAddBag: "+ Shtoni në çantë",
+          btnOrderNow: "Porosisni tani ↗",
+          badgeSoldOut: "E shitur",
+          badgeLimited: "Edicion i kufizuar",
+          badgeLowOne: "Ka mbetur vetëm 1",
+          badgeLowMany: "Kanë mbetur vetëm {n}",
+          btnSoldOut: "E shitur",
+          btnAskRestock: "Pyesni kur rikthehet ↗",
+          ingredientsLabel: "Përbërësit",
+          toastMaxStock: "Kanë mbetur vetëm {n} copë nga ky produkt",
+          storyEyebrow: "Historia e markës",
           storyTitle: "Tekstura të buta.<br /><em>Krijuar me kujdes.</em>",
-          storyBody: "Krijuar për ta bërë rutinën e përditshme të kujdesit më të qetë, me vajra ushqyes, gjalpë të rrahur me kujdes dhe produkte të buta që të shoqërojnë kudo.",
-          storyFollow: "Ndiq @_juliaglow_ \u2197",
+          storyBody: "E menduar për ta bërë rutinën tuaj të përditshme më të qetë: vajra ushqyes, gjalpë të pasur dhe produkte të buta që ju shoqërojnë kudo.",
+          storyFollow: "Na ndiqni @_juliaglow_ ↗",
           captionOils: "Vajra botanikë të ndritshëm",
           captionButters: "Gjalpë kremoz për trupin dhe buzët",
-          ritualEyebrow: "Si të Shkëlqesh",
-          ritualTitle: "Një ritual i vogël.<br /><em>Një fillim i bukur.</em>",
-          step1Title: "Pastro",
-          step1Body: "Hiq lodhjen e ditës me Face Cleansing Balm ose fresko lëkurën me Sea Clay Mask.",
-          step2Title: "Ushqe",
-          step2Body: "Masazho Therapy Hair Oil në flokë dhe ushqe qerpikët dhe vetullat para gjumit.",
-          step3Title: "Shkëlqe",
-          step3Body: "Ruaj butësinë me Organic Body Butter, gjalpin e buzëve me mjaltë ose luleshtrydhe dhe pak Tanning Oil.",
-          ritualCta: "Vizito @_juliaglow_",
+          ritualEyebrow: "Si të shkëlqeni",
+          ritualTitle: "Një rutinë e vogël.<br /><em>Një fillim i bukur.</em>",
+          step1Title: "Pastroni",
+          step1Body: "Hiqni lodhjen e ditës me Face Cleansing Balm ose freskoni lëkurën me Sea Clay Mask.",
+          step2Title: "Ushqeni",
+          step2Body: "Masazhoni Therapy Hair Oil në flokë dhe ushqeni qerpikët dhe vetullat me Lash + Brow Serum para gjumit.",
+          step3Title: "Shkëlqeni",
+          step3Body: "Ruani butësinë me Organic Body Butter, gjalpin e buzëve me mjaltë ose luleshtrydhe dhe pak Tanning Oil.",
+          ritualCta: "Vizitoni @_juliaglow_",
           footerTop: "Lart \u2191",
           bagTitle: "<em>Çanta</em> juaj",
           bagProductsLabel: "Produktet",
-          bagClear: "Pastro çantën",
-          bagEmpty: "Çanta juaj është bosh. Shtoni produktet e preferuara nga koleksioni.",
+          bagClear: "Pastroni çantën",
+          bagEmpty: "Çanta juaj është bosh. Shtoni produktet tuaja të preferuara nga koleksioni.",
           bagEach: "copë",
           deliverySectionLabel: "Të dhënat e dërgesës",
           savedCacheHint: "Ruhen automatikisht",
@@ -2286,32 +2238,31 @@
           lblPhone: "Numri i telefonit *",
           lblEmail: "Email *",
           countryNoMatch: "Asnjë shtet nuk u gjet",
-          shippingFeeNote: "Shënim: Mund të aplikohen tarifa transporti; do t'ju kontaktojmë nëse po.",
+          shippingFeeNote: "Shënim: Mund të aplikohet tarifë transporti; nëse po, do t'ju kontaktojmë.",
           lblNotes: "Shënime (opsionale)",
           bagTotalLabel: "Totali",
-          rateApprox: "Kursi orientues: 1 {curr} = {all} ALL",
-          btnCheckoutIg: "Porosit \u2197",
+          btnCheckoutIg: "Porosisni ↗",
           returnTitle: "A e dërguat porosinë?",
           returnDesc: "Nëse e dërguat mesazhin në Instagram, mund ta pastroni çantën tani ose të vazhdoni blerjet.",
-          btnKeepShopping: "Vazhdo blerjet",
-          btnConfirmClear: "Pastro çantën",
+          btnKeepShopping: "Vazhdoni blerjet",
+          btnConfirmClear: "Pastroni çantën",
           toastAdded: "U shtua {name} në çantë",
           toastEmptyBag: "Shtoni të paktën një produkt në çantë",
           toastFillDetails: "Plotësoni të dhënat e dërgesës për të vazhduar",
           toastBagCleared: "Çanta u pastrua",
           toastOrderSent: "Porosia u dërgua me sukses! Do t'ju kontaktojmë së shpejti.",
-          toastOrderFailed: "Nuk u dërgua dot tani — po hapim Instagram-in.",
+          toastOrderFailed: "Porosia nuk u dërgua dot — po hapim Instagram-in.",
           sendTitle: "Porosia juaj është gati",
           sendStep1Ok: "Mesazhi i porosisë u kopjua. ✓",
-          sendStep1Tap: "Shtypni «Kopjo mesazhin» më poshtë.",
-          sendStep2: "Shtypni «Hap Instagram» — biseda me @_juliaglow_ hapet direkt.",
-          sendStep3: "Ngjiteni mesazhin në bisedë (prekni gjatë → Ngjit) dhe dërgojeni.",
-          btnCopyMsg: "Kopjo mesazhin",
+          sendStep1Tap: "Shtypni «Kopjoni mesazhin» më poshtë.",
+          sendStep2: "Shtypni «Hapni Instagram-in» dhe biseda me @_juliaglow_ hapet menjëherë.",
+          sendStep3: "Ngjiteni mesazhin në bisedë (mbani të shtypur → Ngjit) dhe dërgojeni.",
+          btnCopyMsg: "Kopjoni mesazhin",
           btnCopied: "U kopjua ✓",
-          btnOpenIg: "Hap Instagram ↗",
+          btnOpenIg: "Hapni Instagram-in ↗",
           btnAdded: "✓ U shtua",
           bagClearConfirm: "Shtypni sërish për ta pastruar",
-          toastCopyFailed: "Kopjimi nuk funksionoi — zgjidhni tekstin dhe kopjojeni.",
+          toastCopyFailed: "Kopjimi nuk funksionoi — zgjidhni tekstin dhe kopjojeni vetë.",
           dmGreeting: "Përshëndetje Xhulia! Do të doja të porosisja:",
           dmTotal: "Totali:",
           dmDeliveryHeader: "Të dhënat e dërgesës:",
@@ -2324,23 +2275,23 @@
           dmFieldNotes: "Shënime:"
         },
         en: {
-          pageTitle: "Julia Glow · Everyday Care Rituals",
+          pageTitle: "Julia Glow",
           pageDesc: "Julia Glow brings together silky body oils, rich butters and gentle essentials for skin, hair and lips.",
           navCollection: "Collection",
           navAbout: "About",
-          navRitual: "Ritual",
+          navRitual: "Routine",
           navBag: "Bag",
           heroTitle: "Make time<br /><em>to glow.</em>",
           heroLead: "Julia Glow brings together silky body oils, rich butters and gentle essentials for skin, hair and lips. From the first cleanse to the finishing touch, each product gives you a moment to care for yourself.",
           heroCta: "Explore the collection",
           heroIg: "Message on Instagram \u2197",
-          pillar1: "Silky botanicals",
+          pillar1: "Carefully chosen botanicals",
           pillar2: "Rich, gentle textures",
-          pillar3: "Everyday self-care rituals",
+          pillar3: "Everyday self-care",
           collectionEyebrow: "The Essential Edit",
           collectionTitle: "The <em>collection.</em>",
           collectionNote: "Add items to your bag or tap Order now to send your order on Instagram.",
-          filterAll: "All (9)",
+          filterAll: "All ({n})",
           filterHair: "Hair",
           filterBody: "Body",
           filterFace: "Face",
@@ -2353,17 +2304,16 @@
           tagLips: "Lips",
           tagLash: "Lashes & Brows",
           tagBeach: "Beach",
-          descHairOil: "A nourishing oil for your scalp and the lengths of your hair.",
-          descBodyButter: "A creamy body butter for when your skin needs a richer layer of moisture.",
-          descCleansingBalm: "A gentle balm that melts away makeup and leaves skin feeling soft.",
-          descClayMask: "A sea clay powder mask for an occasional face-care ritual.",
-          descStrawberryLip: "A creamy strawberry lip butter for everyday lip care.",
-          descHoneyLip: "A rich honey lip butter for soft-feeling lips.",
-          descLashSerum: "A conditioning serum for your lashes and brows.",
-          descTanningOil: "A silky bronze body oil that leaves skin with a golden shimmer.",
-          descBodyBalm: "A rich body balm for soft-feeling skin and a warm glow.",
           btnAddBag: "+ Add to bag",
           btnOrderNow: "Order now \u2197",
+          badgeSoldOut: "Sold out",
+          badgeLimited: "Limited edition",
+          badgeLowOne: "Only 1 left",
+          badgeLowMany: "Only {n} left",
+          btnSoldOut: "Sold out",
+          btnAskRestock: "Ask about restock ↗",
+          ingredientsLabel: "Ingredients",
+          toastMaxStock: "Only {n} of this item available",
           storyEyebrow: "Behind the Brand",
           storyTitle: "Soft textures.<br /><em>Refined with care.</em>",
           storyBody: "Created to make your daily routine feel unhurried, with comforting oils, whipped butters and gentle staples designed to sit effortlessly on your vanity and in your bag.",
@@ -2371,11 +2321,11 @@
           captionOils: "Luminous botanical oils",
           captionButters: "Whipped body & lip butters",
           ritualEyebrow: "How to Glow",
-          ritualTitle: "A little ritual.<br /><em>A lovely beginning.</em>",
+          ritualTitle: "A little routine.<br /><em>A lovely beginning.</em>",
           step1Title: "Cleanse",
           step1Body: "Melt away the day with the Face Cleansing Balm or refresh with a weekly Sea Clay Mask.",
           step2Title: "Nourish",
-          step2Body: "Work Therapy Hair Oil through your lengths and condition lashes and brows before bed.",
+          step2Body: "Work Therapy Hair Oil through your lengths and condition lashes and brows with Lash + Brow Serum before bed.",
           step3Title: "Glow",
           step3Body: "Lock in softness with Organic Body Butter, Honey or Strawberry Lip Butter, and a touch of Tanning Oil.",
           ritualCta: "Visit @_juliaglow_",
@@ -2394,10 +2344,9 @@
           lblPhone: "Phone number *",
           lblEmail: "Email *",
           countryNoMatch: "No matching country",
-          shippingFeeNote: "Note: Transportation fees may apply; we will contact you if so.",
+          shippingFeeNote: "Note: Shipping fees may apply; we will contact you if so.",
           lblNotes: "Notes (optional)",
           bagTotalLabel: "Total",
-          rateApprox: "Indicative rate: 1 {curr} = {all} ALL",
           btnCheckoutIg: "Order \u2197",
           returnTitle: "Did you send your order?",
           returnDesc: "If you sent your order on Instagram, you can clear your bag now or keep shopping.",
@@ -2463,22 +2412,25 @@
         currentLang = "sq";
       }
 
-      var currentCurrency = readStorage(STORAGE_KEYS.currency, "ALL");
-      if (currentCurrency !== "ALL" && currentCurrency !== "EUR" && currentCurrency !== "USD") {
-        currentCurrency = "ALL";
+      var currentCurrency = currentLang === "en" ? "EUR" : "ALL";
+
+      // Rejects garbage from storage or a rate API.
+      function isSaneRate(rate) {
+        return Number(rate) > 0 && Math.abs(Number(rate) / EUR_LOCK_BASE - 1) <= EUR_RATE_MAX_SWING;
       }
 
-      var fxRates = {
-        ALL: 1,
-        EUR: DEFAULT_RATES.EUR,
-        USD: DEFAULT_RATES.USD
-      };
-
-      var cachedRates = readStorage(STORAGE_KEYS.rates, null);
-      if (cachedRates && typeof cachedRates === "object" && Number(cachedRates.EUR) > 0 && Number(cachedRates.USD) > 0) {
-        fxRates.EUR = Number(cachedRates.EUR);
-        fxRates.USD = Number(cachedRates.USD);
+      var eurLock = { rate: EUR_LOCK_BASE, base: EUR_LOCK_BASE, lockedAt: 0, checked: 0 };
+      var storedLock = readStorage(STORAGE_KEYS.eurLock, null);
+      if (storedLock && storedLock.base === EUR_LOCK_BASE && isSaneRate(storedLock.rate)) {
+        eurLock = {
+          rate: Number(storedLock.rate),
+          base: EUR_LOCK_BASE,
+          lockedAt: Math.min(Number(storedLock.lockedAt) || 0, Date.now()),
+          checked: Math.min(Number(storedLock.checked) || 0, Date.now())
+        };
       }
+      removeStorage("jg_currency_v1");
+      removeStorage("jg_fx_rates_v1");
 
       function t(key) {
         var pack = I18N[currentLang] || I18N.sq;
@@ -2499,64 +2451,156 @@
         }
       }
 
-      function convertFromAll(amountAll, targetCurr) {
-        var curr = targetCurr || currentCurrency;
-        var base = Number(amountAll) || 0;
-        if (curr === "EUR") return base * fxRates.EUR;
-        if (curr === "USD") return base * fxRates.USD;
-        return base;
-      }
-
-      function formatMoney(amountAll, targetCurr) {
-        var curr = targetCurr || currentCurrency;
-        var converted = convertFromAll(amountAll, curr);
-        var formatted = formatNumberTwoDecimals(converted);
-        if (curr === "EUR") return "\u20AC" + formatted;
-        if (curr === "USD") return "$" + formatted;
-        return formatted + " ALL";
-      }
-
-      var productCards = toArray(document.querySelectorAll(".product-card"));
-      var catalogPriceMap = {};
-      var productImageMap = {};
-      productCards.forEach(function (card) {
-        var thumbImg = card.querySelector(".product-thumb img");
-        if (thumbImg) productImageMap[card.dataset.name] = thumbImg.getAttribute("src");
-        var pName = card.dataset.name;
-        var pAll = Number(card.dataset.priceAll);
-        if (pName && pAll > 0) {
-          catalogPriceMap[pName] = pAll;
+      // One unit's price in the shown currency, in minor units (cents) so totals never drift.
+      function unitPriceMinor(p) {
+        if (currentCurrency === "EUR") {
+          var euros = Math.round(p.price_all / eurLock.rate);
+          return Math.max(99, euros * 100 - 1);
         }
-      });
+        return Math.round(p.price_all * 100);
+      }
 
+      function formatMinor(minor) {
+        var text = formatNumberTwoDecimals(minor / 100);
+        return currentCurrency === "EUR" ? "\u20AC" + text : text + " ALL";
+      }
+
+      // ---- Catalogue -------------------------------------------------------------
+      var productGrid = document.getElementById("product-grid");
+      var productCards = [];
+      var catalog = [];
+      var productById = {};
+      var productIdByName = {};
+      var activeFilter = "all";
+
+      function setCatalog(list) {
+        catalog = list
+          .filter(function (p) { return p && p.id && p.is_visible !== false && Number(p.price_all) > 0; })
+          .sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
+        productById = {};
+        productIdByName = {};
+        catalog.forEach(function (p) {
+          productById[p.id] = p;
+          productIdByName[p.name] = p.id;
+        });
+      }
+
+      function isSoldOut(p) {
+        return p.stock === 0;
+      }
+
+      // Max units a customer can put in the bag (Infinity when stock isn't tracked).
+      function maxQty(p) {
+        return typeof p.stock === "number" ? Math.max(0, p.stock) : Infinity;
+      }
+
+      function localized(field) {
+        if (!field) return "";
+        if (typeof field === "string") return field;
+        return field[currentLang] || field.sq || "";
+      }
+
+      function productBadgesHtml(p) {
+        var html = "";
+        if (isSoldOut(p)) {
+          html += '<span class="product-badge badge-soldout">' + escapeHtml(t("badgeSoldOut")) + "</span>";
+        } else {
+          if (p.is_limited) {
+            html += '<span class="product-badge badge-limited">' + escapeHtml(t("badgeLimited")) + "</span>";
+          }
+          if (typeof p.stock === "number" && p.stock <= LOW_STOCK_AT) {
+            var lowText = p.stock === 1 ? t("badgeLowOne") : t("badgeLowMany").replace("{n}", p.stock);
+            html += '<span class="product-badge badge-low">' + escapeHtml(lowText) + "</span>";
+          }
+        }
+        return html ? '<div class="product-badges">' + html + "</div>" : "";
+      }
+
+      function productCardHtml(p) {
+        var name = escapeHtml(p.name);
+        var ingredients = localized(p.ingredients);
+        var actions = isSoldOut(p)
+          ? '<button class="add-bag-btn" type="button" disabled>' + escapeHtml(t("btnSoldOut")) + "</button>" +
+            '<a class="editorial-link" href="' + IG_DM_URL + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t("btnAskRestock")) + "</a>"
+          : '<button class="add-bag-btn" type="button" data-action="add">' + escapeHtml(t("btnAddBag")) + "</button>" +
+            '<button class="editorial-link quick-order-btn" type="button" data-action="quick">' + escapeHtml(t("btnOrderNow")) + "</button>";
+        return (
+          '<div class="product-thumb" data-fallback="' + name + '">' +
+            '<img src="' + escapeHtml(p.image) + '" alt="' + name + '" loading="lazy" />' +
+            productBadgesHtml(p) +
+          "</div>" +
+          '<span class="product-tag">' + escapeHtml(t(CATEGORY_TAG_KEYS[p.category] || "")) + "</span>" +
+          '<div class="product-meta"><h3>' + name + '</h3><p class="price">' + formatMinor(unitPriceMinor(p)) + "</p></div>" +
+          (p.size ? '<p class="size">' + escapeHtml(p.size) + "</p>" : "") +
+          '<p class="description">' + escapeHtml(localized(p.description)) + "</p>" +
+          (ingredients
+            ? '<details class="ingredients"><summary>' + escapeHtml(t("ingredientsLabel")) + "</summary><p>" + escapeHtml(ingredients) + "</p></details>"
+            : "") +
+          '<div class="card-actions">' + actions + "</div>"
+        );
+      }
+
+      function renderProducts() {
+        var openIds = {};
+        productCards.forEach(function (card) {
+          var d = card.querySelector("details.ingredients");
+          if (d && d.open) openIds[card.dataset.id] = true;
+        });
+
+        productGrid.innerHTML = "";
+        catalog.forEach(function (p) {
+          var card = document.createElement("article");
+          card.className = "product-card" + (isSoldOut(p) ? " is-sold-out" : "");
+          card.dataset.id = p.id;
+          card.dataset.category = p.category;
+          card.innerHTML = productCardHtml(p);
+          if (openIds[p.id]) card.querySelector("details.ingredients").open = true;
+          card.classList.toggle("hidden", activeFilter !== "all" && p.category !== activeFilter);
+          productGrid.appendChild(card);
+        });
+        productCards = toArray(productGrid.querySelectorAll(".product-card"));
+
+        // Filter labels: live count, and hide categories with nothing in them.
+        toArray(document.querySelectorAll(".filter-btn")).forEach(function (btn) {
+          var cat = btn.dataset.filter;
+          if (cat === "all") {
+            btn.textContent = t("filterAll").replace("{n}", catalog.length);
+            return;
+          }
+          btn.hidden = !catalog.some(function (p) { return p.category === cat; });
+        });
+      }
+
+      setCatalog(PRODUCTS);
+
+      // ---- Bag (keyed by product id; prices always come from the catalogue) --------
       var bag = new Map();
+
+      function restoreBagEntry(entry) {
+        if (!entry || !(Number(entry.qty) > 0)) return;
+        var id = entry.id || productIdByName[entry.name];
+        var p = productById[id];
+        if (!p || isSoldOut(p)) return;
+        var qty = Math.min(Math.floor(Number(entry.qty)), maxQty(p));
+        if (qty > 0) bag.set(id, { qty: qty });
+      }
+
       var storedBag = readStorage(STORAGE_KEYS.bag, null);
       if (Array.isArray(storedBag)) {
-        storedBag.forEach(function (entry) {
-          if (entry && entry.name && Number(entry.qty) > 0) {
-            var pAll = catalogPriceMap[entry.name];
-            if (pAll > 0) {
-              bag.set(entry.name, { priceAll: pAll, qty: Math.floor(Number(entry.qty)) });
-            }
-          }
-        });
+        storedBag.forEach(restoreBagEntry);
       } else {
         var legacyBag = readStorage(STORAGE_KEYS.legacyBag, null);
         if (Array.isArray(legacyBag)) {
-          legacyBag.forEach(function (entry) {
-            if (entry && entry.name && Number(entry.qty) > 0 && catalogPriceMap[entry.name]) {
-              bag.set(entry.name, { priceAll: catalogPriceMap[entry.name], qty: Math.floor(Number(entry.qty)) });
-            }
-          });
+          legacyBag.forEach(restoreBagEntry);
           removeStorage(STORAGE_KEYS.legacyBag);
-          persistBag();
         }
       }
+      persistBag();
 
       function persistBag() {
         var arr = [];
-        bag.forEach(function (item, name) {
-          arr.push({ name: name, priceAll: item.priceAll, qty: item.qty });
+        bag.forEach(function (item, id) {
+          arr.push({ id: id, qty: item.qty });
         });
         writeStorage(STORAGE_KEYS.bag, arr);
       }
@@ -2961,8 +3005,6 @@
       }
 
       var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var rateNoteEl = document.getElementById("rate-note");
-      var currSwitchTimer = null;
       var langSwitchTimer = null;
 
       function createDraggableSwitch(containerEl, thumbEl, initialValue, onCommit) {
@@ -3164,109 +3206,53 @@
 
       function updateAllPricesOnPage() {
         productCards.forEach(function (card) {
-          var priceAll = Number(card.dataset.priceAll);
+          var p = productById[card.dataset.id];
           var priceEl = card.querySelector(".price");
-          if (priceEl && priceAll > 0) {
-            priceEl.textContent = formatMoney(priceAll);
+          if (p && priceEl) {
+            priceEl.textContent = formatMinor(unitPriceMinor(p));
           }
         });
-
-        if (currentCurrency === "ALL") {
-          rateNoteEl.style.display = "none";
-        } else {
-          var unitRate = currentCurrency === "EUR" ? (1 / fxRates.EUR) : (1 / fxRates.USD);
-          rateNoteEl.style.display = "block";
-          rateNoteEl.textContent = t("rateApprox")
-            .replace("{curr}", currentCurrency)
-            .replace("{all}", formatNumberTwoDecimals(unitRate));
-        }
-
         renderBag();
       }
 
-      var currencySwitchControl = createDraggableSwitch(
-        document.getElementById("currency-switch"),
-        document.getElementById("currency-thumb"),
-        currentCurrency,
-        function (nextCurr) {
-          applyCurrency(nextCurr, true);
-        }
-      );
-
-      function applyCurrency(curr, animate) {
-        if (curr !== "ALL" && curr !== "EUR" && curr !== "USD") curr = "ALL";
-        var changed = curr !== currentCurrency;
-        currentCurrency = curr;
-        writeStorage(STORAGE_KEYS.currency, currentCurrency);
-        currencySwitchControl.setValue(currentCurrency, !animate);
-
-        if (animate && changed && !prefersReducedMotion) {
-          clearTimeout(currSwitchTimer);
-          document.body.classList.add("currency-switching");
-          currSwitchTimer = setTimeout(function () {
-            updateAllPricesOnPage();
-            document.body.classList.remove("currency-switching");
-          }, 130);
-        } else {
-          updateAllPricesOnPage();
-        }
-      }
-
-      function fetchLiveExchangeRates() {
-        var now = Date.now();
-        if (cachedRates && cachedRates.ts && (now - cachedRates.ts) < 6 * 3600 * 1000) {
-          return;
-        }
-
+      // Checks the live EUR rate at most once a day. A new lock is saved only when the live rate is
+      // more than 3% away and the current lock has held for 7+ days; it applies from the next page
+      // load so prices never change while someone is shopping. If every source fails, the lock stays.
+      function checkEurRate() {
+        if (!window.fetch || Date.now() - eurLock.checked < RATE_CHECK_EVERY) return;
         var endpoints = [
           {
-            url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/all.min.json",
-            parse: function (data) {
-              if (data && data.all && Number(data.all.eur) > 0 && Number(data.all.usd) > 0) {
-                return { EUR: Number(data.all.eur), USD: Number(data.all.usd) };
-              }
-              return null;
-            }
+            url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json",
+            parse: function (data) { return data && data.eur && Number(data.eur.all); }
           },
           {
-            url: "https://latest.currency-api.pages.dev/v1/currencies/all.min.json",
-            parse: function (data) {
-              if (data && data.all && Number(data.all.eur) > 0 && Number(data.all.usd) > 0) {
-                return { EUR: Number(data.all.eur), USD: Number(data.all.usd) };
-              }
-              return null;
-            }
+            url: "https://latest.currency-api.pages.dev/v1/currencies/eur.min.json",
+            parse: function (data) { return data && data.eur && Number(data.eur.all); }
           },
           {
-            url: "https://open.er-api.com/v6/latest/ALL",
-            parse: function (data) {
-              if (data && data.rates && Number(data.rates.EUR) > 0 && Number(data.rates.USD) > 0) {
-                return { EUR: Number(data.rates.EUR), USD: Number(data.rates.USD) };
-              }
-              return null;
-            }
+            url: "https://open.er-api.com/v6/latest/EUR",
+            parse: function (data) { return data && data.rates && Number(data.rates.ALL); }
           }
         ];
 
         function tryEndpoint(index) {
-          if (index >= endpoints.length || !window.fetch) return;
-          var ep = endpoints[index];
-          fetch(ep.url)
+          if (index >= endpoints.length) return;
+          fetch(endpoints[index].url)
             .then(function (res) {
               if (!res.ok) throw new Error("HTTP " + res.status);
               return res.json();
             })
             .then(function (json) {
-              var parsed = ep.parse(json);
-              if (!parsed) throw new Error("Invalid rate payload");
-              fxRates.EUR = parsed.EUR;
-              fxRates.USD = parsed.USD;
-              writeStorage(STORAGE_KEYS.rates, {
-                EUR: parsed.EUR,
-                USD: parsed.USD,
-                ts: Date.now()
-              });
-              updateAllPricesOnPage();
+              var live = endpoints[index].parse(json);
+              if (!isSaneRate(live)) throw new Error("Invalid rate");
+              var now = Date.now();
+              var next = { rate: eurLock.rate, base: EUR_LOCK_BASE, lockedAt: eurLock.lockedAt, checked: now };
+              var drift = Math.abs(live - eurLock.rate) / eurLock.rate;
+              if (drift > EUR_LOCK_DRIFT && now - eurLock.lockedAt >= EUR_LOCK_MIN_HOLD) {
+                next.rate = live;
+                next.lockedAt = now;
+              }
+              writeStorage(STORAGE_KEYS.eurLock, next);
             })
             .catch(function () {
               tryEndpoint(index + 1);
@@ -3285,9 +3271,21 @@
         }
       );
 
+      var SECTION_TITLE_KEYS = {
+        "#collection": "navCollection",
+        "#story": "navAbout",
+        "#ritual": "navRitual",
+        "#bag": "navBag"
+      };
+
+      function updateDocumentTitle() {
+        var key = SECTION_TITLE_KEYS[window.location.hash];
+        document.title = key ? t(key) : t("pageTitle");
+      }
+
       function commitLanguageDOM() {
         document.documentElement.lang = currentLang;
-        document.title = t("pageTitle");
+        updateDocumentTitle();
 
         var metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) {
@@ -3297,6 +3295,8 @@
         toArray(document.querySelectorAll("[data-i18n]")).forEach(function (el) {
           el.textContent = t(el.dataset.i18n);
         });
+
+        renderProducts();
 
         toArray(document.querySelectorAll("[data-i18n-html]")).forEach(function (el) {
           el.innerHTML = t(el.dataset.i18nHtml);
@@ -3310,6 +3310,7 @@
         var nextLang = lang === "en" ? "en" : "sq";
         var changed = nextLang !== currentLang;
         currentLang = nextLang;
+        currentCurrency = currentLang === "en" ? "EUR" : "ALL";
         writeStorage(STORAGE_KEYS.lang, currentLang);
         langSwitchControl.setValue(currentLang, !animate);
 
@@ -3352,6 +3353,7 @@
           if (btn.dataset.filter === selected) valid = true;
         });
         if (!valid) selected = "all";
+        activeFilter = selected;
         writeStorage(STORAGE_KEYS.filter, selected);
 
         filterButtons.forEach(function (btn) {
@@ -3444,20 +3446,18 @@
 
       function buildOrderMessage(itemsList, details) {
         var lines = [t("dmGreeting")];
-        var totalAll = 0;
+        var totalMinor = 0;
 
         itemsList.forEach(function (entry) {
-          var subAll = entry.priceAll * entry.qty;
-          totalAll += subAll;
-          lines.push("- " + entry.qty + "x " + entry.name + " (" + formatMoney(subAll) + ")");
+          var p = productById[entry.id];
+          if (!p) return;
+          var lineMinor = unitPriceMinor(p) * entry.qty;
+          totalMinor += lineMinor;
+          lines.push("- " + entry.qty + "x " + p.name + " (" + formatMinor(lineMinor) + ")");
         });
 
         lines.push("");
-        var totalStr = formatMoney(totalAll);
-        if (currentCurrency !== "ALL") {
-          totalStr += " (" + formatMoney(totalAll, "ALL") + ")";
-        }
-        lines.push(t("dmTotal") + " " + totalStr);
+        lines.push(t("dmTotal") + " " + formatMinor(totalMinor));
         lines.push("");
         lines.push(t("dmDeliveryHeader"));
         lines.push(t("dmFieldName") + " " + details.name);
@@ -3504,6 +3504,7 @@
             window.location.hash = "bag";
           }
         }
+        updateDocumentTitle();
       }
 
       function closeBagViaBack() {
@@ -3529,6 +3530,7 @@
             window.location.hash = cleanHash;
           }
         }
+        updateDocumentTitle();
         if (cleanHash === "#top") {
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
@@ -3790,6 +3792,7 @@
 
       window.addEventListener("popstate", function () {
         var h = window.location.hash;
+        updateDocumentTitle();
         if (h === "#bag") {
           setDrawerOpenState(true, false);
         } else {
@@ -3806,6 +3809,7 @@
       });
 
       window.addEventListener("hashchange", function () {
+        updateDocumentTitle();
         if (window.location.hash === "#bag") {
           setDrawerOpenState(true, false);
         } else if (bagDrawer.classList.contains("open")) {
@@ -3839,7 +3843,7 @@
 
       function renderBag() {
         var totalQty = 0;
-        var totalPriceAll = 0;
+        var totalMinor = 0;
         bagItemsEl.innerHTML = "";
 
         if (bag.size === 0) {
@@ -3852,36 +3856,42 @@
           });
         } else {
           bagItemsHead.style.display = "flex";
-          bag.forEach(function (item, name) {
+          bag.forEach(function (item, id) {
+            var p = productById[id];
+            if (!p) return;
             totalQty += item.qty;
-            totalPriceAll += item.priceAll * item.qty;
+            totalMinor += unitPriceMinor(p) * item.qty;
+            var atMax = item.qty >= maxQty(p);
 
             var row = document.createElement("div");
             row.className = "bag-item";
-            var thumbSrc = productImageMap[name];
             row.innerHTML =
-              (thumbSrc ? '<img class="bag-item-thumb" src="' + escapeHtml(thumbSrc) + '" alt="" decoding="async" />' : "") +
+              '<img class="bag-item-thumb" src="' + escapeHtml(p.image) + '" alt="" />' +
               '<div class="bag-item-info">' +
-              '<p class="bag-item-title">' + escapeHtml(name) + "</p>" +
-              '<p class="bag-item-price">' + formatMoney(item.priceAll) + " / " + t("bagEach") + "</p>" +
+              '<p class="bag-item-title">' + escapeHtml(p.name) + "</p>" +
+              '<p class="bag-item-price">' + formatMinor(unitPriceMinor(p)) + " / " + escapeHtml(t("bagEach")) + "</p>" +
               "</div>" +
               '<div class="qty-controls">' +
               '<button class="qty-btn" type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>' +
               '<span class="qty-val">' + item.qty + "</span>" +
-              '<button class="qty-btn" type="button" data-action="inc" aria-label="Increase quantity">+</button>' +
+              '<button class="qty-btn" type="button" data-action="inc" aria-label="Increase quantity"' + (atMax ? " disabled" : "") + ">+</button>" +
               "</div>";
 
             row.querySelector('[data-action="dec"]').addEventListener("click", function () {
               if (item.qty > 1) {
                 item.qty -= 1;
               } else {
-                bag.delete(name);
+                bag.delete(id);
               }
               persistBag();
               renderBag();
             });
 
             row.querySelector('[data-action="inc"]').addEventListener("click", function () {
+              if (item.qty >= maxQty(p)) {
+                showToast(t("toastMaxStock").replace("{n}", maxQty(p)));
+                return;
+              }
               item.qty += 1;
               persistBag();
               renderBag();
@@ -3892,46 +3902,52 @@
         }
 
         bagCountEl.textContent = String(totalQty);
-        bagTotalEl.textContent = formatMoney(totalPriceAll);
+        bagTotalEl.textContent = formatMinor(totalMinor);
       }
 
-      productCards.forEach(function (card) {
-        var name = card.dataset.name;
-        var priceAll = Number(card.dataset.priceAll);
+      // Adds one unit unless the product is sold out or the bag already holds all remaining stock.
+      function addToBag(p) {
+        if (isSoldOut(p)) return false;
+        var existing = bag.get(p.id);
+        var qty = existing ? existing.qty : 0;
+        if (qty >= maxQty(p)) {
+          showToast(t("toastMaxStock").replace("{n}", maxQty(p)));
+          return false;
+        }
+        bag.set(p.id, { qty: qty + 1 });
+        persistBag();
+        renderBag();
+        return true;
+      }
 
-        card.querySelector(".add-bag-btn").addEventListener("click", function () {
-          var existing = bag.get(name);
-          if (existing) {
-            existing.qty += 1;
-          } else {
-            bag.set(name, { priceAll: priceAll, qty: 1 });
-          }
-          persistBag();
-          renderBag();
-          showToast(t("toastAdded").replace("{name}", name));
+      // One listener for the whole grid, so cards can be re-rendered (language switch, future DB data).
+      productGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-action]");
+        if (!btn || !productGrid.contains(btn)) return;
+        var card = btn.closest(".product-card");
+        var p = card && productById[card.dataset.id];
+        if (!p) return;
 
-          var addBtn = this;
-          addBtn.classList.add("added");
-          setI18nText(addBtn, "btnAdded");
-          clearTimeout(addBtn._addedTimer);
-          addBtn._addedTimer = setTimeout(function () {
-            addBtn.classList.remove("added");
-            setI18nText(addBtn, "btnAddBag");
+        if (btn.dataset.action === "add") {
+          if (!addToBag(p)) return;
+          showToast(t("toastAdded").replace("{name}", p.name));
+          btn.classList.add("added");
+          btn.textContent = t("btnAdded");
+          clearTimeout(btn._addedTimer);
+          btn._addedTimer = setTimeout(function () {
+            btn.classList.remove("added");
+            btn.textContent = t("btnAddBag");
           }, 1400);
-
           bagCountEl.classList.remove("bump");
           void bagCountEl.offsetWidth;
           bagCountEl.classList.add("bump");
-        });
+          return;
+        }
 
-        card.querySelector(".quick-order-btn").addEventListener("click", function () {
+        if (btn.dataset.action === "quick") {
+          if (!bag.has(p.id) && !addToBag(p)) return;
           var validation = validateCustomerDetails();
           if (!validation.valid) {
-            if (!bag.has(name)) {
-              bag.set(name, { priceAll: priceAll, qty: 1 });
-              persistBag();
-              renderBag();
-            }
             openBag(true);
             showToast(t("toastFillDetails"));
             setTimeout(function () {
@@ -3939,20 +3955,15 @@
             }, 180);
             return;
           }
-
-          if (!bag.has(name)) {
-            bag.set(name, { priceAll: priceAll, qty: 1 });
-            persistBag();
-            renderBag();
-          }
-          submitOrder([{ name: name, priceAll: priceAll, qty: 1 }], validation.details);
-        });
+          submitOrder([{ id: p.id, qty: 1 }], validation.details);
+        }
       });
 
       function getBagItemsList() {
         var list = [];
-        bag.forEach(function (item, name) {
-          list.push({ name: name, priceAll: item.priceAll, qty: item.qty });
+        bag.forEach(function (item, id) {
+          var p = productById[id];
+          if (p) list.push({ id: id, qty: item.qty });
         });
         return list;
       }
@@ -3971,10 +3982,32 @@
         submitOrder(getBagItemsList(), validation.details);
       });
 
-      applyCurrency(currentCurrency, false);
+      // Keep the browser's toolbar colour continuous with the page: cream normally,
+      // dimmed to match the overlay while the bag or a dialog is open (Chrome/Safari/Edge).
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var THEME_BASE = "#faf6f2";
+      var THEME_DRAWER = "#b0a8a4"; // cream under the drawer backdrop (36% ink)
+      var THEME_MODAL = "#978e8a";  // cream under the modal backdrop (48% ink)
+      function syncThemeColor() {
+        if (!themeMeta) return;
+        var color = THEME_BASE;
+        if (returnModal.classList.contains("open") || sendModal.classList.contains("open")) {
+          color = THEME_MODAL;
+        } else if (bagDrawer.classList.contains("open")) {
+          color = THEME_DRAWER;
+        }
+        themeMeta.setAttribute("content", color);
+      }
+      if (window.MutationObserver) {
+        var themeObserver = new MutationObserver(syncThemeColor);
+        [bagDrawer, returnModal, sendModal].forEach(function (el) {
+          themeObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+        });
+      }
+
       applyLanguage(currentLang, false);
       applyFilter(savedFilter);
-      fetchLiveExchangeRates();
+      checkEurRate();
       fetchOpenSourceCountries();
 
       var initialHash = window.location.hash;
@@ -3997,6 +4030,7 @@
         }
       }
 
+      updateDocumentTitle();
       setTimeout(checkPendingReturn, 300);
     })();
   </script>
